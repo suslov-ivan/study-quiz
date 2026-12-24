@@ -1,0 +1,11 @@
+.correct, .incorrect {
+  border: 1px solid;
+  border-inline-start-width: 3px;
+  border-radius: .65rem;
+  padding: .75rem .9rem;
+  margin-top: .85rem;
+}
+.correct { border-color: var(--success-border); background: var(--success-surface); }
+.incorrect { border-color: var(--error-border); background: var(--error-surface); }
+.correct strong { color: var(--success-text); }
+.incorrect strong { color: var(--error-text); }

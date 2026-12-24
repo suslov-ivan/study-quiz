@@ -1,0 +1,39 @@
+import type { Lecture, Question } from '#entities/lecture'
+import type { ExamRules } from '#entities/subject'
+import { shuffle } from '#shared/lib/shuffle'
+
+function examLectures(lectures: Lecture[]) {
+  return lectures.filter(lecture => !lecture.demo)
+}
+
+export function canBuildExam(lectures: Lecture[], rules: ExamRules) {
+  const included = examLectures(lectures)
+  return included.length > 0 && included.length <= rules.questions &&
+    included.every(lecture => lecture.questions.length > 0) &&
+    included.reduce((total, lecture) => total + lecture.questions.length, 0) >= rules.questions
+}
+
+export function buildExam(lectures: Lecture[], rules: ExamRules): Question[] {
+  if (!canBuildExam(lectures, rules)) return []
+
+  const banks = shuffle(examLectures(lectures)).map(lecture =>
+    shuffle(lecture.questions).map(question => ({ ...question, id: lecture.id + '/' + question.id })),
+  )
+
+  const selection: Question[] = []
+  for (let round = 0; selection.length < rules.questions; round++) {
+    for (const bank of banks) {
+      if (bank[round]) selection.push(bank[round])
+      if (selection.length === rules.questions) break
+    }
+  }
+
+  return shuffle(selection)
+}
+
+export function examGrade(correct: number, rules: ExamRules) {
+  return {
+    points: correct * rules.maxScore / rules.questions,
+    passed: correct * rules.maxScore >= rules.passScore * rules.questions,
+  }
+}

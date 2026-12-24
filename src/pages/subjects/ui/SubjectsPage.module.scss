@@ -1,0 +1,9 @@
+.list { display: grid; gap: .9rem; padding: 0; list-style: none; }
+.card { composes: surface from '../../../shared/ui/surface.module.scss'; padding: 0; overflow: hidden; }
+.subject { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem; color: var(--text); text-decoration: none; }
+.subject:hover { background: var(--surface-hover); }
+.subject h2 { margin: 0; font-size: clamp(1.1rem, 2.8vw, 1.45rem); }
+.subject p { color: var(--muted); font-size: .9rem; }
+.subject span { flex: none; color: var(--accent); font-size: 1.35rem; }
+.stats { display: block; border-top: 1px solid var(--border); padding: .65rem 1.4rem; font-size: .88rem; text-decoration: none; }
+.stats:hover { background: var(--surface-hover); }

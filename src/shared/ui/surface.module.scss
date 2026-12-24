@@ -1,0 +1,7 @@
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.05rem, 3vw, 1.75rem);
+  overflow-wrap: anywhere;
+}

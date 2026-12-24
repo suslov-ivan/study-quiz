@@ -1,0 +1,36 @@
+{
+  "name": "study-quiz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/write-route-pages.mjs",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "sass": "^1.83.0",
+    "typescript": "~5.9.0",
+    "vite": "^7.0.0"
+  },
+  "imports": {
+    "#entities/lecture/ui": "./src/entities/lecture/ui.ts",
+    "#entities/*": "./src/entities/*/index.ts",
+    "#features/*": "./src/features/*/index.ts",
+    "#pages/*": "./src/pages/*/index.ts",
+    "#widgets/*": "./src/widgets/*/index.ts",
+    "#shared/i18n": "./src/shared/i18n/index.ts",
+    "#shared/routes": "./src/shared/routes/index.ts",
+    "#shared/lib/*": "./src/shared/lib/*.ts",
+    "#shared/ui/*": "./src/shared/ui/*",
+    "#entities/subject/catalog": "./src/entities/subject/catalog.ts"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "itis",
+  "title": "Информационные технологии и сервисы",
+  "englishTitle": "Information Technologies and Services",
+  "order": 1,
+  "sections": [
+    {
+      "id": "1",
+      "title": "Раздел 1. Вычислительные системы",
+      "lectureIds": [
+        "topic-1-1",
+        "topic-1-2"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Раздел 2. Информационные сервисы",
+      "lectureIds": [
+        "topic-2-1",
+        "topic-2-2",
+        "topic-2-3",
+        "topic-2-4",
+        "topic-2-5"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Раздел 3. Цифровые данные",
+      "lectureIds": [
+        "topic-3-1",
+        "topic-3-2",
+        "topic-3-3",
+        "topic-3-4"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Раздел 4. Информационная безопасность",
+      "lectureIds": [
+        "topic-4-1",
+        "topic-4-2"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Раздел 5. Культура интернет-коммуникаций",
+      "lectureIds": [
+        "topic-5-1",
+        "topic-5-2"
+      ]
+    }
+  ],
+  "exam": {
+    "questions": 60,
+    "maxScore": 100,
+    "passScore": 40
+  }
+}

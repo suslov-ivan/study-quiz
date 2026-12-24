@@ -1,0 +1,31 @@
+.narrow { width: min(100%, 49rem); margin-inline: auto; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.45rem;
+  margin-bottom: 1.2rem;
+  color: var(--muted);
+  font-weight: 650;
+  text-decoration: none;
+}
+.back:hover { color: var(--accent); }
+.intro { margin-bottom: clamp(1.35rem, 4vw, 2.15rem); }
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.intro p { max-width: 59ch; color: var(--muted); margin-top: .75rem; }
+.badge {
+  display: inline-block;
+  margin-bottom: .5rem;
+  padding: .15rem .55rem;
+  background: var(--accent-surface);
+  color: var(--accent);
+  border-radius: .45rem;
+  font-size: .8rem;
+  font-weight: 650;
+}

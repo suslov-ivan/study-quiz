@@ -1,0 +1,12 @@
+{
+  "id": "physical-education",
+  "title": "Физическая культура",
+  "englishTitle": "Physical Education",
+  "order": 2,
+  "sections": [],
+  "exam": {
+    "questions": 60,
+    "maxScore": 100,
+    "passScore": 40
+  }
+}

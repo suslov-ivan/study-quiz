@@ -1,0 +1,86 @@
+.examCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: clamp(1.2rem, 4.5vw, 2.6rem);
+  border: 1px solid var(--exam-border);
+  border-radius: calc(var(--radius) + .35rem);
+  color: var(--text);
+  text-decoration: none;
+  background: radial-gradient(ellipse at 94% 25%, var(--exam-glow) 0, transparent 56%), var(--exam-surface);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.examCard:hover { border-color: var(--accent); background-color: var(--exam-hover); }
+.examCard h2 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.35rem); letter-spacing: -.035em; }
+.examCard p { color: var(--exam-text); }
+.examArrow, .arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 1.22rem;
+  line-height: 1;
+}
+.examArrow { width: clamp(2.65rem, 7vw, 4rem); background: var(--accent); color: var(--accent-ink); font-size: 1.55rem; }
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(.7rem, 2vw, 1.05rem);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lectureCard {
+  composes: surface from '../../../shared/ui/surface.module.scss';
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 100%;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.lectureCard:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.lectureCard h3 { margin: 0; font-size: 1.19rem; letter-spacing: -.02em; }
+.section { margin-top: 2rem; }
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+}
+.sectionLink {
+  padding: .45rem .75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: .55rem;
+  background: var(--surface);
+  font-weight: 650;
+  text-decoration: none;
+}
+.sectionLink:hover { border-color: var(--accent); background: var(--surface-hover); }
+.section h2 { margin: 0; font-size: 1.28rem; }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.footer small { display: block; margin-top: .12rem; font-size: .8rem; }
+.arrow { border: 1px solid var(--border); color: var(--accent); }
+.lectureCard:hover .arrow { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .examCard, .lectureCard { transition: none; }
+}
+
+.examCard + .examCard { margin-top: 1rem; }
+.lectureCard p { color: var(--muted); font-size: .9rem; }
