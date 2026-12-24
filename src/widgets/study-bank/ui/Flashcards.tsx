@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { correctAnswer } from '#entities/lecture'
 import type { Question } from '#entities/lecture'
-import { QuestionSourceBadge } from '#entities/lecture/ui'
+import { QuestionSourceBadge, RichContent, RichAnswer } from '#entities/lecture/ui'
 import { useI18n } from '#shared/i18n'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
@@ -20,7 +19,7 @@ function CardChoices({ question }: { question: Question }) {
     {question.choices && <ul>{question.choices.map(choice => <li key={choice.id}>{choice.label}</li>)}</ul>}
   </div>
   return <ul className={styles.options} lang="ru">
-    {question.options.map(option => <li key={option.id}>{option.label}</li>)}
+    {question.options.map(option => <li key={option.id}><RichContent parts={option.parts} fallback={option.label}/></li>)}
   </ul>
 }
 
@@ -72,7 +71,7 @@ export function Flashcards({ questions, active }: { questions: Question[]; activ
     </div>
     <progress className={styles.bar} value={index + 1} max={questions.length} aria-label={t('cardProgress', { current: index + 1, total: questions.length })}/>
     <div className={styles.questionType}>{t(question.type)}</div>
-    <h2 ref={heading} tabIndex={-1} lang="ru">{question.prompt}</h2>
+    <h2 ref={heading} tabIndex={-1} lang="ru"><RichContent parts={question.promptParts} fallback={question.prompt}/></h2>
     <QuestionSourceBadge question={question} />
     {question.context && <p className={styles.questionContext} lang="ru">{question.context}</p>}
     <CardChoices question={question} />
@@ -82,8 +81,8 @@ export function Flashcards({ questions, active }: { questions: Question[]; activ
     <div id={answerId} className={styles.answer} hidden={!visible}>
       {visible && <>
         <h3>{t('keyAnswer')}</h3>
-        <p lang="ru">{correctAnswer(question)}</p>
-        {question.explanation && <><h3>{t('flashcardExplanation')}</h3><p lang="ru">{question.explanation}</p></>}
+        <p lang="ru"><RichAnswer question={question}/></p>
+        {question.explanation && <><h3>{t('flashcardExplanation')}</h3><p lang="ru"><RichContent fallback={question.explanation}/></p></>}
       </>}
     </div>
     <div className={styles.pager}>

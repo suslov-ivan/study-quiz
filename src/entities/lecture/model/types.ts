@@ -1,4 +1,5 @@
-type Option = { id: string; label: string }
+export type RichPart = { text: string } | { image: string; alt: string; width?: number; height?: number }
+type Option = { id: string; label: string; parts?: RichPart[] }
 export type PlacementItem = Option & { correct: string; image?: string; initial?: string }
 export type PlacementZone = Option & { capacity?: number; parent?: string }
 export type PlacementCell = { label: string; image?: string } | { zone: string }
@@ -14,8 +15,10 @@ export type PlacementQuestion = QuestionBase & {
 type QuestionBase = {
   id: string
   prompt: string
+  promptParts?: RichPart[]
   context?: string
   explanation?: string
+  source?: 'course-test' | 'adapted-test' | 'practice'
   outsideControlTest?: true
 }
 export type Question = QuestionBase & (

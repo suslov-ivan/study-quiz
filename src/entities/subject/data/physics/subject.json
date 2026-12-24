@@ -4,5 +4,53 @@
   "englishTitle": "Physics",
   "order": 4,
   "icon": "atom",
-  "sections": []
+  "sections": [
+    {
+      "id": "1",
+      "title": "Раздел 1. Механика",
+      "lectureIds": [
+        "topic-1",
+        "topic-2",
+        "topic-3",
+        "topic-4",
+        "topic-5"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Раздел 2. Молекулярная физика и термодинамика",
+      "lectureIds": [
+        "topic-6",
+        "topic-7",
+        "topic-8"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Раздел 3. Электростатика",
+      "lectureIds": [
+        "topic-9",
+        "topic-10",
+        "topic-11",
+        "topic-12"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Раздел 4. Постоянный электрический ток",
+      "lectureIds": [
+        "topic-13",
+        "topic-14"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Раздел 5. Магнитное поле",
+      "lectureIds": [
+        "topic-15",
+        "topic-16",
+        "topic-17"
+      ]
+    }
+  ]
 }

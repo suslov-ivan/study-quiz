@@ -2,6 +2,7 @@ import { useI18n } from '#shared/i18n'
 import type { Answer, Question } from '../model/types.ts'
 import { Icon } from '#shared/ui/Icon.tsx'
 import { PlacementField } from './PlacementField.tsx'
+import { RichContent } from './RichContent.tsx'
 import styles from './AnswerField.module.scss'
 
 const instructions = { single: 'singleInstruction', multiple: 'multipleInstruction', text: 'textInstruction', matching: 'matchingInstruction', placement: 'placementInstruction', strike: 'strikeInstruction', dropdown: 'dropdownInstruction' } as const
@@ -61,7 +62,7 @@ export function AnswerField({ question, answer, setAnswer, locked }: {
               if (question.type === 'single') setAnswer(option.id)
               else setAnswer(event.target.checked ? [...selected, option.id] : selected.filter(id => id !== option.id))
             }} />
-          <span lang="ru">{option.label}</span>
+          <span lang="ru"><RichContent parts={option.parts} fallback={option.label}/></span>
           {state && <Icon name={state === 'correct' ? 'check' : 'close'} className={styles.answerIcon} width="18" height="18"/>}
         </label>
       })}

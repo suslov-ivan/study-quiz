@@ -5,6 +5,10 @@ function normalize(text: string) {
     .trim().replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' ')
 }
 
+// Compare plain decimal numbers only; do not coerce units, formulas or empty strings.
+const isDecimal = (value: string) => /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(value.trim())
+const decimal = (value: string) => Number(value.trim().replace(',', '.'))
+
 // Identical cards (e.g. two copies of the same country) may be exchanged.
 function placementSignature(question: PlacementQuestion, answer: string[]) {
   return question.items.map((item, i) => JSON.stringify([answer[i], item.label, item.image ?? ''])).sort()
@@ -28,7 +32,8 @@ export function isCorrect(question: Question, answer: Answer | null) {
     case 'matching': return Array.isArray(answer) && answer.length === question.pairs.length &&
       question.pairs.every((pair, index) => pair.correct === answer[index])
     case 'text': return typeof answer === 'string' &&
-      question.accepted.some(value => normalize(value) === normalize(answer))
+      question.accepted.some(value => normalize(value) === normalize(answer) ||
+        (isDecimal(value) && isDecimal(answer) && decimal(value) === decimal(answer)))
   }
 }
 

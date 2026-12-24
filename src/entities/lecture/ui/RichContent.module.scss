@@ -1,0 +1,29 @@
+.content {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+
+.mathText {
+  font-family: 'Study Math', 'Segoe UI', system-ui, sans-serif;
+}
+
+.image {
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: content-box;
+  max-width: calc(100% - 1rem);
+  max-height: 19rem;
+  height: auto;
+  object-fit: contain;
+  margin: 0.25rem 0.2rem;
+  padding: 0.3rem;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}

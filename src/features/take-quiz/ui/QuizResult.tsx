@@ -2,7 +2,7 @@ import { useI18n } from '#shared/i18n'
 import { useState } from 'react'
 import type { Ref } from 'react'
 import type { Attempt } from '#entities/attempt'
-import { AnswerFeedback, QuestionSourceBadge } from '#entities/lecture/ui'
+import { AnswerFeedback, QuestionSourceBadge, RichContent } from '#entities/lecture/ui'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import type { Result } from '../model/session.ts'
@@ -61,7 +61,7 @@ export function QuizResult({ result, heading, retry, restart, configure, rules }
       </div>
       {entries.length ? <ol className={styles.review}>
         {entries.map(({ item, index }) => <li key={item.id} value={index + 1}>
-          <div className={styles.reviewQuestion}><span className={missed.has(item.id) ? styles.errorText : styles.successText}><Icon name={missed.has(item.id) ? 'close' : 'check'} width="18" height="18"/></span><h4 lang="ru">{number(index + 1)}. {item.prompt}</h4></div>
+          <div className={styles.reviewQuestion}><span className={missed.has(item.id) ? styles.errorText : styles.successText}><Icon name={missed.has(item.id) ? 'close' : 'check'} width="18" height="18"/></span><h4 lang="ru">{number(index + 1)}. <RichContent parts={item.promptParts} fallback={item.prompt}/></h4></div>
           <QuestionSourceBadge question={item} />
           {item.context && <p className={styles.questionContext} lang="ru">{item.context}</p>}
           {item.type === 'strike' && <p className={styles.questionContext} lang="ru">{item.options.map(option => option.label).join(' ')}</p>}

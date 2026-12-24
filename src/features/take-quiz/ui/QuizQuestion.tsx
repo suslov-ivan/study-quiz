@@ -2,7 +2,7 @@ import { useI18n } from '#shared/i18n'
 import { useRef } from 'react'
 import type { Ref } from 'react'
 import type { Answer } from '#entities/lecture'
-import { AnswerFeedback, AnswerField, QuestionSourceBadge } from '#entities/lecture/ui'
+import { AnswerFeedback, AnswerField, QuestionSourceBadge, RichContent } from '#entities/lecture/ui'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import { hasAnswer } from '../model/session.ts'
@@ -31,7 +31,7 @@ export function QuizQuestion({ run, answer, setAnswer, heading, submit, skip, le
       </div>
       <progress aria-label={t('progressLabel')} value={run.index + 1} max={run.questions.length} />
       <div className={styles.questionType}>{t(question.type)}</div>
-      <h2 className={styles.questionHeading} ref={heading} tabIndex={-1} lang="ru">{question.prompt}</h2>
+      <h2 className={styles.questionHeading} ref={heading} tabIndex={-1} lang="ru"><RichContent parts={question.promptParts} fallback={question.prompt}/></h2>
       <QuestionSourceBadge question={question} />
       {question.context && <p className={styles.questionContext} lang="ru">{question.context}</p>}
       <form onSubmit={event => { event.preventDefault(); submit() }}>
