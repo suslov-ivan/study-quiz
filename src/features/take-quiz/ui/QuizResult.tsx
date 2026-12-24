@@ -1,7 +1,10 @@
 import { useI18n } from '#shared/i18n'
+import { useState } from 'react'
 import type { Ref } from 'react'
 import type { Attempt } from '#entities/attempt'
 import { AnswerFeedback, QuestionSourceBadge } from '#entities/lecture/ui'
+import { Icon } from '#shared/ui/Icon.tsx'
+import pageStyles from '#shared/ui/page.module.scss'
 import type { Result } from '../model/session.ts'
 import type { ExamRules } from '#entities/subject'
 import { examGrade } from '../model/exam.ts'
@@ -17,28 +20,52 @@ type Props = {
 }
 
 export function QuizResult({ result, heading, retry, restart, configure, rules }: Props) {
-  const { t, number } = useI18n()
-  const exam = result.run.mode === 'exam'
-  const grade = exam && rules ? examGrade(result.attempt.score, rules) : undefined
-  return <section className={styles.panel}>
+  const { t, number, percent } = useI18n()
+  const { attempt, run } = result
+  const exam = run.mode === 'exam'
+  const grade = exam && rules ? examGrade(attempt.score, rules) : undefined
+  const missed = new Set(attempt.missed)
+  const [errorsOnly, setErrorsOnly] = useState(missed.size > 0)
+  const skipped = run.answers.filter(answer => answer === null).length
+  const entries = run.questions.map((item, index) => ({ item, index })).filter(({ item }) => !errorsOnly || missed.has(item.id))
+  return <>
+    <section className={styles.panel}>
       <h2 ref={heading} tabIndex={-1}>{t('result')}</h2>
-      <p className={styles.score}>{number(result.attempt.score)} <span>/ {number(result.attempt.total)}</span></p>
-      {grade && rules && <p><strong>{t('examPoints', { score: grade.points, max: rules.maxScore })}</strong>
-        {' · '}{grade.passed ? t('passed') : t('failed')}</p>}
-      <p>{t(result.run.mode)} · {t('keyMatches')}</p>
-      {!result.saved && <p role="status">{t('historyUnavailable')}</p>}
-      <div className={styles.actions}>
-        {retry && result.attempt.missed.length > 0 && <button onClick={() => retry(result.attempt)}>{t('retryMistakes')}</button>}
-        <button className={styles.secondary} onClick={restart}>{t('restart')}</button>
-        <button className={styles.secondary} onClick={configure}>{exam ? t('examOverview') : t('configure')}</button>
+      <div className={styles.resultSummary}>
+        <div className={styles.scoreCircle} style={{ '--ratio': attempt.score / attempt.total * 100 + '%' } as React.CSSProperties}>
+          <div><strong>{percent(attempt.score / attempt.total)}</strong><span>{number(attempt.score)} / {number(attempt.total)}</span></div>
+        </div>
+        <div className={styles.resultDetails}>
+          {grade && rules && <p className={grade.passed ? styles.successText : styles.errorText}><strong>{t('examPoints', { score: grade.points, max: rules.maxScore })}</strong> · {t(grade.passed ? 'passed' : 'failed')}</p>}
+          <dl>
+            <div><dt>{t('correctCount')}</dt><dd className={styles.successText}>{number(attempt.score)}</dd></div>
+            <div><dt>{t('mistakesCount')}</dt><dd className={styles.errorText}>{number(missed.size - skipped)}</dd></div>
+            <div><dt>{t('skippedCount')}</dt><dd>{number(skipped)}</dd></div>
+          </dl>
+        </div>
       </div>
-      <h3>{t('review')}</h3>
-      <ol className={styles.review}>
-        {result.run.questions.map((item, index) => <li key={item.id}>
-          <h4 lang="ru">{item.prompt}</h4>
-          <QuestionSourceBadge question={item} />
-          <AnswerFeedback question={item} answer={result.run.answers[index]} />
-        </li>)}
-      </ol>
+      {!result.saved && <p role="status" className={styles.hint}>{t('historyUnavailable')}</p>}
+      <div className={styles.actions}>
+        {retry && missed.size > 0 && <button className={pageStyles.primary} onClick={() => retry(attempt)}>{t('retryMistakes')}</button>}
+        <button className={retry && missed.size ? pageStyles.secondary : pageStyles.primary} onClick={restart}>{t('restart')}</button>
+        <button className={pageStyles.secondary} onClick={configure}>{exam ? t('examOverview') : t('configure')}</button>
+      </div>
     </section>
+    <section className={styles.reviewSection}>
+      <div className={styles.reviewHeader}>
+        <h3>{t('review')}</h3>
+        <div className={styles.presets}>
+          <button aria-pressed={!errorsOnly} onClick={() => setErrorsOnly(false)}>{t('allAnswers')} ({number(attempt.total)})</button>
+          <button aria-pressed={errorsOnly} onClick={() => setErrorsOnly(true)}>{t('onlyMistakes')} ({number(missed.size)})</button>
+        </div>
+      </div>
+      {entries.length ? <ol className={styles.review}>
+        {entries.map(({ item, index }) => <li key={item.id} value={index + 1}>
+          <div className={styles.reviewQuestion}><span className={missed.has(item.id) ? styles.errorText : styles.successText}><Icon name={missed.has(item.id) ? 'close' : 'check'} width="18" height="18"/></span><h4 lang="ru">{number(index + 1)}. {item.prompt}</h4></div>
+          <QuestionSourceBadge question={item} />
+          <AnswerFeedback question={item} answer={run.answers[index]} />
+        </li>)}
+      </ol> : <p className={styles.noMistakes}>{t('noMistakes')}</p>}
+    </section>
+  </>
 }

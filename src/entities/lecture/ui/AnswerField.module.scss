@@ -33,3 +33,12 @@
   padding: .35rem;
   font: inherit;
 }
+
+.option[data-state='correct'] { border-color: var(--success-border); background: var(--success-surface); }
+.option[data-state='correct'] .answerIcon { color: var(--success-text); }
+.option[data-state='incorrect'] { border-color: var(--error-border); background: var(--error-surface); }
+.option[data-state='incorrect'] .answerIcon { color: var(--error-text); }
+.answerIcon { margin-left: auto; flex-shrink: 0; }
+.text::placeholder { color: var(--subtle); }
+.matchingRow { padding: .65rem .75rem; }
+@media (max-width: 36rem) { .matchingRow { align-items: stretch; flex-direction: column; } }

@@ -11,11 +11,11 @@ import { NotFoundPage } from '#pages/not-found'
 import { SectionPage } from '#pages/section'
 import { TrainingPage } from '#pages/training'
 import { StatisticsPage } from '#pages/statistics'
-import { examRoute, homePath, lectureRoute, sectionRoute, statisticsPath, statisticsRoute, subjectRoute, trainingRoute } from '#shared/routes'
+import { examRoute, homePath, subjectPath, lectureRoute, sectionRoute, statisticsPath, statisticsRoute, subjectRoute, trainingRoute } from '#shared/routes'
 import styles from './App.module.scss'
 
 function Header() {
-  const { locale, setLocale, t } = useI18n()
+  const { t } = useI18n()
   const subject = findSubject(useMatch('/subjects/:subjectId/*')?.params.subjectId)
   return <header className={styles.header}>
     <div className={styles.shell + ' ' + styles.headerRow}>
@@ -24,15 +24,10 @@ function Header() {
           width="36" height="36" alt="" />
         <span>study-quiz</span>
       </Link>
-      <div className={styles.headerControls}>
-        <NavLink className={styles.statisticsLink} to={homePath} end>{t('subjects')}</NavLink>
-        {subject && <NavLink className={styles.statisticsLink} to={statisticsPath(subject.id)}>{t('statistics')}</NavLink>}
-        <select className={styles.language} aria-label={t('language')} value={locale}
-          onChange={event => setLocale(event.target.value === 'en' ? 'en' : 'ru')}>
-          <option value="ru" lang="ru">Русский</option>
-          <option value="en" lang="en">English</option>
-        </select>
-      </div>
+      <nav className={styles.nav} aria-label={t('navigation')}>
+        <NavLink className={styles.navLink} to={homePath} end>{t('subjects')}</NavLink>
+        {subject && <><NavLink className={styles.navLink} to={subjectPath(subject.id)} end>{t('lectures')}</NavLink><NavLink className={styles.navLink} to={statisticsPath(subject.id)}>{t('statistics')}</NavLink></>}
+      </nav>
     </div>
   </header>
 }

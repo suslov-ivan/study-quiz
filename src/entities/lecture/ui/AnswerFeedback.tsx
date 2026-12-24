@@ -1,6 +1,7 @@
 import { useI18n } from '#shared/i18n'
 import type { Answer, Question } from '../model/types.ts'
 import { correctAnswer, describeAnswer, isCorrect } from '../model/answer.ts'
+import { Icon } from '#shared/ui/Icon.tsx'
 import styles from './AnswerFeedback.module.scss'
 
 export function AnswerFeedback({ question, answer }: { question: Question; answer: Answer | null }) {
@@ -8,9 +9,11 @@ export function AnswerFeedback({ question, answer }: { question: Question; answe
   const correct = isCorrect(question, answer)
   const answerText = describeAnswer(question, answer)
   return <div className={correct ? styles.correct : styles.incorrect}>
-    <strong>{t(answer === null ? 'answerSkipped' : correct ? 'answerMatchesKey' : 'answerDiffersFromKey')}</strong>
-    <p>{t('yourAnswer')} — {answerText ? <span lang="ru">{answerText}</span> : t('noAnswer')}</p>
-    <p>{t('keyAnswer')} — <span lang="ru">{correctAnswer(question)}</span></p>
-    {question.explanation && <p lang="ru">{question.explanation}</p>}
+    <strong className={styles.status}><Icon name={correct ? 'check' : answer === null ? 'info' : 'close'} width="18" height="18"/>{t(answer === null ? 'answerSkipped' : correct ? 'answerMatchesKey' : 'answerDiffersFromKey')}</strong>
+    <dl className={styles.answers}>
+      <div><dt>{t('yourAnswer')}</dt><dd>{answerText ? <span lang="ru">{answerText}</span> : t('noAnswer')}</dd></div>
+      <div><dt>{t('keyAnswer')}</dt><dd lang="ru">{correctAnswer(question)}</dd></div>
+    </dl>
+    {question.explanation && <div className={styles.explanation}><h4>{t('flashcardExplanation')}</h4><p lang="ru">{question.explanation}</p></div>}
   </div>
 }

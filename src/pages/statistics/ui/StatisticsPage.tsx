@@ -21,8 +21,8 @@ export function StatisticsPage({ subject }: { subject: Subject }) {
       attempts: readHistory(topicHistoryKey(subject.id, lecture.id)),
     }
   })
-  const sectionEntries = subject.groups.flatMap(({ id, title }) => id ? [{
-    href: sectionPath(subject.id, id), title, lang: 'ru', attempts: readHistory(subjectHistoryKey(subject.id, sectionHistoryKey(id))),
+  const sectionEntries = subject.groups.flatMap(({ id, title, englishTitle }) => id ? [{
+    href: sectionPath(subject.id, id), title: locale === 'en' && englishTitle ? englishTitle : title, lang: locale === 'en' && englishTitle ? 'en' : 'ru', attempts: readHistory(subjectHistoryKey(subject.id, sectionHistoryKey(id))),
   }] : [])
   const allEntries = [{
     href: trainingPath(subject.id), title: t('subjectTraining'), lang: locale,
@@ -52,11 +52,7 @@ export function StatisticsPage({ subject }: { subject: Subject }) {
       <p>{locale === 'en' && subject.englishTitle ? subject.englishTitle : subject.title}</p>
       <p>{t('statisticsScope')}</p>
     </div>
-    {!overall.count ? <section className={styles.panel}>
-      <p>{t('noAttempts')}</p>
-      <p><Link to={subjectPath(subject.id)}>{t('chooseLecture')}</Link></p>
-    </section> : <>
-      <dl className={styles.metrics}>
+    <dl className={styles.metrics}>
         <div className={styles.panel}><dt>{t('completedAttempts')}</dt><dd>{number(overall.count)}</dd></div>
         <div className={styles.panel}><dt>{t('answeredQuestions')}</dt><dd>{number(overall.answered)}</dd></div>
         <div className={styles.panel}>
@@ -64,6 +60,10 @@ export function StatisticsPage({ subject }: { subject: Subject }) {
           <dd>{overall.accuracy === undefined ? '—' : percent(overall.accuracy)}</dd>
         </div>
       </dl>
+      {!overall.count ? <section className={styles.empty}>
+        <h2>{t('noAttempts')}</h2>
+        <Link className={pageStyles.primary} to={subjectPath(subject.id)}>{t('chooseLecture')}</Link>
+      </section> : <>
       {rules && <section className={styles.panel}>
         <h2>{t('examTitle')}</h2>
         {exam.latest && exam.best ? <dl className={styles.details}>

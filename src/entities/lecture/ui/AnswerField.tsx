@@ -1,5 +1,6 @@
 import { useI18n } from '#shared/i18n'
 import type { Answer, Question } from '../model/types.ts'
+import { Icon } from '#shared/ui/Icon.tsx'
 import styles from './AnswerField.module.scss'
 
 const instructions = { single: 'singleInstruction', multiple: 'multipleInstruction', text: 'textInstruction', matching: 'matchingInstruction' } as const
@@ -27,14 +28,21 @@ export function AnswerField({ question, answer, setAnswer, locked }: {
       </label>)}
     </> : question.type === 'text'
       ? <input className={styles.text} aria-label={t('yourAnswer')} value={typeof answer === 'string' ? answer : ''}
-          onChange={event => setAnswer(event.target.value)} autoComplete="off" />
-      : question.options.map(option => <label key={option.id} className={styles.option}>
+          onChange={event => setAnswer(event.target.value)} autoComplete="off" placeholder={t('textInstruction')} />
+      : question.options.map(option => {
+        const isKey = question.type === 'single'
+          ? option.id === question.correct || question.alternatives?.includes(option.id)
+          : question.correct.includes(option.id)
+        const state = locked ? isKey ? 'correct' : selected.includes(option.id) ? 'incorrect' : undefined : undefined
+        return <label key={option.id} className={styles.option} data-state={state}>
           <input type={question.type === 'single' ? 'radio' : 'checkbox'} name="answer"
             checked={selected.includes(option.id)} onChange={event => {
               if (question.type === 'single') setAnswer(option.id)
               else setAnswer(event.target.checked ? [...selected, option.id] : selected.filter(id => id !== option.id))
             }} />
           <span lang="ru">{option.label}</span>
-        </label>)}
+          {state && <Icon name={state === 'correct' ? 'check' : 'close'} className={styles.answerIcon} width="18" height="18"/>}
+        </label>
+      })}
   </fieldset>
 }

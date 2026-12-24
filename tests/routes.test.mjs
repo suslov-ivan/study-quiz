@@ -16,7 +16,7 @@ function readSubject(id) {
 }
 
 test('subject routes isolate topics, exams, sections and statistics', () => {
-  for (const id of ['itis', 'physical-education']) {
+  for (const id of ['itis', 'physical-education', 'mathematics', 'physics', 'russian-history', 'project-activity']) {
     assert.equal(subjectPath(id), '/subjects/' + id + '/')
     assert.equal(lecturePath(id, 'one'), subjectPath(id) + 'topics/one/')
     assert.equal(sectionPath(id, 'one'), subjectPath(id) + 'sections/one/')
@@ -80,4 +80,15 @@ test('subject-specific history prevents collisions', t => {
   assert.equal(saveAttempt(itis, attempt), true)
   assert.deepEqual(readHistory(itis), [attempt])
   assert.deepEqual(readHistory(pe), [])
+})
+
+test('new subject configs are discoverable and empty subjects are supported', () => {
+  for (const id of ['mathematics', 'physics', 'russian-history', 'project-activity']) {
+    assert.equal(readSubject(id).id, id)
+  }
+  const empty = createSubject({ id: 'example', title: 'Example', sections: [] }, [])
+  assert.deepEqual(empty.lectures, [])
+  assert.deepEqual(empty.groups, [])
+  assert.deepEqual(sectionQuestions(empty.lectures), [])
+  assert.equal(empty.exam, undefined)
 })

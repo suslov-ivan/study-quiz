@@ -8,5 +8,6 @@
     "questions": 60,
     "maxScore": 100,
     "passScore": 40
-  }
+  },
+  "icon": "activity"
 }

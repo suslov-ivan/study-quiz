@@ -1,9 +1,26 @@
-.list { display: grid; gap: .9rem; padding: 0; list-style: none; }
-.card { composes: surface from '../../../shared/ui/surface.module.scss'; padding: 0; overflow: hidden; }
-.subject { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem; color: var(--text); text-decoration: none; }
-.subject:hover { background: var(--surface-hover); }
-.subject h2 { margin: 0; font-size: clamp(1.1rem, 2.8vw, 1.45rem); }
-.subject p { color: var(--muted); font-size: .9rem; }
-.subject span { flex: none; color: var(--accent); font-size: 1.35rem; }
-.stats { display: block; border-top: 1px solid var(--border); padding: .65rem 1.4rem; font-size: .88rem; text-decoration: none; }
-.stats:hover { background: var(--surface-hover); }
+.heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; }
+.heading > div { margin-bottom: 0; }
+.totals { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.totals span { padding-inline: .25rem; }
+.list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.card { composes: surface from '../../../shared/ui/surface.module.scss'; display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: border-color .15s; }
+.card:hover { border-color: var(--border-strong); }
+.subject { display: flex; align-items: flex-start; gap: .9rem; padding: 1.35rem; color: var(--text); text-decoration: none; flex: 1; }
+.icon { display: grid; place-items: center; flex: none; width: 3.15rem; height: 3.15rem; border: 1px solid #425779; border-radius: .7rem; background: #263a58; color: #a8c5ff; }
+.icon[data-icon='activity'] { background: #1c3a33; border-color: #355e50; color: #a0e0bf; }
+.title { flex: 1; min-width: 0; }
+.title h2 { margin: .05rem 0 0; font-size: clamp(1.12rem, 2vw, 1.35rem); font-weight: 650; letter-spacing: -.025em; }
+.title p { color: var(--muted); font-size: .9rem; }
+.cardBody { padding: 0 1.35rem 1.35rem; }
+.progressRow { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: .35rem 0 .6rem; color: var(--muted); font-size: .85rem; }
+.progressRow strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.track { height: .4rem; border-radius: 30px; overflow: hidden; background: var(--border); margin-bottom: 1.25rem; }
+.track > div { background: var(--accent); height: 100%; border-radius: inherit; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.actions a:first-child { flex: 1; }
+.empty { display: grid; place-items: center; min-height: 12rem; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
+.empty h2 { font-size: 1rem; }
+@media (max-width: 52rem) { .list { grid-template-columns: 1fr; } .heading { align-items: flex-start; flex-direction: column; gap: .5rem; } }
+@media (max-width: 29rem) { .subject, .cardBody { padding-inline: 1rem; } .actions a { flex: 1 1 100%; } }
+
+.emptyNote { color: var(--muted); font-size: .85rem; min-height: 2.35rem; margin: .35rem 0 1.25rem; }

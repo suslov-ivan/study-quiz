@@ -7,6 +7,7 @@ export type SubjectConfig = {
   title: string
   englishTitle?: string
   order?: number
+  icon?: 'book' | 'monitor' | 'activity' | 'calculator' | 'atom' | 'landmark' | 'clipboard'
   sections?: SectionConfig[]
   exam?: ExamRules
 }

@@ -11,12 +11,14 @@ import { QuizQuestion } from './QuizQuestion.tsx'
 import { QuizResult } from './QuizResult.tsx'
 import { QuizSetup } from './QuizSetup.tsx'
 import styles from './TakeQuiz.module.scss'
+import pageStyles from '#shared/ui/page.module.scss'
+import { Icon } from '#shared/ui/Icon.tsx'
 
 type TrainingBank = Pick<Lecture, 'id' | 'questions'>
 type Props = { bank: TrainingBank; lectures?: never; rules?: never; historyKey?: never } | { bank?: never; lectures: Lecture[]; rules: ExamRules; historyKey: string }
 
 export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
-  const { t } = useI18n()
+  const { t, number } = useI18n()
   const exam = !bank
   const session = useQuizSession(bank?.id ?? historyKey!, exam ? 'exam' : 'study')
   const heading = useRef<HTMLHeadingElement>(null)
@@ -61,12 +63,15 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
     const available = canBuildExam(lectures, rules)
 
     return <section className={styles.panel}>
-      <h2>{t('mockAssessment')}</h2>
-      <p>{t('examSize', { count: rules.questions })}</p>
-      <p>{t('examThreshold', { max: rules.maxScore, pass: rules.passScore })}</p>
-      <p>{t('examWeights')}</p>
+      <div className={styles.setupHeading}><h2>{t('mockAssessment')}</h2><p>{t('examFeedback')}</p></div>
+      <dl className={styles.examMetrics}>
+        <div><dt>{t('questionCountLabel')}</dt><dd>{number(rules.questions)}</dd></div>
+        <div><dt>{t('maxPoints')}</dt><dd>{number(rules.maxScore)}</dd></div>
+        <div><dt>{t('passMark')}</dt><dd>{number(rules.passScore)}</dd></div>
+      </dl>
+      <p className={styles.hint}>{t('examWeights')}</p>
       {!available && <p role="status">{t('examUnavailable')}</p>}
-      <div className={styles.actions}><button disabled={!available} onClick={start}>{t('startExam')}</button></div>
+      <div className={styles.actions}><button className={pageStyles.primary} disabled={!available} onClick={start}>{t('startExam')} <Icon name="arrow" width="18" height="18"/></button></div>
       <AttemptHistory attempts={session.history.filter(attempt => attempt.mode === "exam" && attempt.total === rules.questions)} rules={rules} />
     </section>
   }
