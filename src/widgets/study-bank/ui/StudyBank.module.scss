@@ -3,6 +3,7 @@
 .modes a:hover { color: var(--text); }
 .modes a[aria-current='page'] { background: var(--accent-surface); color: var(--accent); }
 .card { composes: surface from '../../../shared/ui/surface.module.scss'; }
+.empty { margin: 0; color: var(--muted); }
 .topRow { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
 .progress { margin: 0; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .jump { display: flex; gap: .35rem; }

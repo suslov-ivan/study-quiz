@@ -44,6 +44,23 @@ test('the two subject catalogs use explicit sections and retain all topics', () 
   }
 })
 
+test('Russian history follows the eight course sections and 26 numbered topics', () => {
+  const history = readSubject('russian-history')
+  const topicIds = numbers => numbers.map(n => 'topic-' + n)
+  const range = (first, last) => Array.from({ length: last - first + 1 }, (_, i) => first + i)
+  assert.equal(history.lectures.length, 26)
+  assert.deepEqual(history.lectures.map(lecture => lecture.id), topicIds(range(1, 26)))
+  assert.deepEqual(history.groups.map(group => group.id), range(1, 8).map(String))
+  assert.deepEqual(history.groups.map(group => group.lectures.map(lecture => lecture.id)),
+    [[1], [2], [3, 4], range(5, 8), range(9, 12), range(13, 17), range(18, 25), [26]].map(topicIds))
+  for (const group of history.groups) {
+    for (const lecture of group.lectures) {
+      assert.equal(lecture.topic, group.title)
+      assert.match(lecture.title, new RegExp('^Тема ' + lecture.order + '\\. '))
+    }
+  }
+})
+
 test('a new subject can have optional sections and optional exam rules', () => {
   const topics = [{ id: 'a', title: 'Alpha', questions: [] }, { id: 'b', title: 'Beta', questions: [] }]
   const config = { id: 'math', title: 'Mathematics', sections: [{id: 'algebra', title: 'Algebra', lectureIds: ['a']}] }

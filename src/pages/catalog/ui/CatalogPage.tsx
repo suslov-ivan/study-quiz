@@ -34,6 +34,7 @@ export function CatalogPage({ subject }: { subject: Subject }) {
   const query = normalize(search)
   const groups = subject.groups.map(group => ({
     ...group,
+    hasQuestions: group.lectures.some(lecture => lecture.questions.length > 0),
     lectures: group.lectures.filter(lecture => {
       const hasAttempt = Boolean(histories.get(lecture.id)?.length)
       if (filter === 'notAttempted' && hasAttempt || filter === 'attempted' && !hasAttempt) return false
@@ -54,18 +55,18 @@ export function CatalogPage({ subject }: { subject: Subject }) {
         <progress value={attempted} max={subject.lectures.length || 1} aria-label={t('topicsAttempted')} />
       </div>
     </div>
-    <div className={styles.quickActions}>
-      <Link className={styles.trainingCard} to={trainingPath(subject.id)}>
+    {(total > 0 || subject.exam) && <div className={styles.quickActions}>
+      {total > 0 && <Link className={styles.trainingCard} to={trainingPath(subject.id)}>
         <span className={styles.actionIcon}><Icon name="layers" width="24" height="24"/></span>
         <div><h2>{t('subjectTraining')}</h2><p>{t('subjectTrainingDescription')}</p></div>
         <Icon name="arrow" className={styles.actionArrow}/>
-      </Link>
+      </Link>}
       {subject.exam && <Link className={styles.examCard} to={examPath(subject.id)}>
         <span className={styles.actionIcon}><Icon name="target" width="24" height="24"/></span>
         <div><h2>{t('examTitle')}</h2><p>{questionCount(subject.exam.questions)} · {t('examPassShort', { pass: subject.exam.passScore })}</p></div>
         <Icon name="arrow" className={styles.actionArrow}/>
       </Link>}
-    </div>
+    </div>}
     <div className={styles.listHeader}>
       <h2>{t('lectures')} <span>{number(shown)}</span></h2>
       <div className={styles.toolbar}>
@@ -80,10 +81,10 @@ export function CatalogPage({ subject }: { subject: Subject }) {
       </div>
     </div>
     {locale === 'en' && <p className={styles.notice}>{t('contentLanguage')}</p>}
-    {groups.length ? groups.map(({ id, title, englishTitle, lectures: topics }) => <section key={id ?? title} className={styles.section}>
+    {groups.length ? groups.map(({ id, title, englishTitle, hasQuestions, lectures: topics }) => <section key={id ?? title} className={styles.section}>
       {title && <div className={styles.sectionHeader}>
         <h3>{locale === 'en' && englishTitle ? englishTitle : title}</h3>
-        {id && <Link className={styles.sectionLink} to={sectionPath(subject.id, id)} aria-label={t('sectionQuizFor', { title })}>{t('sectionQuiz')} <Icon name="arrow" width="16" height="16"/></Link>}
+        {id && hasQuestions && <Link className={styles.sectionLink} to={sectionPath(subject.id, id)} aria-label={t('sectionQuizFor', { title })}>{t('sectionQuiz')} <Icon name="arrow" width="16" height="16"/></Link>}
       </div>}
       <ul className={styles.catalog}>
         {topics.map(lecture => {

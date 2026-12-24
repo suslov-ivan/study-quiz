@@ -4,5 +4,80 @@
   "englishTitle": "History of Russia",
   "order": 5,
   "icon": "landmark",
-  "sections": []
+  "sections": [
+    {
+      "id": "1",
+      "title": "Раздел 1. Общие вопросы курса",
+      "lectureIds": [
+        "topic-1"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Раздел 2. Народы и государства на территории современной России в древности. Русь в IX – первой трети XIII в.",
+      "lectureIds": [
+        "topic-2"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Раздел 3. Русь в XIII–XV вв.",
+      "lectureIds": [
+        "topic-3",
+        "topic-4"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Раздел 4. Россия в XVI–XVII вв.",
+      "lectureIds": [
+        "topic-5",
+        "topic-6",
+        "topic-7",
+        "topic-8"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Раздел 5. Россия в XVIII в.",
+      "lectureIds": [
+        "topic-9",
+        "topic-10",
+        "topic-11",
+        "topic-12"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Раздел 6. Российская империя в XIX – начале XX в.",
+      "lectureIds": [
+        "topic-13",
+        "topic-14",
+        "topic-15",
+        "topic-16",
+        "topic-17"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Раздел 7. Россия и СССР в советскую эпоху (1917–1991 гг.)",
+      "lectureIds": [
+        "topic-18",
+        "topic-19",
+        "topic-20",
+        "topic-21",
+        "topic-22",
+        "topic-23",
+        "topic-24",
+        "topic-25"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Раздел 8. Современная Российская Федерация",
+      "lectureIds": [
+        "topic-26"
+      ]
+    }
+  ]
 }

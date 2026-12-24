@@ -9,6 +9,7 @@ import styles from './StudyBank.module.scss'
 export function StudyBank({ bank }: { bank: Pick<Lecture, 'id' | 'questions'> }) {
   const { t } = useI18n()
   const [params] = useSearchParams()
+  if (!bank.questions.length) return <section className={styles.card}><p className={styles.empty}>{t('noQuestionsYet')}</p></section>
   const showingCards = params.get('mode') === 'cards'
   const quizParams = new URLSearchParams(params)
   quizParams.delete('mode')

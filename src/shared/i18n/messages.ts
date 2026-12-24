@@ -1,4 +1,5 @@
 const ru = {
+  noQuestionsYet: "Вопросы пока не добавлены.",
   noTopicsYet: "Темы пока не добавлены",
   subjectEmptyDescription: "Здесь появятся учебные материалы и вопросы по предмету.",
   navigation: "Основная навигация",
@@ -136,6 +137,7 @@ const ru = {
   contentLanguage: "Вопросы и объяснения доступны на русском.",
 }
 const en = {
+  noQuestionsYet: "No questions have been added yet.",
   noTopicsYet: "No topics yet",
   subjectEmptyDescription: "Study materials and questions will appear here when added.",
   navigation: "Main navigation",
