@@ -1,9 +1,10 @@
 import { useI18n } from '#shared/i18n'
 import type { Answer, Question } from '../model/types.ts'
 import { Icon } from '#shared/ui/Icon.tsx'
+import { PlacementField } from './PlacementField.tsx'
 import styles from './AnswerField.module.scss'
 
-const instructions = { single: 'singleInstruction', multiple: 'multipleInstruction', text: 'textInstruction', matching: 'matchingInstruction' } as const
+const instructions = { single: 'singleInstruction', multiple: 'multipleInstruction', text: 'textInstruction', matching: 'matchingInstruction', placement: 'placementInstruction', strike: 'strikeInstruction', dropdown: 'dropdownInstruction' } as const
 export function AnswerField({ question, answer, setAnswer, locked }: {
   question: Question; answer: Answer; setAnswer: (answer: Answer) => void; locked: boolean
 }) {
@@ -11,9 +12,29 @@ export function AnswerField({ question, answer, setAnswer, locked }: {
   const selected = Array.isArray(answer) ? answer : [answer]
   return <fieldset disabled={locked} className={styles.answers}>
     <legend>{t(instructions[question.type])}</legend>
-    {question.type === 'matching' ? <>
+    {question.type === 'placement' ? <PlacementField key={question.id} question={question} answer={answer} setAnswer={setAnswer} locked={locked}/> :
+      question.type === 'strike' ? <div className={styles.fragments} lang="ru">
+        {question.options.map(option => <button key={option.id} type="button" className={styles.fragment}
+          aria-pressed={selected.includes(option.id)}
+          data-state={locked ? option.id === question.correct ? 'correct' : selected.includes(option.id) ? 'incorrect' : undefined : undefined}
+          onClick={() => setAnswer(selected.includes(option.id) ? '' : option.id)}>{option.label}</button>)}
+      </div> : question.type === 'dropdown' ? <select className={styles.text} aria-label={t('yourAnswer')} lang="ru"
+          value={typeof answer === 'string' ? answer : ''} onChange={event => setAnswer(event.target.value)}>
+          <option value="" lang={locale}>{t('selectOption')}</option>
+          {question.options.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+        </select> : question.type === 'matching' ? <>
       {question.figure && <img className={styles.figure} src={import.meta.env.BASE_URL + question.figure} alt={question.figureAlt} lang="ru" />}
-      {question.pairs.map((pair, index) => <label key={pair.label} className={styles.matchingRow}>
+      {question.presentation === 'radio' && question.choices ? <div className={styles.matrixScroll}>
+        <table className={styles.matrix}><thead><tr><th></th>{question.choices.map(choice => <th key={choice.id} scope="col">{choice.label}</th>)}</tr></thead>
+          <tbody>{question.pairs.map((pair, index) => <tr key={pair.label}>
+            <th scope="row" lang="ru">{pair.label}</th>
+            {question.choices!.map(choice => <td key={choice.id} data-state={locked ? choice.id === pair.correct ? 'correct' : selected[index] === choice.id ? 'incorrect' : undefined : undefined}>
+              <input type="radio" name={'matrix-' + index} aria-label={pair.label + ': ' + choice.label} checked={selected[index] === choice.id}
+                onChange={() => { const next = question.pairs.map((_, i) => selected[i] ?? ''); next[index] = choice.id; setAnswer(next) }}/>
+            </td>)}
+          </tr>)}</tbody>
+        </table>
+      </div> : question.pairs.map((pair, index) => <label key={pair.label} className={styles.matchingRow}>
         <span lang="ru">{pair.label}</span>
         <select aria-label={pair.label} lang="ru" value={Array.isArray(answer) ? answer[index] : ''} onChange={event => {
           const next = Array.isArray(answer) ? [...answer] : question.pairs.map(() => '')

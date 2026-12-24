@@ -6,7 +6,7 @@
 .status { display: inline-flex; align-items: center; gap: .45rem; font-size: .94rem; }
 .answers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .8rem; margin: .75rem 0; }
 .answers dt { color: var(--muted); font-size: .78rem; }
-.answers dd { margin: .15rem 0 0; font-size: .92rem; font-weight: 580; overflow-wrap: anywhere; }
+.answers dd { margin: .15rem 0 0; font-size: .92rem; font-weight: 580; overflow-wrap: anywhere; white-space: pre-line; }
 .explanation { border-top: 1px solid var(--border-strong); margin-top: .8rem; padding-top: .75rem; }
 .explanation h4 { margin: 0; font-size: .82rem; }
 .explanation p { font-size: .92rem; line-height: 1.55; }

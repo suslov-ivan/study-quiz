@@ -22,6 +22,8 @@ export function prepare(
   if (!shuffleOptions) return selected
 
   return selected.map(question => {
+    if (question.type === 'strike') return question // fragment positions are part of the sentence
+    if (question.type === 'placement') return { ...question, items: shuffle(question.items) }
     if ('options' in question) return { ...question, options: shuffle(question.options) }
     if (question.type === 'matching' && question.choices) return { ...question, choices: shuffle(question.choices) }
     return question
@@ -35,6 +37,7 @@ export function summarize(questions: Question[], answers: (Answer | null)[], mod
 
 export function emptyAnswer(question: Question): Answer {
   if (question.type === 'matching') return question.pairs.map(() => '')
+  if (question.type === 'placement') return question.items.map(item => item.initial ?? '')
   return question.type === 'multiple' ? [] : ''
 }
 

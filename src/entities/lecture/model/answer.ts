@@ -1,8 +1,13 @@
-import type { Answer, Question } from './types.ts'
+import type { Answer, PlacementQuestion, Question } from './types.ts'
 
 function normalize(text: string) {
   return text.normalize('NFC').toLocaleLowerCase('ru').replaceAll('ё', 'е')
     .trim().replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' ')
+}
+
+// Identical cards (e.g. two copies of the same country) may be exchanged.
+function placementSignature(question: PlacementQuestion, answer: string[]) {
+  return question.items.map((item, i) => JSON.stringify([answer[i], item.label, item.image ?? ''])).sort()
 }
 
 export function isCorrect(question: Question, answer: Answer | null) {
@@ -10,6 +15,14 @@ export function isCorrect(question: Question, answer: Answer | null) {
   switch (question.type) {
     case 'single': return typeof answer === 'string' &&
       (answer === question.correct || question.alternatives?.includes(answer) === true)
+    case 'strike':
+    case 'dropdown': return typeof answer === 'string' && answer === question.correct
+    case 'placement': {
+      if (!Array.isArray(answer) || answer.length !== question.items.length ||
+          !answer.every(id => question.zones.some(zone => zone.id === id))) return false
+      const expected = placementSignature(question, question.items.map(item => item.correct))
+      return placementSignature(question, answer).every((value, i) => value === expected[i])
+    }
     case 'multiple': return Array.isArray(answer) && new Set(answer).size === question.correct.length &&
       answer.length === question.correct.length && question.correct.every(id => answer.includes(id))
     case 'matching': return Array.isArray(answer) && answer.length === question.pairs.length &&
@@ -22,6 +35,13 @@ export function isCorrect(question: Question, answer: Answer | null) {
 export function describeAnswer(question: Question, answer: Answer | null) {
   if (answer === null) return ''
   if (question.type === 'text') return typeof answer === 'string' ? answer.trim() : ''
+  if (question.type === 'placement') {
+    if (!Array.isArray(answer)) return ''
+    return question.zones.map(zone => {
+      const labels = question.items.filter((_, i) => answer[i] === zone.id).map(item => item.label)
+      return zone.label + ' — ' + (labels.join('; ') || '…')
+    }).join('\n')
+  }
   if (question.type === 'matching') {
     if (!Array.isArray(answer)) return ''
     return question.pairs.map((pair, index) => {
@@ -36,11 +56,8 @@ export function describeAnswer(question: Question, answer: Answer | null) {
 
 export function correctAnswer(question: Question) {
   if (question.type === 'text') return question.accepted[0]
+  if (question.type === 'placement') return describeAnswer(question, question.items.map(item => item.correct))
   if (question.type === 'matching') return describeAnswer(question, question.pairs.map(pair => pair.correct))
-  if (question.type === 'single' && question.alternatives) {
-    return [question.correct, ...question.alternatives]
-      .map(id => describeAnswer(question, id)).join(' / ')
-  }
   if (question.type === 'single' && question.alternatives) {
     return [question.correct, ...question.alternatives]
       .map(id => describeAnswer(question, id)).join(' / ')

@@ -1,15 +1,30 @@
 type Option = { id: string; label: string }
+export type PlacementItem = Option & { correct: string; image?: string; initial?: string }
+export type PlacementZone = Option & { capacity?: number; parent?: string }
+export type PlacementCell = { label: string; image?: string } | { zone: string }
+export type PlacementQuestion = QuestionBase & {
+  type: 'placement'
+  items: PlacementItem[]
+  zones: PlacementZone[]
+  layout?: 'columns' | 'table' | 'tree'
+  rows?: PlacementCell[][]
+  figure?: string
+  figureAlt?: string
+}
 type QuestionBase = {
   id: string
   prompt: string
+  context?: string
   explanation?: string
   outsideControlTest?: true
 }
 export type Question = QuestionBase & (
   | { type: 'single'; options: Option[]; correct: string; alternatives?: string[] }
+  | { type: 'strike' | 'dropdown'; options: Option[]; correct: string }
+  | PlacementQuestion
   | { type: 'multiple'; options: Option[]; correct: string[] }
   | { type: 'text'; accepted: string[] }
-  | ({ type: 'matching'; pairs: { label: string; correct: string }[] } & (
+  | ({ type: 'matching'; presentation?: 'radio'; pairs: { label: string; correct: string }[] } & (
       | { figure: string; figureAlt: string; choices?: never }
       | { choices: Option[]; figure?: never; figureAlt?: never }
     ))

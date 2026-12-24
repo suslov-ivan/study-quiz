@@ -9,6 +9,11 @@ import styles from './StudyBank.module.scss'
 
 function CardChoices({ question }: { question: Question }) {
   if (question.type === 'text') return null
+  if (question.type === 'placement') return <div className={styles.matching} lang="ru">
+    <ul>{question.zones.map(zone => <li key={zone.id}>{zone.label}</li>)}</ul>
+    <ul>{question.items.map(item => <li key={item.id}>{item.image && <img className={styles.figure} src={import.meta.env.BASE_URL + item.image} alt=""/>}{item.label}</li>)}</ul>
+  </div>
+  if (question.type === 'strike') return <p lang="ru">{question.options.map(option => option.label).join(' ')}</p>
   if (question.type === 'matching') return <div className={styles.matching} lang="ru">
     {question.figure && <img className={styles.figure} src={import.meta.env.BASE_URL + question.figure} alt={question.figureAlt} />}
     <ul>{question.pairs.map(pair => <li key={pair.label}>{pair.label}</li>)}</ul>
@@ -69,6 +74,7 @@ export function Flashcards({ questions, active }: { questions: Question[]; activ
     <div className={styles.questionType}>{t(question.type)}</div>
     <h2 ref={heading} tabIndex={-1} lang="ru">{question.prompt}</h2>
     <QuestionSourceBadge question={question} />
+    {question.context && <p className={styles.questionContext} lang="ru">{question.context}</p>}
     <CardChoices question={question} />
     <button className={styles.reveal} type="button" aria-controls={answerId} aria-expanded={visible} aria-keyshortcuts="Space" onClick={() => setVisible(value => !value)}>
       <Icon name="eye" width="18" height="18"/>{t(visible ? 'hideFlashcardAnswer' : 'showFlashcardAnswer')}

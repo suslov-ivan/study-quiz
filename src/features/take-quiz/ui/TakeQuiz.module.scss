@@ -85,3 +85,4 @@
   .setupFooter { flex-wrap: wrap; }
   .setupFooter button { flex: 1 1 100%; }
 }
+.questionContext { padding: .75rem .9rem; margin: .75rem 0 1rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface-inset); color: var(--text); font-size: .95rem; font-weight: 400; line-height: 1.55; white-space: pre-line; }

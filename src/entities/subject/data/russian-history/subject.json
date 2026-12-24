@@ -79,5 +79,10 @@
         "topic-26"
       ]
     }
-  ]
+  ],
+  "exam": {
+    "questions": 60,
+    "maxScore": 100,
+    "passScore": 40
+  }
 }

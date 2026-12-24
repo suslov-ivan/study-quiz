@@ -63,6 +63,8 @@ export function QuizResult({ result, heading, retry, restart, configure, rules }
         {entries.map(({ item, index }) => <li key={item.id} value={index + 1}>
           <div className={styles.reviewQuestion}><span className={missed.has(item.id) ? styles.errorText : styles.successText}><Icon name={missed.has(item.id) ? 'close' : 'check'} width="18" height="18"/></span><h4 lang="ru">{number(index + 1)}. {item.prompt}</h4></div>
           <QuestionSourceBadge question={item} />
+          {item.context && <p className={styles.questionContext} lang="ru">{item.context}</p>}
+          {item.type === 'strike' && <p className={styles.questionContext} lang="ru">{item.options.map(option => option.label).join(' ')}</p>}
           <AnswerFeedback question={item} answer={run.answers[index]} />
         </li>)}
       </ol> : <p className={styles.noMistakes}>{t('noMistakes')}</p>}

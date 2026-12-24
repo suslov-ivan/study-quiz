@@ -4,7 +4,7 @@ import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './TakeQuiz.module.scss'
 
-const questionTypes: Question['type'][] = ['single', 'multiple', 'text', 'matching']
+const questionTypes: Question['type'][] = ['single', 'multiple', 'text', 'matching', 'dropdown', 'strike', 'placement']
 
 type Props = {
   availableTypes: Question['type'][]

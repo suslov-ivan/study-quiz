@@ -42,3 +42,14 @@
 .text::placeholder { color: var(--subtle); }
 .matchingRow { padding: .65rem .75rem; }
 @media (max-width: 36rem) { .matchingRow { align-items: stretch; flex-direction: column; } }
+.fragments { display: flex; flex-wrap: wrap; gap: .35rem; line-height: 1.6; padding: .75rem; border: 1px solid var(--border); border-radius: .75rem; }
+.fragment { font: inherit; color: inherit; background: var(--surface-inset); border: 1px solid var(--border); border-radius: .35rem; padding: .15rem .35rem; cursor: pointer; text-align: left; }
+.fragment[aria-pressed='true'] { text-decoration: line-through; border-color: var(--border-strong); font-weight: 600; }
+.fragment[data-state='correct'], .matrix td[data-state='correct'] { color: var(--success-text); background: var(--success-surface); border-color: var(--success-border); }
+.fragment[data-state='incorrect'], .matrix td[data-state='incorrect'] { color: var(--error-text); background: var(--error-surface); border-color: var(--error-border); }
+.matrixScroll { overflow-x: auto; }
+.matrix { width: 100%; border-collapse: collapse; font: inherit; }
+.matrix th, .matrix td { padding: .65rem; border: 1px solid var(--border); }
+.matrix th { text-align: left; font-weight: 500; }
+.matrix td { text-align: center; }
+.matrix td input { width: 1.2rem; height: 1.2rem; cursor: pointer; }

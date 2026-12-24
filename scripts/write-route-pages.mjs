@@ -24,9 +24,10 @@ for (const entry of await readdir(data, { withFileTypes: true })) {
   for (const group of subject.groups) if (group.id) routes.add(sectionPath(subject.id, group.id))
 }
 
-await Promise.all([...routes].map(async route => {
+// Create shared parent directories in order to avoid concurrent mkdir races on Windows.
+for (const route of routes) {
   const directory = new URL('.' + route, dist)
   await mkdir(directory, { recursive: true })
   await copyFile(index, new URL('index.html', directory))
-}))
+}
 await copyFile(index, new URL('404.html', dist))

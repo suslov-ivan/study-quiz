@@ -33,6 +33,7 @@ export function QuizQuestion({ run, answer, setAnswer, heading, submit, skip, le
       <div className={styles.questionType}>{t(question.type)}</div>
       <h2 className={styles.questionHeading} ref={heading} tabIndex={-1} lang="ru">{question.prompt}</h2>
       <QuestionSourceBadge question={question} />
+      {question.context && <p className={styles.questionContext} lang="ru">{question.context}</p>}
       <form onSubmit={event => { event.preventDefault(); submit() }}>
         <AnswerField key={question.id} question={question} answer={answer} setAnswer={setAnswer} locked={review !== undefined} />
         {review !== undefined && <div role="status"><AnswerFeedback question={question} answer={review} /></div>}
