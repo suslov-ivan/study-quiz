@@ -1,4 +1,5 @@
-export type RichPart = { text: string } | { image: string; alt: string; width?: number; height?: number }
+export type RichPart =
+  { text: string } | { image: string; alt: string; width?: number; height?: number }
 type Option = { id: string; label: string; parts?: RichPart[] }
 export type PlacementItem = Option & { correct: string; image?: string; initial?: string }
 export type PlacementZone = Option & { capacity?: number; parent?: string }
@@ -21,17 +22,18 @@ type QuestionBase = {
   source?: 'course-test' | 'adapted-test' | 'practice'
   outsideControlTest?: true
 }
-export type Question = QuestionBase & (
-  | { type: 'single'; options: Option[]; correct: string; alternatives?: string[] }
-  | { type: 'strike' | 'dropdown'; options: Option[]; correct: string }
-  | PlacementQuestion
-  | { type: 'multiple'; options: Option[]; correct: string[] }
-  | { type: 'text'; accepted: string[] }
-  | ({ type: 'matching'; presentation?: 'radio'; pairs: { label: string; correct: string }[] } & (
-      | { figure: string; figureAlt: string; choices?: never }
-      | { choices: Option[]; figure?: never; figureAlt?: never }
-    ))
-)
+export type Question = QuestionBase &
+  (
+    | { type: 'single'; options: Option[]; correct: string; alternatives?: string[] }
+    | { type: 'strike' | 'dropdown'; options: Option[]; correct: string }
+    | PlacementQuestion
+    | { type: 'multiple'; options: Option[]; correct: string[] }
+    | { type: 'text'; accepted: string[] }
+    | ({ type: 'matching'; presentation?: 'radio'; pairs: { label: string; correct: string }[] } & (
+        | { figure: string; figureAlt: string; choices?: never }
+        | { choices: Option[]; figure?: never; figureAlt?: never }
+      ))
+  )
 export type Lecture = {
   id: string
   title: string

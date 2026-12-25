@@ -8,7 +8,9 @@ export function summarizeAttempts(attempts: readonly Attempt[]) {
   for (const attempt of attempts) {
     answered += attempt.total
     matched += attempt.score
-    if (!best || attempt.score * best.total > best.score * attempt.total) best = attempt
+    if (!best || attempt.score * best.total > best.score * attempt.total) {
+      best = attempt
+    }
   }
 
   return {

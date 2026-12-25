@@ -1,8 +1,56 @@
-.answers { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
-.answers legend { padding: 0; margin-bottom: .65rem; color: var(--muted); font-size: .88rem; }
-.option { display: flex; align-items: center; gap: .75rem; min-height: 3.1rem; margin-bottom: .55rem; padding: .75rem .9rem; background: var(--surface-inset); border: 1px solid var(--border); border-radius: .55rem; cursor: pointer; overflow-wrap: anywhere; }
-.option:has(input:checked) { color: var(--text); border-color: var(--accent); background: var(--accent-surface); }
-.option:has(input:disabled) { cursor: default; }
-.option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.option input { accent-color: var(--accent); flex-shrink: 0; width: 1.12rem; height: 1.12rem; margin: 0; }
-@media (hover: hover) { .option:hover:has(input:not(:disabled)) { border-color: var(--accent); } }
+.answers {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.answers legend {
+  padding: 0;
+  margin-bottom: 0.65rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.1rem;
+  margin-bottom: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.option:has(input:checked) {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+
+.option:has(input:disabled) {
+  cursor: default;
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.option input {
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  width: 1.12rem;
+  height: 1.12rem;
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .option:hover:has(input:not(:disabled)) {
+    border-color: var(--accent);
+  }
+}

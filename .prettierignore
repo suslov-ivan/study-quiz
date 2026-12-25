@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dataset/
+tmp/
+.idea/
+public/
+src/entities/subject/data/
+package-lock.json

@@ -5,8 +5,10 @@ export function sectionHistoryKey(sectionId: string) {
 }
 
 export function sectionQuestions(lectures: Lecture[]): Question[] {
-  return lectures.flatMap(lecture => lecture.questions.map(question => ({
-    ...question,
-    id: lecture.id + '/' + question.id,
-  })))
+  return lectures.flatMap((lecture) =>
+    lecture.questions.map((question) => ({
+      ...question,
+      id: lecture.id + '/' + question.id,
+    })),
+  )
 }

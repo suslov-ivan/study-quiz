@@ -4,9 +4,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/write-route-pages.mjs",
+    "build": "npm run typecheck && vite build && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/write-route-pages.mjs",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test"
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test",
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run lint:code && npm run lint:styles",
+    "lint:code": "eslint . --max-warnings=0",
+    "lint:styles": "stylelint \"src/**/*.scss\" --max-warnings=0",
+    "lint:fix": "eslint . --fix --max-warnings=0 && stylelint \"src/**/*.scss\" --fix --max-warnings=0",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -14,11 +22,20 @@
     "react-router-dom": "^7.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^16.5.0",
+    "prettier": "^3.10.3",
     "sass": "^1.83.0",
+    "stylelint": "16.19.1",
+    "stylelint-config-standard-scss": "^15.0.1",
     "typescript": "~5.9.0",
+    "typescript-eslint": "8.46.4",
     "vite": "^7.0.0"
   },
   "imports": {

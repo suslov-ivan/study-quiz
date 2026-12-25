@@ -4,7 +4,15 @@ import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './TakeQuiz.module.scss'
 
-const questionTypes: Question['type'][] = ['single', 'multiple', 'text', 'matching', 'dropdown', 'strike', 'placement']
+const questionTypes: Question['type'][] = [
+  'single',
+  'multiple',
+  'text',
+  'matching',
+  'dropdown',
+  'strike',
+  'placement',
+]
 
 type Props = {
   availableTypes: Question['type'][]
@@ -23,54 +31,132 @@ type Props = {
 
 export function QuizSetup(props: Props) {
   const { t, number, questionCount } = useI18n()
-  const { availableTypes, selectedTypes, toggleType, availableCount, limit, setLimit,
-    shuffleQuestions, setShuffleQuestions, shuffleOptions, setShuffleOptions, start, retryLast } = props
-  const presets = [5, 10, 20, 50].filter(value => value < availableCount)
+  const {
+    availableTypes,
+    selectedTypes,
+    toggleType,
+    availableCount,
+    limit,
+    setLimit,
+    shuffleQuestions,
+    setShuffleQuestions,
+    shuffleOptions,
+    setShuffleOptions,
+    start,
+    retryLast,
+  } = props
+  const presets = [5, 10, 20, 50].filter((value) => value < availableCount)
   const count = limit || availableCount
-  return <section className={styles.panel}>
-    <div className={styles.setupHeading}><h2>{t('quizSettings')}</h2><p>{t('practiceFeedback')}</p></div>
-    <div className={styles.setting}><fieldset className={styles.settingField}>
-      <legend>{t('questionTypes')}</legend>
-      <div className={styles.typeOptions}>
-        {questionTypes.filter(type => availableTypes.includes(type)).map(type =>
-          <label key={type} className={styles.typeToggle}>
-            <input type="checkbox" checked={selectedTypes.includes(type)} onChange={() => toggleType(type)} />
-            <span>{t(type)}</span>
-          </label>,
-        )}
+  return (
+    <section className={styles.panel}>
+      <div className={styles.setupHeading}>
+        <h2>{t('quizSettings')}</h2>
+        <p>{t('practiceFeedback')}</p>
       </div>
-      {!availableCount && <p className={styles.hint} role="status">{t('selectTypesHint')}</p>}
-    </fieldset></div>
-    <div className={styles.setting}><fieldset className={styles.settingField}>
-      <legend>{t('questionLimit')}</legend>
-      <div className={styles.presets}>
-        {presets.map(value => <button type="button" key={value} aria-pressed={limit === value} onClick={() => setLimit(value)}>{number(value)}</button>)}
-        <button type="button" aria-pressed={limit === 0} disabled={!availableCount} onClick={() => setLimit(0)}>{t('allQuestions', { count: availableCount })}</button>
+      <div className={styles.setting}>
+        <fieldset className={styles.settingField}>
+          <legend>{t('questionTypes')}</legend>
+          <div className={styles.typeOptions}>
+            {questionTypes
+              .filter((type) => availableTypes.includes(type))
+              .map((type) => (
+                <label key={type} className={styles.typeToggle}>
+                  <input
+                    type="checkbox"
+                    checked={selectedTypes.includes(type)}
+                    onChange={() => toggleType(type)}
+                  />
+                  <span>{t(type)}</span>
+                </label>
+              ))}
+          </div>
+          {!availableCount && (
+            <p className={styles.hint} role="status">
+              {t('selectTypesHint')}
+            </p>
+          )}
+        </fieldset>
       </div>
-      <label className={styles.count}>
-        {t('customCount')}
-        <input type="number" min={1} max={availableCount || 1} step={1} inputMode="numeric"
-          value={limit || ''} placeholder={number(availableCount)} disabled={!availableCount}
-          onChange={event => {
-            const value = event.target.valueAsNumber
-            setLimit(Number.isFinite(value) ? Math.min(availableCount, Math.max(1, Math.floor(value))) : 0)
-          }} />
-      </label>
-    </fieldset></div>
-    <div className={styles.switches}>
-      <label className={styles.switchRow}>
-        <span>{t('shuffleQuestions')}</span>
-        <input type="checkbox" role="switch" checked={shuffleQuestions} onChange={event => setShuffleQuestions(event.target.checked)} />
-      </label>
-      <label className={styles.switchRow}>
-        <span>{t('shuffleOptions')}</span>
-        <input type="checkbox" role="switch" checked={shuffleOptions} onChange={event => setShuffleOptions(event.target.checked)} />
-      </label>
-    </div>
-    <div className={styles.setupFooter}>
-      <div><span>{t('selectedQuestions')}</span><strong>{questionCount(count)}</strong></div>
-      <button className={pageStyles.primary} disabled={!availableCount} onClick={start}>{t('startQuiz')} <Icon name="arrow" width="18" height="18"/></button>
-    </div>
-    {retryLast && <button className={styles.retryLink} onClick={retryLast}>{t('retryLast')} <Icon name="arrow" width="16" height="16"/></button>}
-  </section>
+      <div className={styles.setting}>
+        <fieldset className={styles.settingField}>
+          <legend>{t('questionLimit')}</legend>
+          <div className={styles.presets}>
+            {presets.map((value) => (
+              <button
+                type="button"
+                key={value}
+                aria-pressed={limit === value}
+                onClick={() => setLimit(value)}
+              >
+                {number(value)}
+              </button>
+            ))}
+            <button
+              type="button"
+              aria-pressed={limit === 0}
+              disabled={!availableCount}
+              onClick={() => setLimit(0)}
+            >
+              {t('allQuestions', { count: availableCount })}
+            </button>
+          </div>
+          <label className={styles.count}>
+            {t('customCount')}
+            <input
+              type="number"
+              min={1}
+              max={availableCount || 1}
+              step={1}
+              inputMode="numeric"
+              value={limit || ''}
+              placeholder={number(availableCount)}
+              disabled={!availableCount}
+              onChange={(event) => {
+                const value = event.target.valueAsNumber
+                setLimit(
+                  Number.isFinite(value)
+                    ? Math.min(availableCount, Math.max(1, Math.floor(value)))
+                    : 0,
+                )
+              }}
+            />
+          </label>
+        </fieldset>
+      </div>
+      <div className={styles.switches}>
+        <label className={styles.switchRow}>
+          <span>{t('shuffleQuestions')}</span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={shuffleQuestions}
+            onChange={(event) => setShuffleQuestions(event.target.checked)}
+          />
+        </label>
+        <label className={styles.switchRow}>
+          <span>{t('shuffleOptions')}</span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={shuffleOptions}
+            onChange={(event) => setShuffleOptions(event.target.checked)}
+          />
+        </label>
+      </div>
+      <div className={styles.setupFooter}>
+        <div>
+          <span>{t('selectedQuestions')}</span>
+          <strong>{questionCount(count)}</strong>
+        </div>
+        <button className={pageStyles.primary} disabled={!availableCount} onClick={start}>
+          {t('startQuiz')} <Icon name="arrow" width="18" height="18" />
+        </button>
+      </div>
+      {retryLast && (
+        <button className={styles.retryLink} onClick={retryLast}>
+          {t('retryLast')} <Icon name="arrow" width="16" height="16" />
+        </button>
+      )}
+    </section>
+  )
 }

@@ -19,6 +19,12 @@ export function sectionPath(subjectId: string, sectionId: string) {
   return subjectPath(subjectId) + 'sections/' + encodeURIComponent(sectionId) + '/'
 }
 
-export function trainingPath(subjectId: string) { return subjectPath(subjectId) + 'training/' }
-export function examPath(subjectId: string) { return subjectPath(subjectId) + 'exam/' }
-export function statisticsPath(subjectId: string) { return subjectPath(subjectId) + 'statistics/' }
+export function trainingPath(subjectId: string) {
+  return subjectPath(subjectId) + 'training/'
+}
+export function examPath(subjectId: string) {
+  return subjectPath(subjectId) + 'exam/'
+}
+export function statisticsPath(subjectId: string) {
+  return subjectPath(subjectId) + 'statistics/'
+}

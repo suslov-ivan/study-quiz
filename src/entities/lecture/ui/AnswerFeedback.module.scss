@@ -1,12 +1,68 @@
-.correct, .incorrect { border: 1px solid; border-radius: .55rem; padding: .9rem 1rem; margin-top: .9rem; }
-.correct { border-color: var(--success-border); background: var(--success-surface); }
-.incorrect { border-color: var(--error-border); background: var(--error-surface); }
-.correct .status { color: var(--success-text); }
-.incorrect .status { color: var(--error-text); }
-.status { display: inline-flex; align-items: center; gap: .45rem; font-size: .94rem; }
-.answers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .8rem; margin: .75rem 0; }
-.answers dt { color: var(--muted); font-size: .78rem; }
-.answers dd { margin: .15rem 0 0; font-size: .92rem; font-weight: 580; overflow-wrap: anywhere; white-space: pre-line; }
-.explanation { border-top: 1px solid var(--border-strong); margin-top: .8rem; padding-top: .75rem; }
-.explanation h4 { margin: 0; font-size: .82rem; }
-.explanation p { font-size: .92rem; line-height: 1.55; }
+.correct,
+.incorrect {
+  border: 1px solid;
+  border-radius: 0.55rem;
+  padding: 0.9rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.correct {
+  border-color: var(--success-border);
+  background: var(--success-surface);
+}
+
+.incorrect {
+  border-color: var(--error-border);
+  background: var(--error-surface);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+}
+
+.correct .status {
+  color: var(--success-text);
+}
+
+.incorrect .status {
+  color: var(--error-text);
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem;
+  margin: 0.75rem 0;
+}
+
+.answers dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.answers dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 580;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.explanation {
+  border-top: 1px solid var(--border-strong);
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+}
+
+.explanation h4 {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.explanation p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}

@@ -3,8 +3,12 @@ import type { StudySettings } from '#shared/settings'
 import type { Run } from './session.ts'
 
 export function autoAdvanceDelay(run: Run, settings: StudySettings): number | undefined {
-  if (run.mode !== 'study' || run.review == null || settings.autoAdvanceMode === 'manual') return
-  if (settings.autoAdvanceMode === 'correct' && !isCorrect(run.questions[run.index], run.review)) return
+  if (run.mode !== 'study' || run.review == null || settings.autoAdvanceMode === 'manual') {
+    return
+  }
+  if (settings.autoAdvanceMode === 'correct' && !isCorrect(run.questions[run.index], run.review)) {
+    return
+  }
   return settings.autoAdvanceDelay * 1000
 }
 
@@ -17,16 +21,23 @@ type Clock = {
 const defaultClock: Clock = {
   now: () => performance.now(),
   setTimeout: (callback, delay) => setTimeout(callback, delay),
-  clearTimeout: timer => clearTimeout(timer),
+  clearTimeout: (timer) => clearTimeout(timer),
 }
 
-export function scheduleAutoAdvance(delayMs: number, onTick: (seconds: number) => void, onAdvance: () => void, clock = defaultClock) {
+export function scheduleAutoAdvance(
+  delayMs: number,
+  onTick: (seconds: number) => void,
+  onAdvance: () => void,
+  clock = defaultClock,
+) {
   const deadline = clock.now() + delayMs
   let stopped = false
   let timer: ReturnType<typeof setTimeout> | undefined
 
   function tick() {
-    if (stopped) return
+    if (stopped) {
+      return
+    }
     const remaining = deadline - clock.now()
     if (remaining <= 0) {
       stopped = true
@@ -34,12 +45,16 @@ export function scheduleAutoAdvance(delayMs: number, onTick: (seconds: number) =
       return
     }
     onTick(Math.ceil(remaining / 1000))
-    if (!stopped) timer = clock.setTimeout(tick, Math.min(1000, remaining))
+    if (!stopped) {
+      timer = clock.setTimeout(tick, Math.min(1000, remaining))
+    }
   }
 
   tick()
   return () => {
     stopped = true
-    if (timer !== undefined) clock.clearTimeout(timer)
+    if (timer !== undefined) {
+      clock.clearTimeout(timer)
+    }
   }
 }

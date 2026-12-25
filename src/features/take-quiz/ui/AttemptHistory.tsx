@@ -6,13 +6,22 @@ import styles from './TakeQuiz.module.scss'
 
 export function AttemptHistory({ attempts, rules }: { attempts: Attempt[]; rules?: ExamRules }) {
   const { t, number } = useI18n()
-  if (!attempts.length) return null
+  if (!attempts.length) {
+    return null
+  }
 
-  return <details className={styles.history}>
-    <summary>{t('history')}</summary>
-    <ol>{attempts.map((attempt, index) => <li key={index}>
-      {rules ? number(examGrade(attempt.score, rules).points) + ' / ' + rules.maxScore :
-        t(attempt.mode) + ' · ' + number(attempt.score) + ' / ' + number(attempt.total)}
-    </li>)}</ol>
-  </details>
+  return (
+    <details className={styles.history}>
+      <summary>{t('history')}</summary>
+      <ol>
+        {attempts.map((attempt, index) => (
+          <li key={index}>
+            {rules
+              ? number(examGrade(attempt.score, rules).points) + ' / ' + rules.maxScore
+              : t(attempt.mode) + ' · ' + number(attempt.score) + ' / ' + number(attempt.total)}
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
 }

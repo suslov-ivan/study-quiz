@@ -6,7 +6,9 @@ export function useAutoAdvance(delayMs: number | undefined, onAdvance: () => voi
   const [stopped, setStopped] = useState(false)
   const cancelRef = useRef<(() => void) | undefined>(undefined)
   const callback = useRef(onAdvance)
-  useEffect(() => { callback.current = onAdvance }, [onAdvance])
+  useEffect(() => {
+    callback.current = onAdvance
+  }, [onAdvance])
 
   const stop = useCallback(() => {
     cancelRef.current?.()
@@ -33,11 +35,17 @@ export function useAutoAdvance(delayMs: number | undefined, onAdvance: () => voi
       callback.current()
     })
     cancelRef.current = cancel
-    const visibility = () => { if (document.hidden) stop() }
+    const visibility = () => {
+      if (document.hidden) {
+        stop()
+      }
+    }
     document.addEventListener('visibilitychange', visibility)
     return () => {
       cancel()
-      if (cancelRef.current === cancel) cancelRef.current = undefined
+      if (cancelRef.current === cancel) {
+        cancelRef.current = undefined
+      }
       document.removeEventListener('visibilitychange', visibility)
     }
   }, [delayMs, stopped, stop])

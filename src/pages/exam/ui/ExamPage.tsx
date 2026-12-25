@@ -9,13 +9,23 @@ import pageStyles from '#shared/ui/page.module.scss'
 
 export function ExamPage({ subject }: { subject: Subject }) {
   const { locale, t } = useI18n()
-  if (!subject.exam) return <NotFoundPage />
-  return <div className={pageStyles.narrow}>
-    <Link className={pageStyles.back} to={subjectPath(subject.id)}>{t('backToLectures')}</Link>
-    <div className={pageStyles.intro}>
-      <h1>{t('examTitle')}</h1>
-      <p>{locale === 'en' && subject.englishTitle ? subject.englishTitle : subject.title}</p>
+  if (!subject.exam) {
+    return <NotFoundPage />
+  }
+  return (
+    <div className={pageStyles.narrow}>
+      <Link className={pageStyles.back} to={subjectPath(subject.id)}>
+        {t('backToLectures')}
+      </Link>
+      <div className={pageStyles.intro}>
+        <h1>{t('examTitle')}</h1>
+        <p>{locale === 'en' && subject.englishTitle ? subject.englishTitle : subject.title}</p>
+      </div>
+      <TakeQuiz
+        lectures={subject.lectures}
+        rules={subject.exam}
+        historyKey={subjectHistoryKey(subject.id, 'exam')}
+      />
     </div>
-    <TakeQuiz lectures={subject.lectures} rules={subject.exam} historyKey={subjectHistoryKey(subject.id, 'exam')} />
-  </div>
+  )
 }

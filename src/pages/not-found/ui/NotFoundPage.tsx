@@ -4,5 +4,10 @@ import { homePath } from '#shared/routes'
 
 export function NotFoundPage() {
   const { t } = useI18n()
-  return <><h1>{t('notFound')}</h1><Link to={homePath}>{t('backToSubjects')}</Link></>
+  return (
+    <>
+      <h1>{t('notFound')}</h1>
+      <Link to={homePath}>{t('backToSubjects')}</Link>
+    </>
+  )
 }
