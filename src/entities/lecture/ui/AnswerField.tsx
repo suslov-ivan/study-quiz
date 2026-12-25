@@ -1,5 +1,6 @@
 import { useI18n } from '#shared/i18n'
 import type { Question } from '../model/types.ts'
+import { RichContent } from './RichContent.tsx'
 import { ChoiceAnswerField } from './ChoiceAnswerField.tsx'
 import { MatchingAnswerField } from './MatchingAnswerField.tsx'
 import { PlacementField } from './PlacementField.tsx'
@@ -36,7 +37,7 @@ function StrikeAnswerField({ question, answer, setAnswer, locked }: Readonly<Sel
             data-state={reviewState(locked, option.id === question.correct, isSelected)}
             onClick={() => setAnswer(isSelected ? '' : option.id)}
           >
-            {option.label}
+            <RichContent parts={option.parts} fallback={option.label} />
           </button>
         )
       })}

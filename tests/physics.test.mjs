@@ -115,28 +115,39 @@ test('remaining diagrams are referenced and present, with accessible labels and 
   }
 })
 
-test('converted formulas are selectable plain text in questions, choices and answer feedback', () => {
+test('converted formulas use LaTeX in questions, choices and answer feedback', () => {
   const newton = questions.find((q) => q.id === 'topic-1/test-1-8')
   assert.deepEqual(
     newton.options.map((o) => o.label),
-    ['F⃗ = ma⃗', '∑ᵢ F⃗ᵢ = ma⃗', 'F⃗ dt = d(mv⃗)', '|F⃗₁₂| = |F⃗₂₁|'],
+    [
+      '$\\vec{F} = m\\vec{a}$',
+      '$\\sum_{i} \\vec{F}_{i} = m\\vec{a}$',
+      '$\\vec{F} dt = d(m\\vec{v})$',
+      '$|\\vec{F}_{12}| = |\\vec{F}_{21}|$',
+    ],
   )
   assert.ok(newton.options.every((o) => !o.parts))
-  assert.equal(correctAnswer(newton), 'F⃗ dt = d(mv⃗)')
+  assert.equal(correctAnswer(newton), '$\\vec{F} dt = d(m\\vec{v})$')
   const acceleration = questions.find((q) => q.id === 'topic-1/test-1-21')
-  assert.ok(acceleration.prompt.includes('F⃗'))
+  assert.ok(acceleration.prompt.includes('$\\vec{F}$'))
   assert.equal(acceleration.promptParts, undefined)
   const interaction = questions.find((q) => q.id === 'topic-1/test-1-25')
-  assert.match(interaction.promptParts[0].text, /F⃗₁₂ и F⃗₂₁/u)
+  assert.ok(interaction.promptParts[0].text.includes('$\\vec{F}_{12}$'))
+  assert.ok(interaction.promptParts[0].text.includes('$\\vec{F}_{21}$'))
   assert.equal(interaction.promptParts.filter((p) => 'image' in p).length, 1)
   const derivatives = questions.find((q) => q.id.endsWith('/test-3-8'))
   assert.deepEqual(
     derivatives.options.map((o) => o.label),
-    ['dφ⃗/dt', 'dr⃗/dt', 'dω⃗/dt', 'dv⃗/dt'],
+    [
+      '$\\frac{d\\vec{\\varphi}}{dt}$',
+      '$\\frac{d\\vec{r}}{dt}$',
+      '$\\frac{d\\vec{\\omega}}{dt}$',
+      '$\\frac{d\\vec{v}}{dt}$',
+    ],
   )
   assert.ok(derivatives.options.every((o) => !o.parts))
   const carnot = questions.find((q) => q.id.endsWith('/test-5-2'))
-  assert.ok(carnot.prompt.includes('η = 1 − T₂/T₁'))
+  assert.ok(carnot.prompt.includes('$\\eta = 1 - \\frac{T_{2}}{T_{1}}$'))
   assert.equal(carnot.promptParts, undefined)
 })
 

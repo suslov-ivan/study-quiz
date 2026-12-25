@@ -1,0 +1,19 @@
+.inline {
+  display: inline;
+  white-space: nowrap;
+}
+
+.display {
+  display: block;
+  max-width: 100%;
+  margin-block: 0.6em;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.formula {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  filter: invert(1);
+}

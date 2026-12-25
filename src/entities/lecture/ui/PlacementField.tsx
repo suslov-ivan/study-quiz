@@ -3,6 +3,7 @@ import type { DragEvent } from 'react'
 import { useI18n } from '#shared/i18n'
 import type { Answer, PlacementQuestion, PlacementZone } from '../model/types.ts'
 import { cardFits, movePlacementItem } from '../model/placement.ts'
+import { RichContent } from './RichContent.tsx'
 import { PlacementTable } from './PlacementTable.tsx'
 import styles from './PlacementField.module.scss'
 
@@ -72,7 +73,9 @@ export function PlacementField({ question, answer, setAnswer, locked }: Readonly
         }}
       >
         {item.image && <img src={import.meta.env.BASE_URL + item.image} alt="" />}
-        <span>{item.label}</span>
+        <span>
+          <RichContent parts={item.parts} fallback={item.label} />
+        </span>
       </button>
     )
   }
@@ -123,7 +126,7 @@ export function PlacementField({ question, answer, setAnswer, locked }: Readonly
             }
           }}
         >
-          {targetLabel}
+          <RichContent fallback={targetLabel} />
           {!compact && !locked && selected !== null && (
             <span>{zone ? t('placementChoose') : t('placementReturn')}</span>
           )}
@@ -199,7 +202,11 @@ export function PlacementField({ question, answer, setAnswer, locked }: Readonly
       {selected !== null && !locked && (
         <div className={styles.selected}>
           <output>
-            {t('placementSelected')}: {question.items[selected].label}
+            {t('placementSelected')}:{' '}
+            <RichContent
+              parts={question.items[selected].parts}
+              fallback={question.items[selected].label}
+            />
           </output>
         </div>
       )}

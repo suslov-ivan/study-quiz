@@ -1,18 +1,3 @@
-// Ship the mathematical glyphs with the app; system fonts vary by device.
-@font-face {
-  font-family: 'Study Math';
-  src: url('../shared/assets/fonts/DejaVuSans.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-
-  // Include Latin/Greek base letters so combining vector arrows use the same font.
-  // Ordinary digits and Cyrillic stay in the default UI font, even in formulas.
-  unicode-range:
-    U+0041-005A, U+0061-007A, U+00B0-00B3, U+00B5, U+00B7, U+00B9, U+00D7, U+0370-03FF, U+1D00-1DBF,
-    U+2032, U+2070-209F, U+20D0-20FF, U+2190-22FF, U+27E8-27E9;
-}
-
 :global(:root) {
   color-scheme: dark;
 

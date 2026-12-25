@@ -15,7 +15,9 @@ function CardChoices({ question }: Readonly<{ question: Question }>) {
       <div className={styles.matching} lang="ru">
         <ul>
           {question.zones.map((zone) => (
-            <li key={zone.id}>{zone.label}</li>
+            <li key={zone.id}>
+              <RichContent parts={zone.parts} fallback={zone.label} />
+            </li>
           ))}
         </ul>
         <ul>
@@ -24,7 +26,7 @@ function CardChoices({ question }: Readonly<{ question: Question }>) {
               {item.image && (
                 <img className={styles.figure} src={import.meta.env.BASE_URL + item.image} alt="" />
               )}
-              {item.label}
+              <RichContent parts={item.parts} fallback={item.label} />
             </li>
           ))}
         </ul>
@@ -32,7 +34,11 @@ function CardChoices({ question }: Readonly<{ question: Question }>) {
     )
   }
   if (question.type === 'strike') {
-    return <p lang="ru">{question.options.map((option) => option.label).join(' ')}</p>
+    return (
+      <p lang="ru">
+        <RichContent fallback={question.options.map((option) => option.label).join(' ')} />
+      </p>
+    )
   }
   if (question.type === 'matching') {
     return (
@@ -46,13 +52,17 @@ function CardChoices({ question }: Readonly<{ question: Question }>) {
         )}
         <ul>
           {question.pairs.map((pair) => (
-            <li key={pair.label}>{pair.label}</li>
+            <li key={pair.label}>
+              <RichContent fallback={pair.label} />
+            </li>
           ))}
         </ul>
         {question.choices && (
           <ul>
             {question.choices.map((choice) => (
-              <li key={choice.id}>{choice.label}</li>
+              <li key={choice.id}>
+                <RichContent parts={choice.parts} fallback={choice.label} />
+              </li>
             ))}
           </ul>
         )}
@@ -169,7 +179,7 @@ export function Flashcards({
       <QuestionSourceBadge question={question} />
       {question.context && (
         <p className={styles.questionContext} lang="ru">
-          {question.context}
+          <RichContent fallback={question.context} />
         </p>
       )}
       <CardChoices question={question} />

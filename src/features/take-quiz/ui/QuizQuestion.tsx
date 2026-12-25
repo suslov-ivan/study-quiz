@@ -69,7 +69,7 @@ export function QuizQuestion({
       <QuestionSourceBadge question={question} />
       {question.context && (
         <p className={styles.questionContext} lang="ru">
-          {question.context}
+          <RichContent fallback={question.context} />
         </p>
       )}
       <form

@@ -1,5 +1,6 @@
 import { useI18n } from '#shared/i18n'
 import type { Question } from '../model/types.ts'
+import { RichContent } from './RichContent.tsx'
 import { reviewState, selectedIds, updateMatchingAnswer } from './answerInput.ts'
 import type { AnswerInputProps } from './answerInput.ts'
 import styles from './AnswerField.module.scss'
@@ -19,7 +20,7 @@ function MatchingMatrix({ question, answer, setAnswer, locked }: Readonly<Matchi
             <th></th>
             {choices.map((choice) => (
               <th key={choice.id} scope="col">
-                {choice.label}
+                <RichContent parts={choice.parts} fallback={choice.label} />
               </th>
             ))}
           </tr>
@@ -28,7 +29,7 @@ function MatchingMatrix({ question, answer, setAnswer, locked }: Readonly<Matchi
           {question.pairs.map((pair, index) => (
             <tr key={pair.label}>
               <th scope="row" lang="ru">
-                {pair.label}
+                <RichContent fallback={pair.label} />
               </th>
               {choices.map((choice) => {
                 const isSelected = selected[index] === choice.id
@@ -69,7 +70,9 @@ function MatchingSelects({ question, answer, setAnswer }: MatchingProps) {
 
   return question.pairs.map((pair, index) => (
     <label key={pair.label} className={styles.matchingRow}>
-      <span lang="ru">{pair.label}</span>
+      <span lang="ru">
+        <RichContent fallback={pair.label} />
+      </span>
       <select
         aria-label={pair.label}
         lang="ru"

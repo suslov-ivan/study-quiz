@@ -123,12 +123,12 @@ export function QuizResult({ result, heading, retry, restart, configure, rules }
                 <QuestionSourceBadge question={item} />
                 {item.context && (
                   <p className={styles.questionContext} lang="ru">
-                    {item.context}
+                    <RichContent fallback={item.context} />
                   </p>
                 )}
                 {item.type === 'strike' && (
                   <p className={styles.questionContext} lang="ru">
-                    {item.options.map((option) => option.label).join(' ')}
+                    <RichContent fallback={item.options.map((option) => option.label).join(' ')} />
                   </p>
                 )}
                 <AnswerFeedback question={item} answer={run.answers[index]} />

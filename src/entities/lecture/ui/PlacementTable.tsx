@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { keyedItems } from '#shared/lib/keyedItems'
 import type { PlacementCell, PlacementZone } from '../model/types.ts'
+import { RichContent } from './RichContent.tsx'
 import styles from './PlacementField.module.scss'
 
 type RenderZone = (zone: PlacementZone | undefined) => ReactNode
@@ -18,7 +19,7 @@ function renderCellContent(cell: PlacementCell, zones: PlacementZone[], renderZo
   return (
     <span className={styles.fixed}>
       {cell.image && <img src={import.meta.env.BASE_URL + cell.image} alt="" />}
-      {cell.label}
+      <RichContent fallback={cell.label} />
     </span>
   )
 }
