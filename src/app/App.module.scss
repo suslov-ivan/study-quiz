@@ -57,10 +57,13 @@ main.shell { padding-block: clamp(1.6rem, 4vw, 3.25rem) 4rem; }
 .navLink { position: relative; display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .9rem; font-weight: 620; text-decoration: none; white-space: nowrap; }
 .navLink:hover, .navLink[aria-current='page'] { color: var(--accent); }
 .navLink[aria-current='page']::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); border-radius: 2px 2px 0 0; }
+.settingsLink { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem; padding: .4rem .65rem; color: var(--muted); border: 1px solid transparent; border-radius: .5rem; font-weight: 620; font-size: .9rem; text-decoration: none; white-space: nowrap; }
+.settingsLink:hover, .settingsLink[aria-current='page'] { color: var(--accent); background: var(--accent-surface); }
 @media (max-width: 42rem) {
   .shell { width: calc(100% - 2rem); }
   .headerRow { gap: .55rem; flex-wrap: wrap; padding-block: .7rem 0; }
   .brand { min-height: 2.5rem; }
+  .settingsLink { order: 2; }
   .nav { order: 3; width: 100%; min-height: 2.55rem; gap: 1.2rem; }
   main.shell { padding-top: 1.5rem; }
 }

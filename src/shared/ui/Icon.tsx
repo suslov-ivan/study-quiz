@@ -17,6 +17,7 @@ const paths = {
   layers: <><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></>,
   target: <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></>,
   list: <><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></>,
+  settings: <><path d="M10.3 3h3.4l.6 2.5 1.6.9 2.5-.7 1.7 2.9-1.8 1.8v1.9l1.8 1.8-1.7 2.9-2.5-.7-1.6.9-.6 2.5h-3.4l-.6-2.5-1.6-.9-2.5.7-1.7-2.9 1.8-1.8v-1.9L3.9 8.6l1.7-2.9 2.5.7 1.6-.9z" transform="translate(0 .65)"/><circle cx="12" cy="12" r="3"/></>,
   globe: <><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></>,
   play: <path d="m8 5 12 7-12 7z"/>,
   eye: <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></>,

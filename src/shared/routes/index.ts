@@ -1,4 +1,5 @@
 export const homePath = '/'
+export const settingsPath = '/settings/'
 export const subjectRoute = '/subjects/:subjectId'
 export const lectureRoute = subjectRoute + '/topics/:lectureId'
 export const sectionRoute = subjectRoute + '/sections/:sectionId'

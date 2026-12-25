@@ -51,7 +51,7 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
   }
 
   if (run) {
-    return <QuizQuestion run={run} answer={session.answer} setAnswer={session.setAnswer}
+    return <QuizQuestion key={run.index} run={run} answer={session.answer} setAnswer={session.setAnswer}
       heading={heading} submit={session.submit} skip={session.skip} leave={session.leaveRun} />
   }
   if (result) {

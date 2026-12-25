@@ -1,10 +1,13 @@
 import { useI18n } from '#shared/i18n'
+import { useSettings } from '#shared/settings'
 import { useRef } from 'react'
 import type { Ref } from 'react'
 import type { Answer } from '#entities/lecture'
 import { AnswerFeedback, AnswerField, QuestionSourceBadge, RichContent } from '#entities/lecture/ui'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
+import { autoAdvanceDelay } from '../model/autoAdvance.ts'
+import { useAutoAdvance } from '../model/useAutoAdvance.ts'
 import { hasAnswer } from '../model/session.ts'
 import type { Run } from '../model/session.ts'
 import styles from './TakeQuiz.module.scss'
@@ -24,6 +27,17 @@ export function QuizQuestion({ run, answer, setAnswer, heading, submit, skip, le
   const question = run.questions[run.index]
   const review = run.review
   const confirm = useRef<HTMLDialogElement>(null)
+  const { settings } = useSettings()
+  const advanced = useRef(false)
+  const lastQuestion = run.index + 1 === run.questions.length
+
+  function advanceReviewed() {
+    if (advanced.current) return
+    advanced.current = true
+    submit()
+  }
+
+  const { remaining, stop } = useAutoAdvance(autoAdvanceDelay(run, settings), advanceReviewed)
   return <section className={styles.panel}>
       <div className={styles.progressLabel}>
         <span>{t('progress', { current: run.index + 1, total: run.questions.length })}</span>
@@ -34,18 +48,22 @@ export function QuizQuestion({ run, answer, setAnswer, heading, submit, skip, le
       <h2 className={styles.questionHeading} ref={heading} tabIndex={-1} lang="ru"><RichContent parts={question.promptParts} fallback={question.prompt}/></h2>
       <QuestionSourceBadge question={question} />
       {question.context && <p className={styles.questionContext} lang="ru">{question.context}</p>}
-      <form onSubmit={event => { event.preventDefault(); submit() }}>
+      <form onSubmit={event => { event.preventDefault(); if (review !== undefined) { stop(); advanceReviewed() } else submit() }}>
         <AnswerField key={question.id} question={question} answer={answer} setAnswer={setAnswer} locked={review !== undefined} />
+        {remaining !== undefined && <div className={styles.autoAdvance}>
+          <span>{t(lastQuestion ? 'autoFinishCountdown' : 'autoAdvanceCountdown', { seconds: remaining })}</span>
+          <button type="button" className={styles.stopAdvance} onClick={stop}>{t('stayOnQuestion')}</button>
+        </div>}
         {review !== undefined && <div role="status"><AnswerFeedback question={question} answer={review} /></div>}
         <div className={styles.questionActions}>
-          <button type="button" className={styles.exitLink} onClick={() => confirm.current?.showModal()}>{t('leave')}</button>
           <div>
-            {review === undefined && <button type="button" className={pageStyles.secondary} onClick={skip}>{t('skipQuestion')}</button>}
             <button className={pageStyles.primary} disabled={review === undefined && !hasAnswer(answer)}>
               {run.mode === 'study' && review === undefined ? t('check') :
-                run.index + 1 === run.questions.length ? t('finish') : t('next')}<Icon name="arrow" width="18" height="18"/>
+                lastQuestion ? t('finish') : t('next')}<Icon name="arrow" width="18" height="18"/>
             </button>
+            {review === undefined && <button type="button" className={pageStyles.secondary} onClick={skip}>{t('skipQuestion')}</button>}
           </div>
+          <button type="button" className={styles.exitLink} onClick={() => { if (review !== undefined) stop(); confirm.current?.showModal() }}>{t('leave')}</button>
         </div>
       </form>
       <dialog ref={confirm} className={styles.confirm} aria-labelledby="exit-question">

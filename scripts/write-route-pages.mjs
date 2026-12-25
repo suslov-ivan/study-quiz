@@ -1,11 +1,11 @@
 import { copyFile, mkdir, readdir, readFile } from 'node:fs/promises'
-import { examPath, lecturePath, sectionPath, statisticsPath, subjectPath, trainingPath } from '#shared/routes'
+import { examPath, lecturePath, sectionPath, settingsPath, statisticsPath, subjectPath, trainingPath } from '#shared/routes'
 import { createSubject } from '#entities/subject'
 
 const dist = new URL('../dist/', import.meta.url)
 const data = new URL('../src/entities/subject/data/', import.meta.url)
 const index = new URL('index.html', dist)
-const routes = new Set()
+const routes = new Set([settingsPath])
 
 for (const entry of await readdir(data, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue

@@ -27,6 +27,7 @@
     "#features/*": "./src/features/*/index.ts",
     "#pages/*": "./src/pages/*/index.ts",
     "#widgets/*": "./src/widgets/*/index.ts",
+    "#shared/settings": "./src/shared/settings/index.ts",
     "#shared/i18n": "./src/shared/i18n/index.ts",
     "#shared/routes": "./src/shared/routes/index.ts",
     "#shared/lib/*": "./src/shared/lib/*.ts",

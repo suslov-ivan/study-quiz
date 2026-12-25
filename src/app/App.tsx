@@ -10,8 +10,10 @@ import { LecturePage } from '#pages/lecture'
 import { NotFoundPage } from '#pages/not-found'
 import { SectionPage } from '#pages/section'
 import { TrainingPage } from '#pages/training'
+import { SettingsPage } from '#pages/settings'
+import { Icon } from '#shared/ui/Icon.tsx'
 import { StatisticsPage } from '#pages/statistics'
-import { examRoute, homePath, subjectPath, lectureRoute, sectionRoute, statisticsPath, statisticsRoute, subjectRoute, trainingRoute } from '#shared/routes'
+import { examRoute, homePath, settingsPath, subjectPath, lectureRoute, sectionRoute, statisticsPath, statisticsRoute, subjectRoute, trainingRoute } from '#shared/routes'
 import styles from './App.module.scss'
 
 function Header() {
@@ -28,6 +30,9 @@ function Header() {
         <NavLink className={styles.navLink} to={homePath} end>{t('subjects')}</NavLink>
         {subject && <><NavLink className={styles.navLink} to={subjectPath(subject.id)} end>{t('lectures')}</NavLink><NavLink className={styles.navLink} to={statisticsPath(subject.id)}>{t('statistics')}</NavLink></>}
       </nav>
+      <NavLink className={styles.settingsLink} to={settingsPath} title={t('appSettings')} aria-label={t('appSettings')}>
+        <Icon name="settings" /><span>{t('appSettings')}</span>
+      </NavLink>
     </div>
   </header>
 }
@@ -43,6 +48,7 @@ export function App() {
     <main className={styles.shell}>
       <Routes>
         <Route path={homePath} element={<SubjectsPage />} />
+        <Route path={settingsPath} element={<SettingsPage />} />
         <Route path={subjectRoute} element={<SubjectRoute render={subject => <CatalogPage subject={subject} />} />} />
         <Route path={statisticsRoute} element={<SubjectRoute render={subject => <StatisticsPage subject={subject} />} />} />
         <Route path={trainingRoute} element={<SubjectRoute render={subject => <TrainingPage subject={subject} />} />} />
