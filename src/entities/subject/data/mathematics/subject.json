@@ -4,5 +4,84 @@
   "englishTitle": "Mathematics",
   "order": 3,
   "icon": "calculator",
-  "sections": []
+  "sections": [
+    {
+      "id": "linear-algebra",
+      "title": "Раздел 1. Матрицы, определители и системы линейных уравнений",
+      "lectureIds": [
+        "topic-1",
+        "topic-2",
+        "topic-3",
+        "topic-4"
+      ]
+    },
+    {
+      "id": "vector-algebra",
+      "title": "Раздел 2. Векторная алгебра",
+      "lectureIds": [
+        "topic-5",
+        "topic-6"
+      ]
+    },
+    {
+      "id": "plane-geometry",
+      "title": "Раздел 3. Аналитическая геометрия на плоскости",
+      "lectureIds": [
+        "topic-7",
+        "topic-8"
+      ]
+    },
+    {
+      "id": "spatial-geometry",
+      "title": "Раздел 4. Аналитическая геометрия в пространстве",
+      "lectureIds": [
+        "topic-9",
+        "topic-10",
+        "topic-11"
+      ]
+    },
+    {
+      "id": "limits-continuity",
+      "title": "Раздел 5. Последовательности, пределы и непрерывность",
+      "lectureIds": [
+        "topic-12",
+        "topic-13",
+        "topic-14"
+      ]
+    },
+    {
+      "id": "derivatives-differentials",
+      "title": "Раздел 6. Производные и дифференциалы функций одной переменной",
+      "lectureIds": [
+        "topic-15",
+        "topic-16"
+      ]
+    },
+    {
+      "id": "analysis-applications",
+      "title": "Раздел 7. Теоремы анализа, формула Тейлора и исследование функций",
+      "lectureIds": [
+        "topic-17",
+        "topic-18",
+        "topic-19"
+      ]
+    },
+    {
+      "id": "multivariable-calculus",
+      "title": "Раздел 8. Функции нескольких переменных и их дифференцирование",
+      "lectureIds": [
+        "topic-20",
+        "topic-21",
+        "topic-22"
+      ]
+    },
+    {
+      "id": "multivariable-applications",
+      "title": "Раздел 9. Экстремумы и геометрические приложения функций нескольких переменных",
+      "lectureIds": [
+        "topic-23",
+        "topic-24"
+      ]
+    }
+  ]
 }

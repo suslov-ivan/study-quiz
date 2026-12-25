@@ -1,0 +1,332 @@
+{
+  "id": "topic-9",
+  "title": "Тема 9. Плоскость в пространстве",
+  "topic": "Раздел 4. Аналитическая геометрия в пространстве",
+  "order": 9,
+  "questions": [
+    {
+      "id": "theory-9-1",
+      "prompt": "Какое уравнение задаёт плоскость при не всех нулевых $A,B,C$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$z=x^2+y^2$"
+        },
+        {
+          "id": "2",
+          "label": "$\\frac{x}{a}=\\frac{y}{b}=\\frac{z}{c}$"
+        },
+        {
+          "id": "3",
+          "label": "$Ax^2+By^2+Cz^2+D=0$"
+        },
+        {
+          "id": "4",
+          "label": "$Ax+By+Cz+D=0$"
+        }
+      ],
+      "correct": "4",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Плоскость задаётся линейным уравнением от трёх координат. Уравнения второй степени обычно задают квадрики, а равенство трёх отношений — прямую."
+    },
+    {
+      "id": "theory-9-2",
+      "prompt": "Какой вектор нормален к плоскости $Ax+By+Cz+D=0$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$(A,B,C)$"
+        },
+        {
+          "id": "2",
+          "label": "$(A,B,D)$"
+        },
+        {
+          "id": "3",
+          "label": "$(x,y,z)$ для любой точки плоскости"
+        },
+        {
+          "id": "4",
+          "label": "$(B,C,D)$"
+        }
+      ],
+      "correct": "1",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Вектор коэффициентов при переменных перпендикулярен каждому направлению в плоскости. Свободный член влияет на её положение."
+    },
+    {
+      "id": "theory-9-3",
+      "prompt": "Как записывается плоскость через $M_0(x_0,y_0,z_0)$ с нормалью $(A,B,C)$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$A(x+x_0)+B(y+y_0)+C(z+z_0)=0$"
+        },
+        {
+          "id": "2",
+          "label": "$Ax+By+Cz=0$ всегда"
+        },
+        {
+          "id": "3",
+          "label": "$\\frac{x-x_0}{A}=\\frac{y-y_0}{B}=\\frac{z-z_0}{C}$"
+        },
+        {
+          "id": "4",
+          "label": "$A(x-x_0)+B(y-y_0)+C(z-z_0)=0$"
+        }
+      ],
+      "correct": "4",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Вектор от $M_0$ к произвольной точке плоскости перпендикулярен нормали. Это условие выражает нулевое скалярное произведение."
+    },
+    {
+      "id": "theory-9-4",
+      "prompt": "Когда плоскость $Ax+By+Cz+D=0$ проходит через начало координат?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$D=0$"
+        },
+        {
+          "id": "2",
+          "label": "$A+B+C=0$"
+        },
+        {
+          "id": "3",
+          "label": "$A=B=C=0$"
+        },
+        {
+          "id": "4",
+          "label": "$D=1$"
+        }
+      ],
+      "correct": "1",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Подстановка нулевых координат оставляет только свободный член. Чтобы начало принадлежало плоскости, этот член должен равняться нулю."
+    },
+    {
+      "id": "theory-9-5",
+      "prompt": "Какая плоскость параллельна координатной плоскости $Oxy$ при $c\\ne0$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$x+y+z=c$"
+        },
+        {
+          "id": "2",
+          "label": "$z=c$"
+        },
+        {
+          "id": "3",
+          "label": "$x=c$"
+        },
+        {
+          "id": "4",
+          "label": "$y=c$"
+        }
+      ],
+      "correct": "2",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Нормаль к $Oxy$ направлена вдоль оси $Oz$. Уравнение $z=c$ имеет такое же направление нормали."
+    },
+    {
+      "id": "theory-9-6",
+      "prompt": "Как получить нормаль плоскости через три неколлинеарные точки $A,B,C$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$\\overrightarrow{AB}$"
+        },
+        {
+          "id": "2",
+          "label": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$"
+        },
+        {
+          "id": "3",
+          "label": "$\\overrightarrow{AB}+\\overrightarrow{AC}$"
+        },
+        {
+          "id": "4",
+          "label": "$\\overrightarrow{AB}\\times\\overrightarrow{AC}$"
+        }
+      ],
+      "correct": "4",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Оба вектора лежат в плоскости, а их векторное произведение перпендикулярно каждому. Неколлинеарность обеспечивает ненулевую нормаль."
+    },
+    {
+      "id": "theory-9-7",
+      "prompt": "Каково условие перпендикулярности плоскостей с нормалями $\\vec n_1,\\vec n_2$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$\\vec n_1\\times\\vec n_2=\\vec0$"
+        },
+        {
+          "id": "2",
+          "label": "$\\vec n_1+\\vec n_2=\\vec0$"
+        },
+        {
+          "id": "3",
+          "label": "$\\vec n_1\\cdot\\vec n_2=0$"
+        },
+        {
+          "id": "4",
+          "label": "$|\\vec n_1|=|\\vec n_2|$"
+        }
+      ],
+      "correct": "3",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Двугранный угол определяется углом нормалей. При перпендикулярности плоскостей нормали образуют прямой угол."
+    },
+    {
+      "id": "theory-9-8",
+      "prompt": "Как выразить косинус меньшего угла между плоскостями?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$\\frac{|\\vec n_1\\cdot\\vec n_2|}{|\\vec n_1||\\vec n_2|}$"
+        },
+        {
+          "id": "2",
+          "label": "$|\\vec n_1\\cdot\\vec n_2|$ всегда"
+        },
+        {
+          "id": "3",
+          "label": "$\\frac{|\\vec n_1\\times\\vec n_2|}{|\\vec n_1||\\vec n_2|}$"
+        },
+        {
+          "id": "4",
+          "label": "$\\frac{|\\vec n_1|}{|\\vec n_2|}$"
+        }
+      ],
+      "correct": "1",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Косинус получается из нормированного скалярного произведения нормалей. Модуль позволяет выбрать меньший угол от 0 до $\\pi/2$."
+    },
+    {
+      "id": "theory-9-9",
+      "prompt": "Как выразить расстояние от $(x_0,y_0,z_0)$ до плоскости $Ax+By+Cz+D=0$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$\\sqrt{(x_0-A)^2+(y_0-B)^2+(z_0-C)^2}$"
+        },
+        {
+          "id": "2",
+          "label": "$\\frac{|Ax_0+By_0+Cz_0|}{\\sqrt{A^2+B^2+C^2+D^2}}$"
+        },
+        {
+          "id": "3",
+          "label": "$\\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$"
+        },
+        {
+          "id": "4",
+          "label": "$\\frac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}$"
+        }
+      ],
+      "correct": "3",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Подстановка координат даёт величину, пропорциональную ориентированному расстоянию. Модуль и деление на длину нормали дают неотрицательное расстояние."
+    },
+    {
+      "id": "theory-9-10",
+      "prompt": "Как найти расстояние между параллельными плоскостями с одинаковой нормалью $(A,B,C)$ и свободными членами $D_1,D_2$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$|D_2-D_1|$ всегда"
+        },
+        {
+          "id": "2",
+          "label": "$\\frac{|D_2+D_1|}{\\sqrt{A^2+B^2+C^2}}$"
+        },
+        {
+          "id": "3",
+          "label": "$\\frac{|D_2-D_1|}{A^2+B^2+C^2}$"
+        },
+        {
+          "id": "4",
+          "label": "$\\frac{|D_2-D_1|}{\\sqrt{A^2+B^2+C^2}}$"
+        }
+      ],
+      "correct": "4",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Подстановка любой точки первой плоскости во вторую оставляет разность свободных членов. Делят её модуль на длину общей нормали."
+    },
+    {
+      "id": "theory-9-11",
+      "prompt": "Каково условие параллельности или совпадения двух плоскостей через нормали?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$\\vec n_1\\times\\vec n_2=\\vec0$"
+        },
+        {
+          "id": "2",
+          "label": "$\\vec n_1+\\vec n_2=\\vec0$ обязательно"
+        },
+        {
+          "id": "3",
+          "label": "$\\vec n_1\\cdot\\vec n_2=0$"
+        },
+        {
+          "id": "4",
+          "label": "$|\\vec n_1|=|\\vec n_2|$"
+        }
+      ],
+      "correct": "1",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Нормали должны быть коллинеарными. Для проверки совпадения дополнительно подставляют в уравнение второй плоскости любую точку первой."
+    },
+    {
+      "id": "theory-9-12",
+      "prompt": "Как выразить расстояние от точки $(x_0,y_0,z_0)$ до координатной плоскости $Oxy$?",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "$|z_0|$"
+        },
+        {
+          "id": "2",
+          "label": "$|x_0|$"
+        },
+        {
+          "id": "3",
+          "label": "$\\sqrt{x_0^2+y_0^2}$"
+        },
+        {
+          "id": "4",
+          "label": "$|y_0|$"
+        }
+      ],
+      "correct": "1",
+      "source": "practice",
+      "outsideControlTest": true,
+      "explanation": "Плоскость $Oxy$ задаётся уравнением $z=0$. Перпендикулярная проекция меняет только аппликату, поэтому расстояние равно её модулю."
+    }
+  ]
+}
