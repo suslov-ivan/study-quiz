@@ -6,7 +6,7 @@ import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './StudyBank.module.scss'
 
-function CardChoices({ question }: { question: Question }) {
+function CardChoices({ question }: Readonly<{ question: Question }>) {
   if (question.type === 'text') {
     return null
   }
@@ -70,7 +70,10 @@ function CardChoices({ question }: { question: Question }) {
   )
 }
 
-export function Flashcards({ questions, active }: { questions: Question[]; active: boolean }) {
+export function Flashcards({
+  questions,
+  active,
+}: Readonly<{ questions: Question[]; active: boolean }>) {
   const { t, number } = useI18n()
   const [index, setIndex] = useState(0)
   const [visible, setVisible] = useState(false)

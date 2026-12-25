@@ -7,7 +7,7 @@ import styles from './AnswerField.module.scss'
 type MatchingQuestion = Extract<Question, { type: 'matching' }>
 type MatchingProps = AnswerInputProps<MatchingQuestion>
 
-function MatchingMatrix({ question, answer, setAnswer, locked }: MatchingProps) {
+function MatchingMatrix({ question, answer, setAnswer, locked }: Readonly<MatchingProps>) {
   const choices = question.choices ?? []
   const selected = selectedIds(answer)
 
@@ -91,7 +91,7 @@ function MatchingSelects({ question, answer, setAnswer }: MatchingProps) {
   ))
 }
 
-export function MatchingAnswerField(props: MatchingProps) {
+export function MatchingAnswerField(props: Readonly<MatchingProps>) {
   const { question } = props
   return (
     <>

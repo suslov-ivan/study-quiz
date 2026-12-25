@@ -1,14 +1,16 @@
 import type { Answer, PlacementQuestion, Question } from './types.ts'
 
+function trimTerminalPunctuation(text: string) {
+  let end = text.length
+  while (end > 0 && '.!?'.includes(text.charAt(end - 1))) {
+    end--
+  }
+  return text.slice(0, end)
+}
+
 function normalize(text: string) {
-  return text
-    .normalize('NFC')
-    .toLocaleLowerCase('ru')
-    .replaceAll('ё', 'е')
-    .trim()
-    .replace(/[.!?]+$/u, '')
-    .trim()
-    .replace(/\s+/gu, ' ')
+  const normalized = text.normalize('NFC').toLocaleLowerCase('ru').replaceAll('ё', 'е').trim()
+  return trimTerminalPunctuation(normalized).trim().replace(/\s+/gu, ' ')
 }
 
 // Compare plain decimal numbers only; do not coerce units, formulas or empty strings.
@@ -17,9 +19,12 @@ const decimal = (value: string) => Number(value.trim().replace(',', '.'))
 
 // Identical cards (e.g. two copies of the same country) may be exchanged.
 function placementSignature(question: PlacementQuestion, answer: string[]) {
-  return question.items
-    .map((item, i) => JSON.stringify([answer[i], item.label, item.image ?? '']))
-    .sort()
+  const counts = new Map<string, number>()
+  question.items.forEach((item, index) => {
+    const key = JSON.stringify([answer[index], item.label, item.image ?? ''])
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  })
+  return counts
 }
 
 export function isCorrect(question: Question, answer: Answer | null) {
@@ -47,7 +52,11 @@ export function isCorrect(question: Question, answer: Answer | null) {
         question,
         question.items.map((item) => item.correct),
       )
-      return placementSignature(question, answer).every((value, i) => value === expected[i])
+      const actual = placementSignature(question, answer)
+      return (
+        actual.size === expected.size &&
+        [...expected].every(([key, count]) => actual.get(key) === count)
+      )
     }
     case 'multiple':
       return (

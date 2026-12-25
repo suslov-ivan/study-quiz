@@ -29,7 +29,8 @@ export function buildExam(lectures: Lecture[], rules: ExamRules): Question[] {
   )
 
   const selection: Question[] = []
-  for (let round = 0; selection.length < rules.questions; round++) {
+  const maxRounds = banks.reduce((max, bank) => Math.max(max, bank.length), 0)
+  for (let round = 0; round < maxRounds && selection.length < rules.questions; round++) {
     for (const bank of banks) {
       if (bank[round]) {
         selection.push(bank[round])

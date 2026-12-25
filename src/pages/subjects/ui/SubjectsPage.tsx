@@ -38,7 +38,6 @@ export function SubjectsPage() {
             const attempted = subject.lectures.filter(
               (lecture) => readHistory(topicHistoryKey(subject.id, lecture.id)).length > 0,
             ).length
-            const ratio = subject.lectures.length ? attempted / subject.lectures.length : 0
             return (
               <li className={styles.card} key={subject.id}>
                 <div className={styles.subject}>
@@ -66,16 +65,12 @@ export function SubjectsPage() {
                           {number(attempted)} / {number(subject.lectures.length)}
                         </strong>
                       </div>
-                      <div
+                      <progress
                         className={styles.track}
-                        role="progressbar"
                         aria-label={t('topicsAttempted')}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={Math.round(ratio * 100)}
-                      >
-                        <div style={{ width: ratio * 100 + '%' }} />
-                      </div>
+                        value={attempted}
+                        max={subject.lectures.length}
+                      />
                     </>
                   ) : (
                     <p className={styles.emptyNote}>{t('noTopicsYet')}</p>

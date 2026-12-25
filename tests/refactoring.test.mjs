@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { isCorrect } from '#entities/lecture'
+import { keyedItems } from '#shared/lib/keyedItems'
+import { buildExam } from '../src/features/take-quiz/model/exam.ts'
 import { filterCatalogGroups } from '../src/pages/catalog/model/catalog.ts'
 import { reviewState, updateMatchingAnswer } from '../src/entities/lecture/ui/answerInput.ts'
 import { advanceRun } from '../src/features/take-quiz/model/session.ts'
@@ -86,4 +89,59 @@ test('advancing a quiz resets the answer for the next question and finishes with
     advanceRun({ ...run, mode: 'exam', questions: [single] }, 'yes').attempt.mode,
     'exam',
   )
+})
+
+test('text normalization ignores terminal punctuation but not punctuation inside an answer', () => {
+  const question = { id: 'text', type: 'text', prompt: 'Text', accepted: ['word pair'] }
+  assert.equal(isCorrect(question, '  WORD   PAIR!?...  '), true)
+  assert.equal(isCorrect(question, 'word. pair'), false)
+  assert.equal(isCorrect(question, 'word pair' + '!'.repeat(100_000)), true)
+  assert.equal(isCorrect(question, '!'.repeat(100_000) + 'x'), false)
+})
+
+test('placement checks exact card identities and preserves duplicate counts', () => {
+  const question = {
+    id: 'placement',
+    type: 'placement',
+    prompt: 'Place the cards',
+    zones: [
+      { id: 'a', label: 'A' },
+      { id: 'b', label: 'B' },
+    ],
+    items: [
+      { id: '1', label: 'Card', image: 'same.png', correct: 'a' },
+      { id: '2', label: 'Card', image: 'same.png', correct: 'b' },
+      { id: '3', label: 'Card', image: 'different.png', correct: 'a' },
+    ],
+  }
+  assert.equal(isCorrect(question, ['a', 'b', 'a']), true)
+  assert.equal(isCorrect(question, ['b', 'a', 'a']), true)
+  assert.equal(isCorrect(question, ['a', 'a', 'b']), false)
+  assert.equal(isCorrect(question, ['a', 'a', 'a']), false)
+  assert.equal(isCorrect(question, ['a', 'b', 'unknown']), false)
+})
+
+test('content-based keys stay distinct for repeats and stable for reordered distinct entries', () => {
+  const initial = keyedItems(['a', 'b', 'a'], (item) => item)
+  assert.equal(new Set(initial.map(({ key }) => key)).size, 3)
+  assert.deepEqual(
+    keyedItems(['a', 'a', 'b'], (item) => item),
+    [initial[0], initial[2], initial[1]],
+  )
+})
+
+test('exam selection handles uneven banks without duplicates or demo questions', () => {
+  const lectures = [
+    { id: 'short', questions: [single] },
+    { id: 'long', questions: [single, matching, { ...single, id: 'third' }] },
+    { id: 'demo', demo: true, questions: [single] },
+  ]
+  const rules = { questions: 4, maxScore: 4, passScore: 3 }
+  assert.deepEqual(
+    buildExam(lectures, rules)
+      .map(({ id }) => id)
+      .sort((a, b) => a.localeCompare(b)),
+    ['long/matching', 'long/single', 'long/third', 'short/single'],
+  )
+  assert.deepEqual(buildExam(lectures, { ...rules, questions: 5 }), [])
 })

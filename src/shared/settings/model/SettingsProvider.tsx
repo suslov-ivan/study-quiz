@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { normalizeSettings, readSettings, saveSettings } from './settings.ts'
 
-export function SettingsProvider({ children }: { children: ReactNode }) {
+export function SettingsProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [settings, setSettings] = useState(readSettings)
   useEffect(() => {
     saveSettings(settings)

@@ -7,7 +7,7 @@ import { subjectPath } from '#shared/routes'
 import { NotFoundPage } from '#pages/not-found'
 import pageStyles from '#shared/ui/page.module.scss'
 
-export function ExamPage({ subject }: { subject: Subject }) {
+export function ExamPage({ subject }: Readonly<{ subject: Subject }>) {
   const { locale, t } = useI18n()
   if (!subject.exam) {
     return <NotFoundPage />

@@ -19,7 +19,7 @@ type Props = {
   configure: () => void
 }
 
-export function QuizResult({ result, heading, retry, restart, configure, rules }: Props) {
+export function QuizResult({ result, heading, retry, restart, configure, rules }: Readonly<Props>) {
   const { t, number, percent } = useI18n()
   const { attempt, run } = result
   const exam = run.mode === 'exam'
@@ -74,8 +74,8 @@ export function QuizResult({ result, heading, retry, restart, configure, rules }
           </div>
         </div>
         {!result.saved && (
-          <p role="status" className={styles.hint}>
-            {t('historyUnavailable')}
+          <p className={styles.hint}>
+            <output>{t('historyUnavailable')}</output>
           </p>
         )}
         <div className={styles.actions}>

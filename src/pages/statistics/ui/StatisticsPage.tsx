@@ -9,7 +9,7 @@ import { examPath, subjectPath, lecturePath, sectionPath, trainingPath } from '#
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './StatisticsPage.module.scss'
 
-export function StatisticsPage({ subject }: { subject: Subject }) {
+export function StatisticsPage({ subject }: Readonly<{ subject: Subject }>) {
   const { locale, t, number, percent } = useI18n()
   const rules = subject.exam
   const topicEntries = subject.lectures.map((lecture) => {

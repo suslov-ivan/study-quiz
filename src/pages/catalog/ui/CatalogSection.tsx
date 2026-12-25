@@ -12,7 +12,7 @@ type Props = {
   histories: TopicHistories
 }
 
-export function CatalogSection({ subjectId, group, histories }: Props) {
+export function CatalogSection({ subjectId, group, histories }: Readonly<Props>) {
   const { locale, t } = useI18n()
   const { id, title, englishTitle, hasQuestions, lectures } = group
 

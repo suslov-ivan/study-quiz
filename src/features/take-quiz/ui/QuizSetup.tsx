@@ -29,7 +29,7 @@ type Props = {
   retryLast?: () => void
 }
 
-export function QuizSetup(props: Props) {
+export function QuizSetup(props: Readonly<Props>) {
   const { t, number, questionCount } = useI18n()
   const {
     availableTypes,
@@ -71,8 +71,8 @@ export function QuizSetup(props: Props) {
               ))}
           </div>
           {!availableCount && (
-            <p className={styles.hint} role="status">
-              {t('selectTypesHint')}
+            <p className={styles.hint}>
+              <output>{t('selectTypesHint')}</output>
             </p>
           )}
         </fieldset>

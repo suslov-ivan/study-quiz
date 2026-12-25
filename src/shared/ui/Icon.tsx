@@ -28,11 +28,7 @@ const paths = {
       <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
     </>
   ),
-  landmark: (
-    <>
-      <path d="m3 8 9-5 9 5H3zm2 12h14M7 11v6m5-6v6m5-6v6M3 21h18" />
-    </>
-  ),
+  landmark: <path d="m3 8 9-5 9 5H3zm2 12h14M7 11v6m5-6v6m5-6v6M3 21h18" />,
   clipboard: (
     <>
       <rect x="5" y="5" width="14" height="16" rx="2" />

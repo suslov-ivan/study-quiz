@@ -8,24 +8,21 @@ import styles from './AnswerFeedback.module.scss'
 export function AnswerFeedback({
   question,
   answer,
-}: {
+}: Readonly<{
   question: Question
   answer: Answer | null
-}) {
+}>) {
   const { t } = useI18n()
   const correct = isCorrect(question, answer)
   const answerText = describeAnswer(question, answer)
+  const skipped = answer === null
+  const resultIcon = correct ? 'check' : 'close'
+  const resultMessage = correct ? 'answerMatchesKey' : 'answerDiffersFromKey'
   return (
     <div className={correct ? styles.correct : styles.incorrect}>
       <strong className={styles.status}>
-        <Icon
-          name={correct ? 'check' : answer === null ? 'info' : 'close'}
-          width="18"
-          height="18"
-        />
-        {t(
-          answer === null ? 'answerSkipped' : correct ? 'answerMatchesKey' : 'answerDiffersFromKey',
-        )}
+        <Icon name={skipped ? 'info' : resultIcon} width="18" height="18" />
+        {t(skipped ? 'answerSkipped' : resultMessage)}
       </strong>
       <dl className={styles.answers}>
         <div>

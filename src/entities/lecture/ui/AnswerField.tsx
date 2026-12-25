@@ -20,7 +20,7 @@ const instructions = {
 type SelectionQuestion = Extract<Question, { type: 'strike' | 'dropdown' }>
 type SelectionProps = AnswerInputProps<SelectionQuestion>
 
-function StrikeAnswerField({ question, answer, setAnswer, locked }: SelectionProps) {
+function StrikeAnswerField({ question, answer, setAnswer, locked }: Readonly<SelectionProps>) {
   const selected = selectedIds(answer)
 
   return (
@@ -44,7 +44,7 @@ function StrikeAnswerField({ question, answer, setAnswer, locked }: SelectionPro
   )
 }
 
-function DropdownAnswerField({ question, answer, setAnswer }: SelectionProps) {
+function DropdownAnswerField({ question, answer, setAnswer }: Readonly<SelectionProps>) {
   const { t, locale } = useI18n()
 
   return (
@@ -67,7 +67,7 @@ function DropdownAnswerField({ question, answer, setAnswer }: SelectionProps) {
   )
 }
 
-function TextAnswerField({ answer, setAnswer }: AnswerInputProps) {
+function TextAnswerField({ answer, setAnswer }: Readonly<AnswerInputProps>) {
   const { t } = useI18n()
 
   return (
@@ -82,7 +82,7 @@ function TextAnswerField({ answer, setAnswer }: AnswerInputProps) {
   )
 }
 
-function AnswerInput({ question, ...props }: AnswerInputProps) {
+function AnswerInput({ question, ...props }: Readonly<AnswerInputProps>) {
   switch (question.type) {
     case 'placement':
       return <PlacementField key={question.id} question={question} {...props} />
@@ -100,7 +100,7 @@ function AnswerInput({ question, ...props }: AnswerInputProps) {
   }
 }
 
-export function AnswerField(props: AnswerInputProps) {
+export function AnswerField(props: Readonly<AnswerInputProps>) {
   const { t } = useI18n()
 
   return (

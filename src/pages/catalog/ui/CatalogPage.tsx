@@ -13,7 +13,7 @@ import { filterCatalogGroups, topicFilters } from '../model/catalog.ts'
 import type { TopicFilter } from '../model/catalog.ts'
 import { CatalogSection } from './CatalogSection.tsx'
 
-export function CatalogPage({ subject }: { subject: Subject }) {
+export function CatalogPage({ subject }: Readonly<{ subject: Subject }>) {
   const { locale, t, number, questionCount } = useI18n()
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<TopicFilter>('allTopics')

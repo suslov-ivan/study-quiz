@@ -7,7 +7,7 @@ import { subjectPath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
 import { StudyBank } from '#widgets/study-bank'
 
-export function TrainingPage({ subject }: { subject: Subject }) {
+export function TrainingPage({ subject }: Readonly<{ subject: Subject }>) {
   const { t, questionCount } = useI18n()
   const bank = {
     id: subjectHistoryKey(subject.id, 'all'),

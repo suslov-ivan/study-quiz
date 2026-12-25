@@ -110,7 +110,11 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
           </div>
         </dl>
         <p className={styles.hint}>{t('examWeights')}</p>
-        {!available && <p role="status">{t('examUnavailable')}</p>}
+        {!available && (
+          <p>
+            <output>{t('examUnavailable')}</output>
+          </p>
+        )}
         <div className={styles.actions}>
           <button className={pageStyles.primary} disabled={!available} onClick={start}>
             {t('startExam')} <Icon name="arrow" width="18" height="18" />

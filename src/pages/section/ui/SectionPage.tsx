@@ -8,7 +8,10 @@ import { subjectPath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
 import { StudyBank } from '#widgets/study-bank'
 
-export function SectionPage({ subject, notFound }: { subject: Subject; notFound: ReactNode }) {
+export function SectionPage({
+  subject,
+  notFound,
+}: Readonly<{ subject: Subject; notFound: ReactNode }>) {
   const { locale, t, questionCount } = useI18n()
   const { sectionId } = useParams()
   const section = sectionId && subject.groups.find((group) => group.id === sectionId)

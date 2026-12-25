@@ -7,7 +7,10 @@ import { subjectPath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
 import { StudyBank } from '#widgets/study-bank'
 
-export function LecturePage({ subject, notFound }: { subject: Subject; notFound: ReactNode }) {
+export function LecturePage({
+  subject,
+  notFound,
+}: Readonly<{ subject: Subject; notFound: ReactNode }>) {
   const { locale, t, questionCount } = useI18n()
   const { lectureId } = useParams()
   const lecture = subject.lectures.find((item) => item.id === lectureId)

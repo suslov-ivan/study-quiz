@@ -14,7 +14,7 @@ type Props = {
   showTopic: boolean
 }
 
-export function LectureCard({ subjectId, lecture, lastAttempt, showTopic }: Props) {
+export function LectureCard({ subjectId, lecture, lastAttempt, showTopic }: Readonly<Props>) {
   const { locale, t, questionCount, percent } = useI18n()
   const labels = locale === 'en' && lecture.english ? lecture.english : lecture
   const language = labels === lecture ? 'ru' : 'en'

@@ -3,6 +3,7 @@ import type { DragEvent } from 'react'
 import { useI18n } from '#shared/i18n'
 import type { Answer, PlacementQuestion, PlacementZone } from '../model/types.ts'
 import { cardFits, movePlacementItem } from '../model/placement.ts'
+import { PlacementTable } from './PlacementTable.tsx'
 import styles from './PlacementField.module.scss'
 
 type Props = {
@@ -12,7 +13,7 @@ type Props = {
   locked: boolean
 }
 
-export function PlacementField({ question, answer, setAnswer, locked }: Props) {
+export function PlacementField({ question, answer, setAnswer, locked }: Readonly<Props>) {
   const { t } = useI18n()
   const [selected, setSelected] = useState<number | null>(null)
   const [over, setOver] = useState<string | null>(null)
@@ -46,12 +47,10 @@ export function PlacementField({ question, answer, setAnswer, locked }: Props) {
 
   function card(index: number) {
     const item = question.items[index]
-    const state =
-      locked && values[index]
-        ? cardFits(question, index, values[index])
-          ? 'correct'
-          : 'incorrect'
-        : undefined
+    let state: 'correct' | 'incorrect' | undefined
+    if (locked && values[index]) {
+      state = cardFits(question, index, values[index]) ? 'correct' : 'incorrect'
+    }
     return (
       <button
         type="button"
@@ -82,6 +81,13 @@ export function PlacementField({ question, answer, setAnswer, locked }: Props) {
     const id = zone?.id ?? ''
     const members = question.items.flatMap((_, i) => (values[i] === id ? [i] : []))
     const label = zone?.label ?? t('unplacedCards')
+    let targetLabel = label
+    if (compact) {
+      targetLabel =
+        selected !== null && !locked
+          ? t('placementChoose')
+          : (zone?.label.split(' — ').at(-1) ?? label)
+    }
     return (
       <section
         className={zone ? styles.zone : styles.pool}
@@ -117,11 +123,7 @@ export function PlacementField({ question, answer, setAnswer, locked }: Props) {
             }
           }}
         >
-          {compact
-            ? selected !== null && !locked
-              ? t('placementChoose')
-              : zone?.label.split(' — ').at(-1)
-            : label}
+          {targetLabel}
           {!compact && !locked && selected !== null && (
             <span>{zone ? t('placementChoose') : t('placementReturn')}</span>
           )}
@@ -153,6 +155,22 @@ export function PlacementField({ question, answer, setAnswer, locked }: Props) {
     )
   }
 
+  function renderLayout() {
+    if (question.layout === 'table' && question.rows) {
+      return (
+        <PlacementTable
+          rows={question.rows}
+          zones={question.zones}
+          renderZone={(zone) => dropZone(zone, true)}
+        />
+      )
+    }
+    if (question.layout === 'tree') {
+      return tree()
+    }
+    return <div className={styles.columns}>{question.zones.map((zone) => dropZone(zone))}</div>
+  }
+
   return (
     <div className={styles.board}>
       {question.figure && (
@@ -163,9 +181,7 @@ export function PlacementField({ question, answer, setAnswer, locked }: Props) {
         />
       )}
       <div className={styles.toolbar}>
-        <span role="status">
-          {t('placementProgress', { current: count, total: values.length })}
-        </span>
+        <output>{t('placementProgress', { current: count, total: values.length })}</output>
         {!locked && (
           <button
             type="button"
@@ -181,48 +197,14 @@ export function PlacementField({ question, answer, setAnswer, locked }: Props) {
         )}
       </div>
       {selected !== null && !locked && (
-        <div className={styles.selected} role="status">
-          {t('placementSelected')}: {question.items[selected].label}
+        <div className={styles.selected}>
+          <output>
+            {t('placementSelected')}: {question.items[selected].label}
+          </output>
         </div>
       )}
       {dropZone()}
-      {question.layout === 'table' && question.rows ? (
-        <div className={styles.tableScroll}>
-          <table className={styles.table}>
-            <tbody>
-              {question.rows.map((row, index) => (
-                <tr key={index}>
-                  {row.map((cell, column) => {
-                    const content =
-                      'zone' in cell ? (
-                        dropZone(
-                          question.zones.find((zone) => zone.id === cell.zone)!,
-                          true,
-                        )
-                      ) : (
-                        <span className={styles.fixed}>
-                          {cell.image && <img src={import.meta.env.BASE_URL + cell.image} alt="" />}
-                          {cell.label}
-                        </span>
-                      )
-                    return index === 0 ? (
-                      <th key={column} scope="col">
-                        {content}
-                      </th>
-                    ) : (
-                      <td key={column}>{content}</td>
-                    )
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : question.layout === 'tree' ? (
-        tree()
-      ) : (
-        <div className={styles.columns}>{question.zones.map((zone) => dropZone(zone))}</div>
-      )}
+      {renderLayout()}
     </div>
   )
 }

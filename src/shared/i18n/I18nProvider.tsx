@@ -19,7 +19,7 @@ function readLocale(): Locale {
   }
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
+export function I18nProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [locale, setLocale] = useState<Locale>(readLocale)
 
   useEffect(() => {

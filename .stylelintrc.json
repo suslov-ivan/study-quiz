@@ -1,6 +1,14 @@
 {
   "extends": ["stylelint-config-standard-scss"],
-  "ignoreFiles": ["dist/**", "node_modules/**", "public/**", "dataset/**", "tmp/**"],
+  "ignoreFiles": [
+    "dist/**",
+    "node_modules/**",
+    "public/**",
+    "dataset/**",
+    "tmp/**",
+    "coverage/**",
+    ".scannerwork/**"
+  ],
   "rules": {
     "selector-class-pattern": null,
     "selector-pseudo-class-no-unknown": [

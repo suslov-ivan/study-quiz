@@ -102,56 +102,78 @@ def deduplicate(lectures):
     return lectures
 
 
+class BankImporter:
+    def __init__(self):
+        self.lectures = []
+        self.question = None
+        self.active = False
+        self.section = ''
+        self.number = 0
+
+    def finish_question(self):
+        if self.question is not None:
+            self.lectures[-1]['questions'].append(convert(*self.question))
+            self.question = None
+
+    def add_topic(self, label):
+        topic_number, title = re.fullmatch(r'Тема (\d+\.\d+)\.? (.+)', label).groups()
+        self.lectures.append({'id': 'topic-' + topic_number.replace('.', '-'),
+                              'title': f'{topic_number}. {title}', 'topic': self.section,
+                              'order': len(self.lectures) + 1, 'questions': []})
+
+    def start_heading(self, style, label):
+        self.finish_question()
+        self.active = style == '3' and label.startswith('Тест для самоконтроля')
+        if style == '1':
+            self.section = label
+        if style == '2':
+            self.add_topic(label)
+
+    def add_question_paragraph(self, block, label):
+        list_id = value(block, 'pPr/numPr/numId')
+        if (list_id and list_id != '38') or self.number == 122:
+            self.finish_question()
+            self.question = (self.number, block, [])
+        else:
+            assert self.question is not None, (self.number, label)
+            self.question[2].append(block)
+
+    def add_paragraph(self, block):
+        self.number += 1
+        label = plain(block)
+        if not label:
+            return
+        style = value(block, 'pPr/pStyle')
+        if style in ('1', '2', '3') or label.startswith('Учебное задание'):
+            self.start_heading(style, label)
+        elif self.active:
+            self.add_question_paragraph(block, label)
+
+    def add_table(self, block):
+        self.number += sum(1 for _ in block.iter(W + 'p'))
+        if self.active:
+            assert self.question is not None
+            self.question[2].append(block)
+
+    def consume(self, block):
+        if block.tag == W + 'tbl':
+            self.add_table(block)
+        elif block.tag == W + 'p':
+            self.add_paragraph(block)
+
+    def finish(self):
+        self.finish_question()
+        assert self.lectures and all(lecture['questions'] for lecture in self.lectures)
+        return deduplicate(self.lectures)
+
+
 def import_bank(source):
     with ZipFile(source) as archive:
         body = ET.fromstring(archive.read('word/document.xml')).find(W + 'body')
-    lectures = []
-    question = None
-    active = False
-    section = ''
-    number = 0
-
-    def finish():
-        nonlocal question
-        if question is not None:
-            lectures[-1]['questions'].append(convert(*question))
-            question = None
-
+    importer = BankImporter()
     for block in body:
-        if block.tag == W + 'tbl':
-            number += sum(1 for _ in block.iter(W + 'p'))
-            if active:
-                assert question is not None
-                question[2].append(block)
-            continue
-        if block.tag != W + 'p':
-            continue
-        number += 1
-        label = plain(block)
-        style = value(block, 'pPr/pStyle')
-        if not label:
-            continue
-        if style in ('1', '2', '3') or label.startswith('Учебное задание'):
-            finish()
-            active = style == '3' and label.startswith('Тест для самоконтроля')
-            if style == '1':
-                section = label
-            if style == '2':
-                topic_number, title = re.fullmatch(r'Тема (\d+\.\d+)\.? (.+)', label).groups()
-                lectures.append({'id': 'topic-' + topic_number.replace('.', '-'),
-                                 'title': f'{topic_number}. {title}', 'topic': section,
-                                 'order': len(lectures) + 1, 'questions': []})
-        elif active:
-            list_id = value(block, 'pPr/numPr/numId')
-            if (list_id and list_id != '38') or number == 122:
-                finish()
-                question = (number, block, [])
-            else:
-                assert question is not None, (number, label)
-                question[2].append(block)
-    finish()
-    assert lectures and all(lecture['questions'] for lecture in lectures)
-    return deduplicate(lectures)
+        importer.consume(block)
+    return importer.finish()
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@ import { useI18n } from '#shared/i18n'
 import { useSettings } from '#shared/settings'
 import { useRef } from 'react'
 import type { Ref } from 'react'
-import type { Answer } from '#entities/lecture'
+import { isCorrect, type Answer } from '#entities/lecture'
 import { AnswerFeedback, AnswerField, QuestionSourceBadge, RichContent } from '#entities/lecture/ui'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
@@ -22,7 +22,15 @@ type Props = {
   leave: () => void
 }
 
-export function QuizQuestion({ run, answer, setAnswer, heading, submit, skip, leave }: Props) {
+export function QuizQuestion({
+  run,
+  answer,
+  setAnswer,
+  heading,
+  submit,
+  skip,
+  leave,
+}: Readonly<Props>) {
   const { t, percent } = useI18n()
   const question = run.questions[run.index]
   const review = run.review
@@ -30,6 +38,13 @@ export function QuizQuestion({ run, answer, setAnswer, heading, submit, skip, le
   const { settings } = useSettings()
   const advanced = useRef(false)
   const lastQuestion = run.index + 1 === run.questions.length
+  const progressionLabel = lastQuestion ? 'finish' : 'next'
+  const actionLabel = run.mode === 'study' && review === undefined ? 'check' : progressionLabel
+  let announcement = ''
+  if (review !== undefined) {
+    const resultMessage = isCorrect(question, review) ? 'answerMatchesKey' : 'answerDiffersFromKey'
+    announcement = t(review === null ? 'answerSkipped' : resultMessage)
+  }
 
   function advanceReviewed() {
     if (advanced.current) {
@@ -87,22 +102,15 @@ export function QuizQuestion({ run, answer, setAnswer, heading, submit, skip, le
             </button>
           </div>
         )}
-        {review !== undefined && (
-          <div role="status">
-            <AnswerFeedback question={question} answer={review} />
-          </div>
-        )}
+        <output className={styles.announcement}>{announcement}</output>
+        {review !== undefined && <AnswerFeedback question={question} answer={review} />}
         <div className={styles.questionActions}>
           <div>
             <button
               className={pageStyles.primary}
               disabled={review === undefined && !hasAnswer(answer)}
             >
-              {run.mode === 'study' && review === undefined
-                ? t('check')
-                : lastQuestion
-                  ? t('finish')
-                  : t('next')}
+              {t(actionLabel)}
               <Icon name="arrow" width="18" height="18" />
             </button>
             {review === undefined && (

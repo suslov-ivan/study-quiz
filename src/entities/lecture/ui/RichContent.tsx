@@ -1,5 +1,6 @@
 import type { Answer, Question, RichPart } from '../model/types.ts'
 import { correctAnswer, describeAnswer } from '../model/answer.ts'
+import { keyedItems } from '#shared/lib/keyedItems'
 import styles from './RichContent.module.scss'
 
 // Apply the bundled font only where mathematical glyphs need it.
@@ -10,18 +11,21 @@ function MathText({ text }: { text: string }) {
   return mathGlyphs.test(text) ? <span className={styles.mathText}>{text}</span> : <>{text}</>
 }
 
-export function RichContent({ parts, fallback }: { parts?: RichPart[]; fallback: string }) {
+export function RichContent({
+  parts,
+  fallback,
+}: Readonly<{ parts?: RichPart[]; fallback: string }>) {
   if (!parts?.length) {
     return <MathText text={fallback} />
   }
   return (
     <span className={styles.content}>
-      {parts.map((part, index) =>
+      {keyedItems(parts, (part) => JSON.stringify(part)).map(({ item: part, key }) =>
         'text' in part ? (
-          <MathText key={index} text={part.text} />
+          <MathText key={key} text={part.text} />
         ) : (
           <img
-            key={index}
+            key={key}
             className={styles.image}
             src={import.meta.env.BASE_URL + part.image}
             alt={part.alt}
@@ -35,7 +39,10 @@ export function RichContent({ parts, fallback }: { parts?: RichPart[]; fallback:
 }
 
 // An omitted answer means the key; a null answer means the learner skipped the question.
-export function RichAnswer({ question, answer }: { question: Question; answer?: Answer | null }) {
+export function RichAnswer({
+  question,
+  answer,
+}: Readonly<{ question: Question; answer?: Answer | null }>) {
   if ('options' in question && question.options.some((option) => option.parts?.length)) {
     const value = answer === undefined ? question.correct : answer
     const ids = Array.isArray(value) ? value : [value]

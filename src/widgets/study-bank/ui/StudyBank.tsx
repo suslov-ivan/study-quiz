@@ -6,7 +6,7 @@ import { Flashcards } from './Flashcards.tsx'
 import { Icon } from '#shared/ui/Icon.tsx'
 import styles from './StudyBank.module.scss'
 
-export function StudyBank({ bank }: { bank: Pick<Lecture, 'id' | 'questions'> }) {
+export function StudyBank({ bank }: Readonly<{ bank: Pick<Lecture, 'id' | 'questions'> }>) {
   const { t } = useI18n()
   const [params] = useSearchParams()
   if (!bank.questions.length) {
