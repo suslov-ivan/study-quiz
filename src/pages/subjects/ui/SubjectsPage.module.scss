@@ -58,16 +58,16 @@
   flex: none;
   width: 3.15rem;
   height: 3.15rem;
-  border: 1px solid #425779;
+  border: 1px solid var(--subject-icon-border);
   border-radius: 0.7rem;
-  background: #263a58;
-  color: #a8c5ff;
+  background: var(--subject-icon-surface);
+  color: var(--subject-icon-text);
 }
 
 .icon[data-icon='activity'] {
-  background: #1c3a33;
-  border-color: #355e50;
-  color: #a0e0bf;
+  background: var(--activity-icon-surface);
+  border-color: var(--activity-icon-border);
+  color: var(--activity-icon-text);
 }
 
 .title {

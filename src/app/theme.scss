@@ -1,0 +1,83 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #101318;
+  --surface: #191e26;
+  --surface-hover: #212833;
+  --surface-inset: #141920;
+  --border: #2c3441;
+  --border-strong: #455164;
+  --text: #edf1f7;
+  --muted: #a0adbe;
+  --subtle: #8392a6;
+  --accent: #97b8ff;
+  --accent-hover: #b2cbff;
+  --accent-ink: #101b2c;
+  --accent-surface: #253550;
+  --success-text: #9cdec1;
+  --success-border: #426c60;
+  --success-surface: #1c322c;
+  --error-text: #ffb7bd;
+  --error-border: #81545c;
+  --error-surface: #30242c;
+  --warning-text: #eac68b;
+  --warning-surface: #392e20;
+  --accent-border: #3d5475;
+  --training-surface: #1d2a40;
+  --training-border: #364d70;
+  --subject-icon-surface: #263a58;
+  --subject-icon-border: #425779;
+  --subject-icon-text: #a8c5ff;
+  --activity-icon-surface: #1c3a33;
+  --activity-icon-border: #355e50;
+  --activity-icon-text: #a0e0bf;
+  --math-filter: invert(1);
+  --radius: 0.8rem;
+}
+
+@mixin light-theme {
+  color-scheme: light;
+
+  --bg: #f4f6fa;
+  --surface: #fff;
+  --surface-hover: #edf2f8;
+  --surface-inset: #e9eef5;
+  --border: #d5dde9;
+  --border-strong: #a5b4c8;
+  --text: #182338;
+  --muted: #46566c;
+  --subtle: #5d6e84;
+  --accent: #2357bd;
+  --accent-hover: #1f4699;
+  --accent-ink: #fff;
+  --accent-surface: #e6efff;
+  --success-text: #166448;
+  --success-border: #91c7ad;
+  --success-surface: #e8f6ef;
+  --error-text: #a32435;
+  --error-border: #df9fa8;
+  --error-surface: #fff0f1;
+  --warning-text: #80510a;
+  --warning-surface: #fff3d5;
+  --accent-border: #9fb9e9;
+  --training-surface: #edf4ff;
+  --training-border: #b4c8ec;
+  --subject-icon-surface: #e6efff;
+  --subject-icon-border: #b4c8ec;
+  --subject-icon-text: #2357bd;
+  --activity-icon-surface: #e3f4ec;
+  --activity-icon-border: #a2cdb7;
+  --activity-icon-text: #166448;
+  --math-filter: none;
+}
+
+:root[data-theme='light'] {
+  @include light-theme;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]),
+  :root[data-theme='system'] {
+    @include light-theme;
+  }
+}

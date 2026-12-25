@@ -4,6 +4,11 @@ const ru = {
     'Настройки применяются ко всем предметам и сохраняются на этом устройстве.',
   interfaceSettings: 'Интерфейс',
   practiceSettings: 'Режим подготовки',
+  theme: 'Тема оформления',
+  themeDescription: 'Системная тема автоматически следует настройкам устройства.',
+  themeSystem: 'Системная',
+  themeLight: 'Светлая',
+  themeDark: 'Тёмная',
   languageDescription: 'Язык интерфейса. Учебные материалы остаются на русском.',
   autoAdvance: 'Автопереход',
   autoAdvanceDescription:
@@ -175,6 +180,11 @@ const en = {
   appSettingsDescription: 'Settings apply to all subjects and are saved on this device.',
   interfaceSettings: 'Interface',
   practiceSettings: 'Practice mode',
+  theme: 'Appearance',
+  themeDescription: 'System theme automatically follows your device settings.',
+  themeSystem: 'System',
+  themeLight: 'Light',
+  themeDark: 'Dark',
   languageDescription: 'Interface language. Study materials remain in Russian.',
   autoAdvance: 'Auto-advance',
   autoAdvanceDescription:

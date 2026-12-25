@@ -15,5 +15,5 @@
   display: inline-block;
   max-width: 100%;
   height: auto;
-  filter: invert(1);
+  filter: var(--math-filter);
 }

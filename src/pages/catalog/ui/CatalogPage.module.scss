@@ -70,8 +70,8 @@
 }
 
 .trainingCard {
-  background: #1d2a40;
-  border-color: #364d70;
+  background: var(--training-surface);
+  border-color: var(--training-border);
 }
 
 .trainingCard:hover,
@@ -98,7 +98,7 @@
   width: 2.75rem;
   height: 2.75rem;
   background: var(--accent-surface);
-  border: 1px solid #3d5475;
+  border: 1px solid var(--accent-border);
   color: var(--accent);
   border-radius: 0.55rem;
   flex: none;

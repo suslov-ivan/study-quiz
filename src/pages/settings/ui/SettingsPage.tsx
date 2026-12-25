@@ -1,7 +1,7 @@
 import { useI18n } from '#shared/i18n'
 import type { Locale } from '#shared/i18n'
 import { autoAdvanceDelays, useSettings } from '#shared/settings'
-import type { AutoAdvanceDelay, AutoAdvanceMode } from '#shared/settings'
+import type { AutoAdvanceDelay, AutoAdvanceMode, ThemePreference } from '#shared/settings'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './SettingsPage.module.scss'
@@ -38,6 +38,22 @@ export function SettingsPage() {
             <option value="en" lang="en">
               English
             </option>
+          </select>
+        </div>
+        <div className={styles.row}>
+          <div>
+            <label htmlFor="theme">{t('theme')}</label>
+            <p id="theme-description">{t('themeDescription')}</p>
+          </div>
+          <select
+            id="theme"
+            value={settings.theme}
+            aria-describedby="theme-description"
+            onChange={(event) => updateSettings({ theme: event.target.value as ThemePreference })}
+          >
+            <option value="system">{t('themeSystem')}</option>
+            <option value="light">{t('themeLight')}</option>
+            <option value="dark">{t('themeDark')}</option>
           </select>
         </div>
       </section>

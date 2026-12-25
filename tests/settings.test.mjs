@@ -16,6 +16,7 @@ import { settingsPath } from '#shared/routes'
 test('settings are opt-in and unsupported values fall back to defaults', () => {
   assert.deepEqual(normalizeSettings(null), defaultSettings)
   assert.deepEqual(normalizeSettings({ autoAdvanceMode: 'all', autoAdvanceDelay: 15 }), {
+    theme: 'system',
     autoAdvanceMode: 'all',
     autoAdvanceDelay: 15,
   })
@@ -24,10 +25,21 @@ test('settings are opt-in and unsupported values fall back to defaults', () => {
     defaultSettings,
   )
   assert.deepEqual(normalizeSettings({ autoAdvanceMode: 'correct', autoAdvanceDelay: '5' }), {
+    theme: 'system',
     autoAdvanceMode: 'correct',
     autoAdvanceDelay: 5,
   })
   assert.equal(settingsPath, '/settings/')
+})
+
+test('theme defaults to system and accepts only supported preferences', () => {
+  assert.equal(defaultSettings.theme, 'system')
+  for (const theme of ['system', 'light', 'dark']) {
+    assert.equal(normalizeSettings({ theme }).theme, theme)
+  }
+  for (const theme of [null, undefined, false, 'auto', 'LIGHT', 1]) {
+    assert.equal(normalizeSettings({ theme }).theme, 'system')
+  }
 })
 
 test('settings persist locally and malformed or blocked storage uses defaults', () => {
@@ -42,9 +54,19 @@ test('settings persist locally and malformed or blocked storage uses defaults', 
       },
     })
     assert.deepEqual(readSettings(), defaultSettings)
-    const preferences = { autoAdvanceMode: 'correct', autoAdvanceDelay: 10 }
+    storage.set(settingsKey, JSON.stringify({ autoAdvanceMode: 'all', autoAdvanceDelay: 3 }))
+    assert.deepEqual(readSettings(), {
+      theme: 'system',
+      autoAdvanceMode: 'all',
+      autoAdvanceDelay: 3,
+    })
+    const preferences = { theme: 'light', autoAdvanceMode: 'correct', autoAdvanceDelay: 10 }
     saveSettings(preferences)
     assert.deepEqual(readSettings(), preferences)
+    saveSettings({ ...preferences, theme: 'dark' })
+    assert.equal(readSettings().theme, 'dark')
+    saveSettings({ ...preferences, theme: 'system' })
+    assert.equal(readSettings().theme, 'system')
     storage.set(settingsKey, '{broken')
     assert.deepEqual(readSettings(), defaultSettings)
     Object.defineProperty(globalThis, 'localStorage', {
