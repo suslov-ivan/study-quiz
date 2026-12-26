@@ -1,5 +1,5 @@
 import type { Attempt, Mode } from '#entities/attempt'
-import { isCorrect } from '#entities/lecture'
+import { describeAnswer, isCorrect } from '#entities/lecture'
 import type { Answer, Question } from '#entities/lecture'
 import { shuffle } from '#shared/lib/shuffle'
 
@@ -77,6 +77,17 @@ export function summarize(questions: Question[], answers: (Answer | null)[], mod
     .filter((question, index) => !isCorrect(question, answers[index]))
     .map((q) => q.id)
   return { score: questions.length - missed.length, total: questions.length, missed, mode }
+}
+
+// Capture what was shown at submission, including the order of shuffled placement items.
+export function snapshotMissedAnswers(run: StudyRun, missed: readonly string[]) {
+  const answers = new Map(
+    run.questions.map((question, index) => {
+      const answer = run.answers[index]
+      return [question.id, answer == null ? null : describeAnswer(question, answer)] as const
+    }),
+  )
+  return missed.map((id) => answers.get(id) ?? null)
 }
 
 export function emptyAnswer(question: Question): Answer {

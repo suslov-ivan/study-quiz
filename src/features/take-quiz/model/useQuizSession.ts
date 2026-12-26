@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { readHistory, saveAttempt } from '#entities/attempt'
 import type { Attempt, Mode } from '#entities/attempt'
 import type { Answer, Question } from '#entities/lecture'
-import { advanceRun, createRun, emptyAnswer, hasAnswer } from './session.ts'
+import { advanceRun, createRun, emptyAnswer, hasAnswer, snapshotMissedAnswers } from './session.ts'
 import type { Result, Run, StudyRun } from './session.ts'
 import {
   examAnswer,
@@ -60,8 +60,12 @@ export function useQuizSession(historyKey: string, mode: Mode) {
   }
 
   function complete(completed: Run, attempt: Attempt) {
-    const saved = saveAttempt(historyKey, attempt)
-    setResult({ run: completed, attempt, saved })
+    const datedAttempt = { ...attempt, completedAt: new Date().toISOString() }
+    if (completed.mode === 'study') {
+      datedAttempt.missedAnswers = snapshotMissedAnswers(completed, attempt.missed)
+    }
+    const saved = saveAttempt(historyKey, datedAttempt)
+    setResult({ run: completed, attempt: datedAttempt, saved })
     setRun(undefined)
   }
 

@@ -6,7 +6,11 @@ import { createSubject } from '#entities/subject'
 import { readHistory, saveAttempt, summarizeAttempts } from '#entities/attempt'
 import { shuffle } from '#shared/lib/shuffle'
 import { buildExam, canBuildExam, examGrade } from '../src/features/take-quiz/model/exam.ts'
-import { prepare, summarize } from '../src/features/take-quiz/model/session.ts'
+import {
+  prepare,
+  snapshotMissedAnswers,
+  summarize,
+} from '../src/features/take-quiz/model/session.ts'
 
 const directory = new URL('../src/entities/subject/data/itis/', import.meta.url)
 const config = JSON.parse(readFileSync(new URL('subject.json', directory), 'utf8'))
@@ -232,6 +236,32 @@ test('result stores missed question IDs for retry', () => {
   })
 })
 
+test('mistake snapshots preserve submitted placement labels and distinguish skipped answers', () => {
+  const placement = {
+    id: 'placement',
+    type: 'placement',
+    zones: [
+      { id: 'east', label: 'Восток' },
+      { id: 'west', label: 'Запад' },
+    ],
+    items: [
+      { id: 'second', label: 'Второй', correct: 'west' },
+      { id: 'first', label: 'Первый', correct: 'east' },
+    ],
+  }
+  const run = {
+    mode: 'study',
+    questions: [placement, text],
+    answers: [['east', 'west'], null],
+    index: 1,
+  }
+  const attempt = summarize(run.questions, run.answers, run.mode)
+  assert.deepEqual(snapshotMissedAnswers(run, attempt.missed), [
+    'Восток — Второй\nЗапад — Первый',
+    null,
+  ])
+})
+
 test('history isolates lectures, retains 20 attempts and tolerates storage errors', (t) => {
   const items = new Map()
   const storage = {
@@ -252,6 +282,9 @@ test('history isolates lectures, retains 20 attempts and tolerates storage error
     assert.equal(saveAttempt('one', attempt), true)
   }
   assert.deepEqual(readHistory('one'), Array(20).fill(attempt))
+  const reviewed = { ...attempt, missedAnswers: ['submitted answer'] }
+  assert.equal(saveAttempt('one', reviewed), true)
+  assert.deepEqual(readHistory('one'), [reviewed, ...Array(19).fill(attempt)])
   assert.deepEqual(readHistory('two'), [])
   storage.setItem('study-quiz:v1:two', '{invalid-json')
   assert.deepEqual(readHistory('two'), [])

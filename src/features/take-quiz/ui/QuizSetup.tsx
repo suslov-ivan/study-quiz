@@ -31,7 +31,6 @@ type Props = {
   shuffleOptions: boolean
   setShuffleOptions: (value: boolean) => void
   start: () => void
-  retryLast?: () => void
 }
 
 export function QuizSetup(props: Readonly<Props>) {
@@ -52,7 +51,6 @@ export function QuizSetup(props: Readonly<Props>) {
     shuffleOptions,
     setShuffleOptions,
     start,
-    retryLast,
   } = props
   const presets = [5, 10, 20, 50].filter((value) => value < availableCount)
   const count = limit || availableCount
@@ -191,11 +189,6 @@ export function QuizSetup(props: Readonly<Props>) {
           {t('startQuiz')} <Icon name="arrow" width="18" height="18" />
         </button>
       </div>
-      {retryLast && (
-        <button className={styles.retryLink} onClick={retryLast}>
-          {t('retryLast')} <Icon name="arrow" width="16" height="16" />
-        </button>
-      )}
     </section>
   )
 }

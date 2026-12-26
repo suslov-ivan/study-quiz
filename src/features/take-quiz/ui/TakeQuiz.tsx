@@ -13,6 +13,7 @@ import { ExamQuestion } from './ExamQuestion.tsx'
 import { QuizQuestion } from './QuizQuestion.tsx'
 import { QuizResult } from './QuizResult.tsx'
 import { QuizSetup } from './QuizSetup.tsx'
+import { TrainingHistory } from './TrainingHistory.tsx'
 import styles from './TakeQuiz.module.scss'
 import pageStyles from '#shared/ui/page.module.scss'
 import { Icon } from '#shared/ui/Icon.tsx'
@@ -99,8 +100,11 @@ export function TakeQuiz({
   }
 
   function retry(attempt: Attempt) {
-    const missed = questions.filter((question) => attempt.missed.includes(question.id))
-    session.start(prepare(missed, shuffleQuestions, shuffleOptions))
+    const missed = new Set(attempt.missed)
+    const reviewQuestions =
+      (result?.run.questions ?? bank?.questions)?.filter((question) => missed.has(question.id)) ??
+      []
+    session.start(prepare(reviewQuestions, shuffleQuestions, shuffleOptions))
   }
 
   if (run?.mode === 'exam') {
@@ -244,12 +248,6 @@ export function TakeQuiz({
     )
   }
 
-  const [last] = session.history
-  const retryLast =
-    last && questions.some((question) => last.missed.includes(question.id))
-      ? () => retry(last)
-      : undefined
-
   return (
     <>
       <QuizSetup
@@ -268,9 +266,8 @@ export function TakeQuiz({
         shuffleOptions={shuffleOptions}
         setShuffleOptions={setShuffleOptions}
         start={start}
-        retryLast={retryLast}
       />
-      <AttemptHistory attempts={session.history} />
+      <TrainingHistory attempts={session.history} questions={bank?.questions ?? []} retry={retry} />
     </>
   )
 }

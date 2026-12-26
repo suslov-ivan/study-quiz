@@ -197,28 +197,18 @@
   font-size: 1rem;
 }
 
-.retryLink,
 .exitLink {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0;
   border: 0;
-  color: var(--accent);
+  color: var(--muted);
   background: none;
   cursor: pointer;
   font-size: 0.88rem;
 }
 
-.retryLink {
-  margin-top: 0.65rem;
-}
-
-.exitLink {
-  color: var(--muted);
-}
-
-.retryLink:hover,
 .exitLink:hover {
   text-decoration: underline;
 }

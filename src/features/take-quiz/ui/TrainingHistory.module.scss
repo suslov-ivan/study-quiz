@@ -1,0 +1,124 @@
+.history {
+  composes: surface from '../../../shared/ui/surface.module.scss';
+  margin-top: 1rem;
+}
+
+.history h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.65rem;
+  margin: 0.9rem 0;
+}
+
+.metrics > div {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface-inset);
+}
+
+.metrics dt,
+.attemptText span,
+.attemptText time,
+.empty {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.metrics dd {
+  margin: 0.15rem 0 0;
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.attempts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attempt {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.attemptRow,
+.attemptActions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+}
+
+.attemptActions {
+  flex-wrap: wrap;
+}
+
+.mistakes {
+  display: grid;
+  gap: 1rem;
+  margin: 0.95rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.mistakes h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.figure {
+  display: block;
+  max-width: 100%;
+  max-height: 18rem;
+  height: auto;
+  margin-top: 0.65rem;
+}
+
+.unavailable {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.attemptText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.accuracy {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.older {
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.older summary {
+  padding: 0.45rem 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+@media (max-width: 34rem) {
+  .attemptRow {
+    flex-wrap: wrap;
+  }
+
+  .attemptActions {
+    width: 100%;
+  }
+
+  .attemptActions button {
+    flex: 1 1 10rem;
+  }
+}

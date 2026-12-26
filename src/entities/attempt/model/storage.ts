@@ -11,6 +11,8 @@ function isAttempt(value: unknown): value is Attempt {
   const item = value as Attempt
   return (
     (item.mode === 'study' || item.mode === 'exam') &&
+    (item.completedAt === undefined ||
+      (typeof item.completedAt === 'string' && Number.isFinite(Date.parse(item.completedAt)))) &&
     Number.isInteger(item.total) &&
     item.total > 0 &&
     Number.isInteger(item.score) &&
@@ -18,7 +20,11 @@ function isAttempt(value: unknown): value is Attempt {
     item.score <= item.total &&
     Array.isArray(item.missed) &&
     item.missed.length === item.total - item.score &&
-    item.missed.every((id) => typeof id === 'string')
+    item.missed.every((id) => typeof id === 'string') &&
+    (item.missedAnswers === undefined ||
+      (Array.isArray(item.missedAnswers) &&
+        item.missedAnswers.length === item.missed.length &&
+        item.missedAnswers.every((answer) => answer === null || typeof answer === 'string')))
   )
 }
 
