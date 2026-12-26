@@ -1,5 +1,6 @@
 import { useI18n } from '#shared/i18n'
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import type { Attempt } from '#entities/attempt'
 import type { Lecture, Question } from '#entities/lecture'
 import { examVariantHistoryKey, trainingQuestions } from '#entities/subject'
@@ -8,6 +9,7 @@ import { buildExam, canBuildExam, examWeightTotal } from '../model/exam.ts'
 import { prepare } from '../model/session.ts'
 import { useQuizSession } from '../model/useQuizSession.ts'
 import { AttemptHistory } from './AttemptHistory.tsx'
+import { ExamQuestion } from './ExamQuestion.tsx'
 import { QuizQuestion } from './QuizQuestion.tsx'
 import { QuizResult } from './QuizResult.tsx'
 import { QuizSetup } from './QuizSetup.tsx'
@@ -16,16 +18,34 @@ import pageStyles from '#shared/ui/page.module.scss'
 import { Icon } from '#shared/ui/Icon.tsx'
 
 type Props =
-  | { bank: TrainingBank; lectures?: never; rules?: never; historyKey?: never; fixedExams?: never }
+  | {
+      bank: TrainingBank
+      lectures?: never
+      rules?: never
+      historyKey?: never
+      fixedExams?: never
+      subjectTitle?: never
+      overview?: never
+    }
   | {
       bank?: never
       lectures: Lecture[]
       rules: ExamRules
       historyKey: string
       fixedExams?: FixedExam[]
+      subjectTitle: string
+      overview: ReactNode
     }
 
-export function TakeQuiz({ bank, lectures, rules, historyKey, fixedExams = [] }: Props) {
+export function TakeQuiz({
+  bank,
+  lectures,
+  rules,
+  historyKey,
+  fixedExams = [],
+  subjectTitle,
+  overview,
+}: Props) {
   const { locale, t, number } = useI18n()
   const exam = !bank
   const [variantId, setVariantId] = useState('classic')
@@ -83,12 +103,37 @@ export function TakeQuiz({ bank, lectures, rules, historyKey, fixedExams = [] }:
     session.start(prepare(missed, shuffleQuestions, shuffleOptions))
   }
 
+  if (run?.mode === 'exam') {
+    return (
+      <ExamQuestion
+        run={run}
+        subjectTitle={subjectTitle ?? t('examTitle')}
+        variantTitle={
+          fixed
+            ? locale === 'en' && fixed.englishTitle
+              ? fixed.englishTitle
+              : fixed.title
+            : fixedExams.length > 0
+              ? t('examClassic')
+              : undefined
+        }
+        weight={fixed?.weights[run.questions[run.index].id]}
+        answer={session.answer}
+        setAnswer={session.setAnswer}
+        heading={heading}
+        goTo={session.goToQuestion}
+        next={session.nextQuestion}
+        clear={session.clearAnswer}
+        finish={session.finish}
+        leave={session.leaveRun}
+      />
+    )
+  }
   if (run) {
     return (
       <QuizQuestion
         key={run.index}
         run={run}
-        weight={fixed?.weights[run.questions[run.index].id]}
         answer={session.answer}
         setAnswer={session.setAnswer}
         heading={heading}
@@ -99,7 +144,7 @@ export function TakeQuiz({ bank, lectures, rules, historyKey, fixedExams = [] }:
     )
   }
   if (result) {
-    return (
+    const content = (
       <QuizResult
         result={result}
         heading={heading}
@@ -110,79 +155,92 @@ export function TakeQuiz({ bank, lectures, rules, historyKey, fixedExams = [] }:
         configure={session.leaveResult}
       />
     )
+    return exam ? (
+      <div className={pageStyles.narrow}>
+        {overview}
+        {content}
+      </div>
+    ) : (
+      content
+    )
   }
 
   if (lectures && rules && activeRules) {
     const available = !!fixed || canBuildExam(lectures, rules)
 
     return (
-      <section className={styles.panel}>
-        <div className={styles.setupHeading}>
-          <h2>{t('mockAssessment')}</h2>
-          <p>{t('examFeedback')}</p>
-        </div>
-        {fixedExams.length > 0 && (
-          <fieldset className={styles.examVariant}>
-            <legend>{t('examVariant')}</legend>
-            <div className={styles.typeOptions}>
-              {[
-                { id: 'classic', title: t('examClassic') },
-                ...fixedExams.map((variant) => ({
-                  id: variant.id,
-                  title:
-                    locale === 'en' && variant.englishTitle ? variant.englishTitle : variant.title,
-                })),
-              ].map((variant) => (
-                <label className={styles.typeToggle} key={variant.id}>
-                  <input
-                    type="radio"
-                    name="exam-variant"
-                    checked={variantId === variant.id}
-                    onChange={() => setVariantId(variant.id)}
-                  />
-                  <span>{variant.title}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        )}
-        <dl className={styles.examMetrics}>
-          <div>
-            <dt>{t('questionCountLabel')}</dt>
-            <dd>{number(activeRules.questions)}</dd>
+      <div className={pageStyles.narrow}>
+        {overview}
+        <section className={styles.panel}>
+          <div className={styles.setupHeading}>
+            <h2>{t('mockAssessment')}</h2>
+            <p>{t('examFeedback')}</p>
           </div>
-          <div>
-            <dt>{t('maxPoints')}</dt>
-            <dd>{number(activeRules.maxScore)}</dd>
-          </div>
-          <div>
-            <dt>{t('passMark')}</dt>
-            <dd>{number(activeRules.passScore)}</dd>
-          </div>
-        </dl>
-        <p className={styles.hint}>
-          {fixed
-            ? t('fixedExamWeights', { max: examWeightTotal(fixed.weights) })
-            : t('examWeights')}
-        </p>
-        {!available && (
-          <p>
-            <output>{t('examUnavailable')}</output>
-          </p>
-        )}
-        <div className={styles.actions}>
-          <button className={pageStyles.primary} disabled={!available} onClick={start}>
-            {t('startExam')} <Icon name="arrow" width="18" height="18" />
-          </button>
-        </div>
-        <AttemptHistory
-          attempts={session.history.filter(
-            (attempt) => attempt.mode === 'exam' && attempt.total === activeRules.questions,
+          {fixedExams.length > 0 && (
+            <fieldset className={styles.examVariant}>
+              <legend>{t('examVariant')}</legend>
+              <div className={styles.typeOptions}>
+                {[
+                  { id: 'classic', title: t('examClassic') },
+                  ...fixedExams.map((variant) => ({
+                    id: variant.id,
+                    title:
+                      locale === 'en' && variant.englishTitle
+                        ? variant.englishTitle
+                        : variant.title,
+                  })),
+                ].map((variant) => (
+                  <label className={styles.typeToggle} key={variant.id}>
+                    <input
+                      type="radio"
+                      name="exam-variant"
+                      checked={variantId === variant.id}
+                      onChange={() => setVariantId(variant.id)}
+                    />
+                    <span>{variant.title}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           )}
-          rules={activeRules}
-          weights={fixed?.weights}
-        />
-      </section>
+          <dl className={styles.examMetrics}>
+            <div>
+              <dt>{t('questionCountLabel')}</dt>
+              <dd>{number(activeRules.questions)}</dd>
+            </div>
+            <div>
+              <dt>{t('maxPoints')}</dt>
+              <dd>{number(activeRules.maxScore)}</dd>
+            </div>
+            <div>
+              <dt>{t('passMark')}</dt>
+              <dd>{number(activeRules.passScore)}</dd>
+            </div>
+          </dl>
+          <p className={styles.hint}>
+            {fixed
+              ? t('fixedExamWeights', { max: examWeightTotal(fixed.weights) })
+              : t('examWeights')}
+          </p>
+          {!available && (
+            <p>
+              <output>{t('examUnavailable')}</output>
+            </p>
+          )}
+          <div className={styles.actions}>
+            <button className={pageStyles.primary} disabled={!available} onClick={start}>
+              {t('startExam')} <Icon name="arrow" width="18" height="18" />
+            </button>
+          </div>
+          <AttemptHistory
+            attempts={session.history.filter(
+              (attempt) => attempt.mode === 'exam' && attempt.total === activeRules.questions,
+            )}
+            rules={activeRules}
+            weights={fixed?.weights}
+          />
+        </section>
+      </div>
     )
   }
 

@@ -3,18 +3,19 @@ import { useSettings } from '#shared/settings'
 import { useRef } from 'react'
 import type { Ref } from 'react'
 import { isCorrect, type Answer } from '#entities/lecture'
-import { AnswerFeedback, AnswerField, QuestionSourceBadge, RichContent } from '#entities/lecture/ui'
+import { AnswerFeedback, AnswerField } from '#entities/lecture/ui'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import { autoAdvanceDelay } from '../model/autoAdvance.ts'
 import { useAutoAdvance } from '../model/useAutoAdvance.ts'
 import { hasAnswer } from '../model/session.ts'
-import type { Run } from '../model/session.ts'
+import type { StudyRun } from '../model/session.ts'
+import { QuestionPrompt } from './QuestionPrompt.tsx'
+import { QuizConfirmation } from './QuizConfirmation.tsx'
 import styles from './TakeQuiz.module.scss'
 
 type Props = {
-  run: Run
-  weight?: number
+  run: StudyRun
   answer: Answer
   setAnswer: (answer: Answer) => void
   heading: Ref<HTMLHeadingElement>
@@ -25,7 +26,6 @@ type Props = {
 
 export function QuizQuestion({
   run,
-  weight,
   answer,
   setAnswer,
   heading,
@@ -41,7 +41,7 @@ export function QuizQuestion({
   const advanced = useRef(false)
   const lastQuestion = run.index + 1 === run.questions.length
   const progressionLabel = lastQuestion ? 'finish' : 'next'
-  const actionLabel = run.mode === 'study' && review === undefined ? 'check' : progressionLabel
+  const actionLabel = review === undefined ? 'check' : progressionLabel
   let announcement = ''
   if (review !== undefined) {
     const resultMessage = isCorrect(question, review) ? 'answerMatchesKey' : 'answerDiffersFromKey'
@@ -64,21 +64,7 @@ export function QuizQuestion({
         <span>{percent((run.index + 1) / run.questions.length)}</span>
       </div>
       <progress aria-label={t('progressLabel')} value={run.index + 1} max={run.questions.length} />
-      <div className={styles.questionType}>
-        {t(question.type)}
-        {weight !== undefined && (
-          <> · {weight === 0 ? t('ungradedQuestion') : t('questionWeight', { points: weight })}</>
-        )}
-      </div>
-      <h2 className={styles.questionHeading} ref={heading} tabIndex={-1} lang="ru">
-        <RichContent parts={question.promptParts} fallback={question.prompt} />
-      </h2>
-      <QuestionSourceBadge question={question} />
-      {question.context && (
-        <p className={styles.questionContext} lang="ru">
-          <RichContent fallback={question.context} />
-        </p>
-      )}
+      <QuestionPrompt question={question} heading={heading} />
       <form
         onSubmit={(event) => {
           event.preventDefault()
@@ -140,26 +126,13 @@ export function QuizQuestion({
           </button>
         </div>
       </form>
-      <dialog ref={confirm} className={styles.confirm} aria-labelledby="exit-question">
-        <form method="dialog">
-          <h2 id="exit-question">{t('exitConfirm')}</h2>
-          <div className={styles.actions}>
-            <button className={pageStyles.primary} autoFocus>
-              {t('cancelExit')}
-            </button>
-            <button
-              type="button"
-              className={pageStyles.secondary}
-              onClick={() => {
-                confirm.current?.close()
-                leave()
-              }}
-            >
-              {t('exitNow')}
-            </button>
-          </div>
-        </form>
-      </dialog>
+      <QuizConfirmation
+        dialog={confirm}
+        title={t('exitConfirm')}
+        cancelLabel={t('cancelExit')}
+        confirmLabel={t('exitNow')}
+        confirm={leave}
+      />
     </section>
   )
 }

@@ -85,10 +85,6 @@ test('advancing a quiz resets the answer for the next question and finishes with
   assert.equal(finished.type, 'finished')
   assert.deepEqual(finished.run.answers, ['yes', null])
   assert.deepEqual(finished.attempt, { score: 1, total: 2, missed: ['matching'], mode: 'study' })
-  assert.equal(
-    advanceRun({ ...run, mode: 'exam', questions: [single] }, 'yes').attempt.mode,
-    'exam',
-  )
 })
 
 test('text normalization ignores terminal punctuation but not punctuation inside an answer', () => {

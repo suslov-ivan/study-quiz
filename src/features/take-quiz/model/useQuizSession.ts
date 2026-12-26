@@ -1,63 +1,97 @@
 import { useState } from 'react'
 import { readHistory, saveAttempt } from '#entities/attempt'
-import type { Mode } from '#entities/attempt'
+import type { Attempt, Mode } from '#entities/attempt'
 import type { Answer, Question } from '#entities/lecture'
-import { advanceRun, emptyAnswer, hasAnswer } from './session.ts'
-import type { Result, Run } from './session.ts'
+import { advanceRun, createRun, emptyAnswer, hasAnswer } from './session.ts'
+import type { Result, Run, StudyRun } from './session.ts'
+import {
+  examAnswer,
+  finishExam,
+  navigateExam,
+  nextExamQuestion,
+  updateExamAnswer,
+} from './examSession.ts'
 
 export function useQuizSession(historyKey: string, mode: Mode) {
   const [run, setRun] = useState<Run>()
   const [result, setResult] = useState<Result>()
-  const [answer, setAnswer] = useState<Answer>('')
+  const [studyAnswer, setStudyAnswer] = useState<Answer>('')
+
+  const answer = run?.mode === 'exam' ? examAnswer(run) : studyAnswer
 
   function start(questions: Question[]) {
     if (!questions.length) {
       return
     }
     setResult(undefined)
-    setAnswer(emptyAnswer(questions[0]))
-    setRun({ questions, mode, index: 0, answers: [] })
+    setStudyAnswer(emptyAnswer(questions[0]))
+    setRun(createRun(questions, mode))
+  }
+
+  function setAnswer(value: Answer) {
+    if (run?.mode === 'exam') {
+      setRun((current) =>
+        current?.mode === 'exam' && current.index === run.index
+          ? updateExamAnswer(current, value)
+          : current,
+      )
+    } else {
+      setStudyAnswer(value)
+    }
   }
 
   function submit() {
-    if (!run) {
+    if (run?.mode !== 'study') {
       return
     }
     if (run.review !== undefined) {
       advance(run, run.review)
-    } else if (hasAnswer(answer)) {
-      recordResponse(run, answer)
+    } else if (hasAnswer(studyAnswer)) {
+      setRun({ ...run, review: studyAnswer })
     }
   }
 
   function skip() {
-    if (!run || run.review !== undefined) {
+    if (run?.mode !== 'study' || run.review !== undefined) {
       return
     }
-    setAnswer(emptyAnswer(run.questions[run.index]))
-    recordResponse(run, null)
+    setStudyAnswer(emptyAnswer(run.questions[run.index]))
+    setRun({ ...run, review: null })
   }
 
-  function recordResponse(run: Run, response: Answer | null) {
-    if (run.mode === 'study') {
-      setRun({ ...run, review: response })
-    } else {
-      advance(run, response)
-    }
+  function complete(completed: Run, attempt: Attempt) {
+    const saved = saveAttempt(historyKey, attempt)
+    setResult({ run: completed, attempt, saved })
+    setRun(undefined)
   }
 
-  function advance(run: Run, response: Answer | null) {
+  function advance(run: StudyRun, response: Answer | null) {
     const next = advanceRun(run, response)
-
     if (next.type === 'finished') {
-      const saved = saveAttempt(historyKey, next.attempt)
-      setResult({ run: next.run, attempt: next.attempt, saved })
-      setRun(undefined)
+      complete(next.run, next.attempt)
       return
     }
-
-    setAnswer(next.answer)
+    setStudyAnswer(next.answer)
     setRun(next.run)
+  }
+
+  function goToQuestion(index: number) {
+    setRun((current) => (current?.mode === 'exam' ? navigateExam(current, index) : current))
+  }
+
+  function nextQuestion() {
+    setRun((current) => (current?.mode === 'exam' ? nextExamQuestion(current) : current))
+  }
+
+  function clearAnswer() {
+    setRun((current) => (current?.mode === 'exam' ? updateExamAnswer(current, null) : current))
+  }
+
+  function finish() {
+    if (run?.mode === 'exam') {
+      const completed = finishExam(run)
+      complete(completed.run, completed.attempt)
+    }
   }
 
   return {
@@ -69,6 +103,10 @@ export function useQuizSession(historyKey: string, mode: Mode) {
     start,
     submit,
     skip,
+    goToQuestion,
+    nextQuestion,
+    clearAnswer,
+    finish,
     leaveRun: () => setRun(undefined),
     leaveResult: () => setResult(undefined),
   }

@@ -3,19 +3,29 @@ import { isCorrect } from '#entities/lecture'
 import type { Answer, Question } from '#entities/lecture'
 import { shuffle } from '#shared/lib/shuffle'
 
-export type Run = {
+type RunState = {
   questions: Question[]
-  mode: Mode
   index: number
   answers: (Answer | null)[]
-  review?: Answer | null
 }
+export type StudyRun = RunState & { mode: 'study'; review?: Answer | null }
+export type ExamRun = RunState & { mode: 'exam' }
+export type Run = StudyRun | ExamRun
+
+export function createRun(questions: Question[], mode: Mode): Run {
+  const state = { questions, index: 0 }
+  return mode === 'exam'
+    ? { ...state, mode, answers: questions.map(() => null) }
+    : { ...state, mode, answers: [] }
+}
+
 export type Result = { run: Run; attempt: Attempt; saved: boolean }
 
 export type AdvanceResult =
-  { type: 'next'; run: Run; answer: Answer } | { type: 'finished'; run: Run; attempt: Attempt }
+  | { type: 'next'; run: StudyRun; answer: Answer }
+  | { type: 'finished'; run: StudyRun; attempt: Attempt }
 
-export function advanceRun(run: Run, response: Answer | null): AdvanceResult {
+export function advanceRun(run: StudyRun, response: Answer | null): AdvanceResult {
   const answers = [...run.answers, response]
   const nextIndex = run.index + 1
 
