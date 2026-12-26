@@ -1,0 +1,274 @@
+{
+  "id": "demo",
+  "title": "Демо-вариант",
+  "englishTitle": "Demo exam",
+  "rules": {
+    "maxScore": 100,
+    "passScore": 40
+  },
+  "questions": [
+    {
+      "id": "demo-1",
+      "topicId": "topic-1",
+      "questionId": "q-9b563bf580b4ac164547-1",
+      "weight": 1
+    },
+    {
+      "id": "demo-2",
+      "topicId": "topic-1",
+      "questionId": "q-0cf8b8b56878a2ad9426-1",
+      "weight": 1
+    },
+    {
+      "id": "demo-3",
+      "topicId": "topic-1",
+      "questionId": "q-442611ca94136ff8fe6b-1",
+      "weight": 0,
+      "selection": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "demo-4",
+      "topicId": "topic-1",
+      "questionId": "demo-4",
+      "weight": 1
+    },
+    {
+      "id": "demo-5",
+      "topicId": "topic-1",
+      "questionId": "demo-5",
+      "weight": 1
+    },
+    {
+      "id": "demo-6",
+      "topicId": "topic-5",
+      "questionId": "demo-6",
+      "weight": 2
+    },
+    {
+      "id": "demo-7",
+      "topicId": "topic-5",
+      "questionId": "demo-7",
+      "weight": 2
+    },
+    {
+      "id": "demo-8",
+      "topicId": "topic-5",
+      "questionId": "demo-8",
+      "weight": 2
+    },
+    {
+      "id": "demo-9",
+      "topicId": "topic-1",
+      "questionId": "q-9882ae15e344b6f42b10-match",
+      "weight": 3,
+      "selection": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "demo-10",
+      "topicId": "topic-1",
+      "questionId": "demo-10",
+      "weight": 3
+    },
+    {
+      "id": "demo-11",
+      "topicId": "topic-6",
+      "questionId": "q-0ae907308600730786a2-match",
+      "weight": 3,
+      "selection": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "demo-12",
+      "topicId": "topic-6",
+      "questionId": "demo-12",
+      "weight": 3
+    },
+    {
+      "id": "demo-13",
+      "topicId": "topic-6",
+      "questionId": "demo-13",
+      "weight": 1
+    },
+    {
+      "id": "demo-14",
+      "topicId": "topic-6",
+      "questionId": "demo-14",
+      "weight": 1
+    },
+    {
+      "id": "demo-15",
+      "topicId": "topic-6",
+      "questionId": "demo-15",
+      "weight": 1
+    },
+    {
+      "id": "demo-16",
+      "topicId": "topic-6",
+      "questionId": "q-7e4e5b97e203b055dae5-1",
+      "weight": 1
+    },
+    {
+      "id": "demo-17",
+      "topicId": "topic-6",
+      "questionId": "demo-17",
+      "weight": 1
+    },
+    {
+      "id": "demo-18",
+      "topicId": "topic-13",
+      "questionId": "demo-18",
+      "weight": 2
+    },
+    {
+      "id": "demo-19",
+      "topicId": "topic-13",
+      "questionId": "q-baafcb31081d1e4acecf-1",
+      "weight": 2
+    },
+    {
+      "id": "demo-20",
+      "topicId": "topic-13",
+      "questionId": "demo-20",
+      "weight": 2
+    },
+    {
+      "id": "demo-21",
+      "topicId": "topic-14",
+      "questionId": "q-d036fba4e46513496c58-match",
+      "weight": 3
+    },
+    {
+      "id": "demo-22",
+      "topicId": "topic-14",
+      "questionId": "demo-22",
+      "weight": 3
+    },
+    {
+      "id": "demo-23",
+      "topicId": "topic-14",
+      "questionId": "demo-23",
+      "weight": 1
+    },
+    {
+      "id": "demo-24",
+      "topicId": "topic-14",
+      "questionId": "demo-24",
+      "weight": 1
+    },
+    {
+      "id": "demo-25",
+      "topicId": "topic-14",
+      "questionId": "q-13da54fa1090ff5aae61-1",
+      "weight": 1
+    },
+    {
+      "id": "demo-26",
+      "topicId": "topic-14",
+      "questionId": "demo-26",
+      "weight": 1
+    },
+    {
+      "id": "demo-27",
+      "topicId": "topic-14",
+      "questionId": "demo-27",
+      "weight": 1
+    },
+    {
+      "id": "demo-28",
+      "topicId": "topic-18",
+      "questionId": "demo-28",
+      "weight": 2
+    },
+    {
+      "id": "demo-29",
+      "topicId": "topic-18",
+      "questionId": "demo-29",
+      "weight": 2
+    },
+    {
+      "id": "demo-30",
+      "topicId": "topic-18",
+      "questionId": "demo-30",
+      "weight": 2
+    },
+    {
+      "id": "demo-31",
+      "topicId": "topic-19",
+      "questionId": "demo-31",
+      "weight": 3
+    },
+    {
+      "id": "demo-32",
+      "topicId": "topic-19",
+      "questionId": "q-192b0ca05ea0416a8eb3-match",
+      "weight": 3,
+      "selection": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "demo-33",
+      "topicId": "topic-19",
+      "questionId": "demo-33",
+      "weight": 1
+    },
+    {
+      "id": "demo-34",
+      "topicId": "topic-19",
+      "questionId": "demo-34",
+      "weight": 1
+    },
+    {
+      "id": "demo-35",
+      "topicId": "topic-19",
+      "questionId": "q-f58e6549f847f671a80d-1",
+      "weight": 1
+    },
+    {
+      "id": "demo-36",
+      "topicId": "topic-19",
+      "questionId": "demo-36",
+      "weight": 1
+    },
+    {
+      "id": "demo-37",
+      "topicId": "topic-19",
+      "questionId": "demo-37",
+      "weight": 1
+    },
+    {
+      "id": "demo-38",
+      "topicId": "topic-23",
+      "questionId": "q-f42c6e6a25005d15a5f3-1",
+      "weight": 2
+    },
+    {
+      "id": "demo-39",
+      "topicId": "topic-23",
+      "questionId": "q-9f08b8981913c635df20-1",
+      "weight": 2
+    },
+    {
+      "id": "demo-40",
+      "topicId": "topic-23",
+      "questionId": "demo-40",
+      "weight": 2
+    }
+  ]
+}

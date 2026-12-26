@@ -31,7 +31,16 @@ for (const entry of await readdir(data, { withFileTypes: true })) {
         JSON.parse(await readFile(new URL(encodeURIComponent(file), directory), 'utf8')),
       ),
   )
-  const subject = createSubject(config, lectures)
+  const examDirectory = new URL('exams/', directory)
+  const examFiles = (await readdir(directory)).includes('exams') ? await readdir(examDirectory) : []
+  const examConfigs = await Promise.all(
+    examFiles
+      .filter((file) => file.endsWith('.json'))
+      .map(async (file) =>
+        JSON.parse(await readFile(new URL(encodeURIComponent(file), examDirectory), 'utf8')),
+      ),
+  )
+  const subject = createSubject(config, lectures, examConfigs)
   routes.add(subjectPath(subject.id))
   routes.add(statisticsPath(subject.id))
   routes.add(trainingPath(subject.id))

@@ -1,5 +1,6 @@
 import type { Lecture, Question } from '#entities/lecture'
-import type { ExamRules } from '#entities/subject'
+import type { Attempt } from '#entities/attempt'
+import type { ExamRules, ExamWeights } from '#entities/subject'
 import { shuffle } from '#shared/lib/shuffle'
 
 function examLectures(lectures: Lecture[]) {
@@ -42,6 +43,27 @@ export function buildExam(lectures: Lecture[], rules: ExamRules): Question[] {
   }
 
   return shuffle(selection)
+}
+
+export function examWeightTotal(weights: ExamWeights) {
+  return Object.values(weights).reduce((total, weight) => total + weight, 0)
+}
+
+export function examAttemptGrade(attempt: Attempt, rules: ExamRules, weights?: ExamWeights) {
+  if (!weights) {
+    return { ...examGrade(attempt.score, rules), rawPoints: undefined, rawMax: undefined }
+  }
+  const missed = new Set(attempt.missed)
+  const rawMax = examWeightTotal(weights)
+  const rawPoints = Object.entries(weights).reduce(
+    (sum, [id, weight]) => sum + (missed.has(id) ? 0 : weight),
+    0,
+  )
+  return {
+    ...examGrade(rawPoints, { ...rules, questions: rawMax }),
+    rawPoints,
+    rawMax,
+  }
 }
 
 export function examGrade(correct: number, rules: ExamRules) {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { questionExplanation } from '#entities/lecture'
 import type { Question } from '#entities/lecture'
 import { QuestionSourceBadge, RichContent, RichAnswer } from '#entities/lecture/ui'
 import { useI18n } from '#shared/i18n'
@@ -140,6 +141,7 @@ export function Flashcards({
   if (!question) {
     return <p>{t('noFlashcards')}</p>
   }
+  const explanation = questionExplanation(question)
   return (
     <section className={styles.card} aria-label={t('flashcards')}>
       <div className={styles.topRow}>
@@ -201,11 +203,11 @@ export function Flashcards({
             <p lang="ru">
               <RichAnswer question={question} />
             </p>
-            {question.explanation && (
+            {explanation && (
               <>
                 <h3>{t('flashcardExplanation')}</h3>
                 <p lang="ru">
-                  <RichContent fallback={question.explanation} />
+                  <RichContent fallback={explanation} />
                 </p>
               </>
             )}

@@ -1,6 +1,7 @@
 import type { Lecture } from '#entities/lecture'
+import { resolveFixedExam, validExamRules } from './exam.ts'
+import type { ExamRules, FixedExam, FixedExamConfig } from './exam.ts'
 
-export type ExamRules = { questions: number; maxScore: number; passScore: number }
 export type SectionConfig = {
   id: string
   title: string
@@ -22,9 +23,17 @@ export type SubjectSection = {
   englishTitle?: string
   lectures: Lecture[]
 }
-export type Subject = SubjectConfig & { lectures: Lecture[]; groups: SubjectSection[] }
+export type Subject = SubjectConfig & {
+  lectures: Lecture[]
+  groups: SubjectSection[]
+  fixedExams: FixedExam[]
+}
 
-export function createSubject(config: SubjectConfig, lectures: Lecture[]): Subject {
+export function createSubject(
+  config: SubjectConfig,
+  lectures: Lecture[],
+  examConfigs: FixedExamConfig[] = [],
+): Subject {
   const validId = (id: string) => /^[a-z0-9-]+$/.test(id)
   if (!validId(config.id) || !config.title.trim()) {
     throw new Error('Invalid subject: ' + config.id)
@@ -62,23 +71,26 @@ export function createSubject(config: SubjectConfig, lectures: Lecture[]): Subje
   if (ungrouped.length) {
     groups.push({ title: '', lectures: ungrouped })
   }
-  if (
-    config.exam &&
-    (!Number.isInteger(config.exam.questions) ||
-      config.exam.questions < 1 ||
-      !Number.isFinite(config.exam.maxScore) ||
-      config.exam.maxScore <= 0 ||
-      !Number.isFinite(config.exam.passScore) ||
-      config.exam.passScore < 0 ||
-      config.exam.passScore > config.exam.maxScore)
-  ) {
+  if (config.exam && !validExamRules(config.exam)) {
     throw new Error('Invalid exam rules: ' + config.id)
   }
-  return { ...config, lectures: ordered, groups }
+  const examIds = new Set(['classic'])
+  const fixedExams = examConfigs.map((exam) => {
+    if (!config.exam || !validId(exam.id) || examIds.has(exam.id)) {
+      throw new Error('Invalid or duplicate exam variant: ' + config.id + '/' + exam.id)
+    }
+    examIds.add(exam.id)
+    return resolveFixedExam(exam, byId)
+  })
+  return { ...config, lectures: ordered, groups, fixedExams }
 }
 
 export function subjectHistoryKey(subjectId: string, bank: string) {
   return subjectId + ':' + bank
+}
+
+export function examVariantHistoryKey(historyKey: string, variantId: string) {
+  return historyKey + ':' + variantId
 }
 
 export function topicHistoryKey(subjectId: string, topicId: string) {

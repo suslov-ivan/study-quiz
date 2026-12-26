@@ -1,5 +1,6 @@
 import { useI18n } from '#shared/i18n'
 import type { Question } from '#entities/lecture'
+import type { TrainingSource } from '#entities/subject'
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './TakeQuiz.module.scss'
@@ -15,6 +16,10 @@ const questionTypes: Question['type'][] = [
 ]
 
 type Props = {
+  sources: TrainingSource[]
+  sourceId: string
+  sourceCount: number
+  changeSource: (id: string) => void
   availableTypes: Question['type'][]
   selectedTypes: Question['type'][]
   toggleType: (type: Question['type']) => void
@@ -30,8 +35,12 @@ type Props = {
 }
 
 export function QuizSetup(props: Readonly<Props>) {
-  const { t, number, questionCount } = useI18n()
+  const { locale, t, number, questionCount } = useI18n()
   const {
+    sources,
+    sourceId,
+    sourceCount,
+    changeSource,
     availableTypes,
     selectedTypes,
     toggleType,
@@ -53,6 +62,36 @@ export function QuizSetup(props: Readonly<Props>) {
         <h2>{t('quizSettings')}</h2>
         <p>{t('practiceFeedback')}</p>
       </div>
+      {sources.length > 0 && (
+        <div className={styles.setting}>
+          <fieldset className={styles.settingField}>
+            <legend>{t('questionSource')}</legend>
+            <div className={styles.typeOptions}>
+              {[
+                { id: 'all', title: t('allQuestionSources'), count: sourceCount },
+                ...sources.map((source) => ({
+                  id: source.id,
+                  title:
+                    locale === 'en' && source.englishTitle ? source.englishTitle : source.title,
+                  count: source.questions.length,
+                })),
+              ].map((source) => (
+                <label key={source.id} className={styles.typeToggle}>
+                  <input
+                    type="radio"
+                    name="quiz-question-source"
+                    checked={sourceId === source.id}
+                    onChange={() => changeSource(source.id)}
+                  />
+                  <span>
+                    {source.title} ({number(source.count)})
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      )}
       <div className={styles.setting}>
         <fieldset className={styles.settingField}>
           <legend>{t('questionTypes')}</legend>

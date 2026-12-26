@@ -1,6 +1,6 @@
 export type RichPart =
   { text: string } | { image: string; alt: string; width?: number; height?: number }
-type Option = { id: string; label: string; parts?: RichPart[] }
+type Option = { id: string; label: string; parts?: RichPart[]; explanation?: string }
 export type PlacementItem = Option & { correct: string; image?: string; initial?: string }
 export type PlacementZone = Option & { capacity?: number; parent?: string }
 export type PlacementCell = { label: string; image?: string } | { zone: string }

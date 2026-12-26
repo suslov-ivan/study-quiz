@@ -350,6 +350,20 @@
   font-size: 1.1rem;
 }
 
+.examVariant {
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.examVariant legend {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 650;
+  margin-bottom: 0.6rem;
+}
+
 .examMetrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

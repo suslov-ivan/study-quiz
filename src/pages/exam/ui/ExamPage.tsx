@@ -24,6 +24,7 @@ export function ExamPage({ subject }: Readonly<{ subject: Subject }>) {
       <TakeQuiz
         lectures={subject.lectures}
         rules={subject.exam}
+        fixedExams={subject.fixedExams}
         historyKey={subjectHistoryKey(subject.id, 'exam')}
       />
     </div>

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import { sectionQuestions } from '#entities/lecture'
-import { subjectHistoryKey } from '#entities/subject'
+import { createTrainingBank, subjectHistoryKey } from '#entities/subject'
 import type { Subject } from '#entities/subject'
 import { useI18n } from '#shared/i18n'
 import { subjectPath } from '#shared/routes'
@@ -9,10 +8,11 @@ import { StudyBank } from '#widgets/study-bank'
 
 export function TrainingPage({ subject }: Readonly<{ subject: Subject }>) {
   const { t, questionCount } = useI18n()
-  const bank = {
-    id: subjectHistoryKey(subject.id, 'all'),
-    questions: sectionQuestions(subject.lectures),
-  }
+  const bank = createTrainingBank(
+    subjectHistoryKey(subject.id, 'all'),
+    subject.lectures,
+    subject.fixedExams,
+  )
   return (
     <div className={pageStyles.narrow}>
       <Link className={pageStyles.back} to={subjectPath(subject.id)}>

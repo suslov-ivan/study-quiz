@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { readHistory, summarizeAttempts } from '#entities/attempt'
+import type { Attempt } from '#entities/attempt'
 import { sectionHistoryKey } from '#entities/lecture'
-import { subjectHistoryKey, topicHistoryKey } from '#entities/subject'
-import type { Subject } from '#entities/subject'
-import { examGrade } from '#features/take-quiz'
+import { examVariantHistoryKey, subjectHistoryKey, topicHistoryKey } from '#entities/subject'
+import type { ExamRules, ExamWeights, Subject } from '#entities/subject'
+import { examAttemptGrade } from '#features/take-quiz'
 import { useI18n } from '#shared/i18n'
 import { examPath, subjectPath, lecturePath, sectionPath, trainingPath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
@@ -46,23 +47,34 @@ export function StatisticsPage({ subject }: Readonly<{ subject: Subject }>) {
     { title: t('sectionProgress'), empty: t('noSectionAttempts'), entries: sectionEntries },
     { title: t('lectureProgress'), empty: t('noLectureAttempts'), entries: topicEntries },
   ]
-  const examAttempts = rules
-    ? readHistory(subjectHistoryKey(subject.id, 'exam')).filter(
-        (attempt) => attempt.mode === 'exam' && attempt.total === rules.questions,
-      )
+  const examKey = subjectHistoryKey(subject.id, 'exam')
+  const examEntries = rules
+    ? [
+        {
+          key: examKey,
+          title: t(subject.fixedExams.length ? 'examClassic' : 'examTitle'),
+          rules,
+          weights: undefined,
+        },
+        ...subject.fixedExams.map((variant) => ({
+          key: examVariantHistoryKey(examKey, variant.id),
+          title: locale === 'en' && variant.englishTitle ? variant.englishTitle : variant.title,
+          rules: variant.rules,
+          weights: variant.weights,
+        })),
+      ].map((entry) => ({
+        ...entry,
+        attempts: readHistory(entry.key).filter(
+          (attempt) => attempt.mode === 'exam' && attempt.total === entry.rules.questions,
+        ),
+      }))
     : []
-  const exam = summarizeAttempts(examAttempts)
   const overall = summarizeAttempts([
     ...allEntries.flatMap((item) => item.attempts),
     ...topicEntries.flatMap((item) => item.attempts),
     ...sectionEntries.flatMap((item) => item.attempts),
-    ...examAttempts,
+    ...examEntries.flatMap((item) => item.attempts),
   ])
-  const passed = examAttempts.filter(
-    (attempt) => rules && examGrade(attempt.score, rules).passed,
-  ).length
-  const examPoints = (score: number) =>
-    rules ? t('examPoints', { score: examGrade(score, rules).points, max: rules.maxScore }) : ''
 
   return (
     <>
@@ -97,36 +109,9 @@ export function StatisticsPage({ subject }: Readonly<{ subject: Subject }>) {
         </section>
       ) : (
         <>
-          {rules && (
-            <section className={styles.panel}>
-              <h2>{t('examTitle')}</h2>
-              {exam.latest && exam.best ? (
-                <dl className={styles.details}>
-                  <div>
-                    <dt>{t('examAttempts')}</dt>
-                    <dd>{number(exam.count)}</dd>
-                  </div>
-                  <div>
-                    <dt>{t('examPassed')}</dt>
-                    <dd>{number(passed)}</dd>
-                  </div>
-                  <div>
-                    <dt>{t('latestResult')}</dt>
-                    <dd>{examPoints(exam.latest.score)}</dd>
-                  </div>
-                  <div>
-                    <dt>{t('bestResult')}</dt>
-                    <dd>{examPoints(exam.best.score)}</dd>
-                  </div>
-                </dl>
-              ) : (
-                <p>{t('noExamAttempts')}</p>
-              )}
-              <p>
-                <Link to={examPath(subject.id)}>{t('goToExam')}</Link>
-              </p>
-            </section>
-          )}
+          {examEntries.map((entry) => (
+            <ExamStatistics key={entry.key} entry={entry} href={examPath(subject.id)} />
+          ))}
           {trainingGroups
             .filter((group) => group.entries.length)
             .map((group) => (
@@ -181,5 +166,52 @@ export function StatisticsPage({ subject }: Readonly<{ subject: Subject }>) {
         </>
       )}
     </>
+  )
+}
+
+type ExamEntry = {
+  title: string
+  rules: ExamRules
+  weights?: ExamWeights
+  attempts: Attempt[]
+}
+
+function ExamStatistics({ entry, href }: Readonly<{ entry: ExamEntry; href: string }>) {
+  const { t, number } = useI18n()
+  const { title, rules, weights, attempts } = entry
+  const grades = attempts.map((attempt) => examAttemptGrade(attempt, rules, weights))
+  const [latest] = grades
+  const best = Math.max(...grades.map((grade) => grade.points))
+  const passed = grades.filter((grade) => grade.passed).length
+  const examPoints = (points: number) => t('examPoints', { score: points, max: rules.maxScore })
+  return (
+    <section className={styles.panel}>
+      <h2>{title}</h2>
+      {latest ? (
+        <dl className={styles.details}>
+          <div>
+            <dt>{t('examAttempts')}</dt>
+            <dd>{number(attempts.length)}</dd>
+          </div>
+          <div>
+            <dt>{t('examPassed')}</dt>
+            <dd>{number(passed)}</dd>
+          </div>
+          <div>
+            <dt>{t('latestResult')}</dt>
+            <dd>{examPoints(latest.points)}</dd>
+          </div>
+          <div>
+            <dt>{t('bestResult')}</dt>
+            <dd>{examPoints(best)}</dd>
+          </div>
+        </dl>
+      ) : (
+        <p>{t('noExamAttempts')}</p>
+      )}
+      <p>
+        <Link to={href}>{t('goToExam')}</Link>
+      </p>
+    </section>
   )
 }

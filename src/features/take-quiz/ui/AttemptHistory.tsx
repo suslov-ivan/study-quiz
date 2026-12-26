@@ -1,14 +1,15 @@
 import { useI18n } from '#shared/i18n'
 import type { Attempt } from '#entities/attempt'
-import type { ExamRules } from '#entities/subject'
-import { examGrade } from '../model/exam.ts'
+import type { ExamRules, ExamWeights } from '#entities/subject'
+import { examAttemptGrade } from '../model/exam.ts'
 import { keyedItems } from '#shared/lib/keyedItems'
 import styles from './TakeQuiz.module.scss'
 
 export function AttemptHistory({
   attempts,
   rules,
-}: Readonly<{ attempts: Attempt[]; rules?: ExamRules }>) {
+  weights,
+}: Readonly<{ attempts: Attempt[]; rules?: ExamRules; weights?: ExamWeights }>) {
   const { t, number } = useI18n()
   if (!attempts.length) {
     return null
@@ -22,7 +23,7 @@ export function AttemptHistory({
           ({ item: attempt, key }) => (
             <li key={key}>
               {rules
-                ? number(examGrade(attempt.score, rules).points) + ' / ' + rules.maxScore
+                ? number(examAttemptGrade(attempt, rules, weights).points) + ' / ' + rules.maxScore
                 : t(attempt.mode) + ' · ' + number(attempt.score) + ' / ' + number(attempt.total)}
             </li>
           ),

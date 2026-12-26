@@ -1,7 +1,7 @@
 import { useI18n } from '#shared/i18n'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { topicHistoryKey } from '#entities/subject'
+import { createTrainingBank, topicHistoryKey } from '#entities/subject'
 import type { Subject } from '#entities/subject'
 import { subjectPath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
@@ -17,6 +17,12 @@ export function LecturePage({
   if (!lecture) {
     return notFound
   }
+  const bank = createTrainingBank(
+    topicHistoryKey(subject.id, lecture.id),
+    [lecture],
+    subject.fixedExams,
+    'topic',
+  )
   const labels = locale === 'en' && lecture.english ? lecture.english : lecture
   const labelLanguage = labels === lecture ? 'ru' : 'en'
 
@@ -31,10 +37,7 @@ export function LecturePage({
         {labels.topic && <p lang={labelLanguage}>{labels.topic}</p>}
         <p>{questionCount(lecture.questions.length)}</p>
       </div>
-      <StudyBank
-        key={lecture.id}
-        bank={{ ...lecture, id: topicHistoryKey(subject.id, lecture.id) }}
-      />
+      <StudyBank key={bank.id} bank={bank} />
     </div>
   )
 }

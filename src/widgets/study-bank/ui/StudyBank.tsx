@@ -1,12 +1,12 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import type { Lecture } from '#entities/lecture'
+import type { TrainingBank } from '#entities/subject'
 import { TakeQuiz } from '#features/take-quiz'
 import { useI18n } from '#shared/i18n'
 import { Flashcards } from './Flashcards.tsx'
 import { Icon } from '#shared/ui/Icon.tsx'
 import styles from './StudyBank.module.scss'
 
-export function StudyBank({ bank }: Readonly<{ bank: Pick<Lecture, 'id' | 'questions'> }>) {
+export function StudyBank({ bank }: Readonly<{ bank: TrainingBank }>) {
   const { t } = useI18n()
   const [params] = useSearchParams()
   if (!bank.questions.length) {

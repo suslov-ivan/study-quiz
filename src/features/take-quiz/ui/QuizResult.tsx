@@ -6,12 +6,13 @@ import { AnswerFeedback, QuestionSourceBadge, RichContent } from '#entities/lect
 import { Icon } from '#shared/ui/Icon.tsx'
 import pageStyles from '#shared/ui/page.module.scss'
 import type { Result } from '../model/session.ts'
-import type { ExamRules } from '#entities/subject'
-import { examGrade } from '../model/exam.ts'
+import type { ExamRules, ExamWeights } from '#entities/subject'
+import { examAttemptGrade } from '../model/exam.ts'
 import styles from './TakeQuiz.module.scss'
 
 type Props = {
   rules?: ExamRules
+  weights?: ExamWeights
   result: Result
   heading: Ref<HTMLHeadingElement>
   retry?: (attempt: Attempt) => void
@@ -19,11 +20,19 @@ type Props = {
   configure: () => void
 }
 
-export function QuizResult({ result, heading, retry, restart, configure, rules }: Readonly<Props>) {
+export function QuizResult({
+  result,
+  heading,
+  retry,
+  restart,
+  configure,
+  rules,
+  weights,
+}: Readonly<Props>) {
   const { t, number, percent } = useI18n()
   const { attempt, run } = result
   const exam = run.mode === 'exam'
-  const grade = exam && rules ? examGrade(attempt.score, rules) : undefined
+  const grade = exam && rules ? examAttemptGrade(attempt, rules, weights) : undefined
   const missed = new Set(attempt.missed)
   const [errorsOnly, setErrorsOnly] = useState(missed.size > 0)
   const skipped = run.answers.filter((answer) => answer === null).length
@@ -55,6 +64,11 @@ export function QuizResult({ result, heading, retry, restart, configure, rules }
               <p className={grade.passed ? styles.successText : styles.errorText}>
                 <strong>{t('examPoints', { score: grade.points, max: rules.maxScore })}</strong> ·{' '}
                 {t(grade.passed ? 'passed' : 'failed')}
+              </p>
+            )}
+            {grade?.rawPoints !== undefined && grade.rawMax !== undefined && (
+              <p className={styles.hint}>
+                {t('rawExamPoints', { score: grade.rawPoints, max: grade.rawMax })}
               </p>
             )}
             <dl>
@@ -120,6 +134,16 @@ export function QuizResult({ result, heading, retry, restart, configure, rules }
                     <RichContent parts={item.promptParts} fallback={item.prompt} />
                   </h4>
                 </div>
+                {weights && (
+                  <p className={styles.hint}>
+                    {weights[item.id] === 0
+                      ? t('ungradedQuestion')
+                      : t('rawExamPoints', {
+                          score: missed.has(item.id) ? 0 : weights[item.id],
+                          max: weights[item.id],
+                        })}
+                  </p>
+                )}
                 <QuestionSourceBadge question={item} />
                 {item.context && (
                   <p className={styles.questionContext} lang="ru">

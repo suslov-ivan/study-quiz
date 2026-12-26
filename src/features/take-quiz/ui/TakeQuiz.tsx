@@ -2,8 +2,9 @@ import { useI18n } from '#shared/i18n'
 import { useEffect, useRef, useState } from 'react'
 import type { Attempt } from '#entities/attempt'
 import type { Lecture, Question } from '#entities/lecture'
-import type { ExamRules } from '#entities/subject'
-import { buildExam, canBuildExam } from '../model/exam.ts'
+import { examVariantHistoryKey, trainingQuestions } from '#entities/subject'
+import type { ExamRules, FixedExam, TrainingBank } from '#entities/subject'
+import { buildExam, canBuildExam, examWeightTotal } from '../model/exam.ts'
 import { prepare } from '../model/session.ts'
 import { useQuizSession } from '../model/useQuizSession.ts'
 import { AttemptHistory } from './AttemptHistory.tsx'
@@ -14,15 +15,28 @@ import styles from './TakeQuiz.module.scss'
 import pageStyles from '#shared/ui/page.module.scss'
 import { Icon } from '#shared/ui/Icon.tsx'
 
-type TrainingBank = Pick<Lecture, 'id' | 'questions'>
 type Props =
-  | { bank: TrainingBank; lectures?: never; rules?: never; historyKey?: never }
-  | { bank?: never; lectures: Lecture[]; rules: ExamRules; historyKey: string }
+  | { bank: TrainingBank; lectures?: never; rules?: never; historyKey?: never; fixedExams?: never }
+  | {
+      bank?: never
+      lectures: Lecture[]
+      rules: ExamRules
+      historyKey: string
+      fixedExams?: FixedExam[]
+    }
 
-export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
-  const { t, number } = useI18n()
+export function TakeQuiz({ bank, lectures, rules, historyKey, fixedExams = [] }: Props) {
+  const { locale, t, number } = useI18n()
   const exam = !bank
-  const session = useQuizSession(bank ? bank.id : historyKey, exam ? 'exam' : 'study')
+  const [variantId, setVariantId] = useState('classic')
+  const fixed = fixedExams.find((variant) => variant.id === variantId)
+  const activeRules = fixed?.rules ?? rules
+  const sessionKey = bank
+    ? bank.id
+    : fixed
+      ? examVariantHistoryKey(historyKey, fixed.id)
+      : historyKey
+  const session = useQuizSession(sessionKey, exam ? 'exam' : 'study')
   const heading = useRef<HTMLHeadingElement>(null)
   const { run, result } = session
   const position = run?.index
@@ -30,7 +44,8 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
     heading.current?.focus()
   }, [position, result])
 
-  const questions = bank?.questions ?? []
+  const [sourceId, setSourceId] = useState('all')
+  const questions = trainingQuestions(bank, sourceId)
   const availableTypes = [...new Set(questions.map((question) => question.type))]
   const [selectedTypes, setSelectedTypes] = useState(availableTypes)
   const [requestedCount, setRequestedCount] = useState(0)
@@ -38,6 +53,13 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
   const [shuffleOptions, setShuffleOptions] = useState(true)
   const eligible = questions.filter((question) => selectedTypes.includes(question.type))
   const limit = requestedCount < eligible.length ? requestedCount : 0
+
+  function changeSource(id: string) {
+    const nextQuestions = trainingQuestions(bank, id)
+    setSourceId(id)
+    setSelectedTypes([...new Set(nextQuestions.map((question) => question.type))])
+    setRequestedCount(0)
+  }
 
   function toggleType(type: Question['type']) {
     setSelectedTypes((types) =>
@@ -47,7 +69,9 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
   }
 
   function start() {
-    if (lectures && rules) {
+    if (fixed) {
+      session.start(prepare(fixed.questions, false, false))
+    } else if (lectures && rules) {
       session.start(prepare(buildExam(lectures, rules), false, true))
     } else {
       session.start(prepare(eligible, shuffleQuestions, shuffleOptions, limit || eligible.length))
@@ -64,6 +88,7 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
       <QuizQuestion
         key={run.index}
         run={run}
+        weight={fixed?.weights[run.questions[run.index].id]}
         answer={session.answer}
         setAnswer={session.setAnswer}
         heading={heading}
@@ -79,15 +104,16 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
         result={result}
         heading={heading}
         retry={exam ? undefined : retry}
-        rules={rules}
+        rules={activeRules}
+        weights={fixed?.weights}
         restart={start}
         configure={session.leaveResult}
       />
     )
   }
 
-  if (lectures && rules) {
-    const available = canBuildExam(lectures, rules)
+  if (lectures && rules && activeRules) {
+    const available = !!fixed || canBuildExam(lectures, rules)
 
     return (
       <section className={styles.panel}>
@@ -95,21 +121,50 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
           <h2>{t('mockAssessment')}</h2>
           <p>{t('examFeedback')}</p>
         </div>
+        {fixedExams.length > 0 && (
+          <fieldset className={styles.examVariant}>
+            <legend>{t('examVariant')}</legend>
+            <div className={styles.typeOptions}>
+              {[
+                { id: 'classic', title: t('examClassic') },
+                ...fixedExams.map((variant) => ({
+                  id: variant.id,
+                  title:
+                    locale === 'en' && variant.englishTitle ? variant.englishTitle : variant.title,
+                })),
+              ].map((variant) => (
+                <label className={styles.typeToggle} key={variant.id}>
+                  <input
+                    type="radio"
+                    name="exam-variant"
+                    checked={variantId === variant.id}
+                    onChange={() => setVariantId(variant.id)}
+                  />
+                  <span>{variant.title}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <dl className={styles.examMetrics}>
           <div>
             <dt>{t('questionCountLabel')}</dt>
-            <dd>{number(rules.questions)}</dd>
+            <dd>{number(activeRules.questions)}</dd>
           </div>
           <div>
             <dt>{t('maxPoints')}</dt>
-            <dd>{number(rules.maxScore)}</dd>
+            <dd>{number(activeRules.maxScore)}</dd>
           </div>
           <div>
             <dt>{t('passMark')}</dt>
-            <dd>{number(rules.passScore)}</dd>
+            <dd>{number(activeRules.passScore)}</dd>
           </div>
         </dl>
-        <p className={styles.hint}>{t('examWeights')}</p>
+        <p className={styles.hint}>
+          {fixed
+            ? t('fixedExamWeights', { max: examWeightTotal(fixed.weights) })
+            : t('examWeights')}
+        </p>
         {!available && (
           <p>
             <output>{t('examUnavailable')}</output>
@@ -122,9 +177,10 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
         </div>
         <AttemptHistory
           attempts={session.history.filter(
-            (attempt) => attempt.mode === 'exam' && attempt.total === rules.questions,
+            (attempt) => attempt.mode === 'exam' && attempt.total === activeRules.questions,
           )}
-          rules={rules}
+          rules={activeRules}
+          weights={fixed?.weights}
         />
       </section>
     )
@@ -139,6 +195,10 @@ export function TakeQuiz({ bank, lectures, rules, historyKey }: Props) {
   return (
     <>
       <QuizSetup
+        sources={bank?.sources ?? []}
+        sourceId={sourceId}
+        sourceCount={bank?.questions.length ?? 0}
+        changeSource={changeSource}
         availableTypes={availableTypes}
         selectedTypes={selectedTypes}
         toggleType={toggleType}

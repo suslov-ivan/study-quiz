@@ -14,6 +14,7 @@ import styles from './TakeQuiz.module.scss'
 
 type Props = {
   run: Run
+  weight?: number
   answer: Answer
   setAnswer: (answer: Answer) => void
   heading: Ref<HTMLHeadingElement>
@@ -24,6 +25,7 @@ type Props = {
 
 export function QuizQuestion({
   run,
+  weight,
   answer,
   setAnswer,
   heading,
@@ -62,7 +64,12 @@ export function QuizQuestion({
         <span>{percent((run.index + 1) / run.questions.length)}</span>
       </div>
       <progress aria-label={t('progressLabel')} value={run.index + 1} max={run.questions.length} />
-      <div className={styles.questionType}>{t(question.type)}</div>
+      <div className={styles.questionType}>
+        {t(question.type)}
+        {weight !== undefined && (
+          <> · {weight === 0 ? t('ungradedQuestion') : t('questionWeight', { points: weight })}</>
+        )}
+      </div>
       <h2 className={styles.questionHeading} ref={heading} tabIndex={-1} lang="ru">
         <RichContent parts={question.promptParts} fallback={question.prompt} />
       </h2>

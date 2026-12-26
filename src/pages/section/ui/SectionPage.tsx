@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { sectionHistoryKey, sectionQuestions } from '#entities/lecture'
-import { subjectHistoryKey } from '#entities/subject'
+import { sectionHistoryKey } from '#entities/lecture'
+import { createTrainingBank, subjectHistoryKey } from '#entities/subject'
 import type { Subject } from '#entities/subject'
 import { useI18n } from '#shared/i18n'
 import { subjectPath } from '#shared/routes'
@@ -19,10 +19,11 @@ export function SectionPage({
     return notFound
   }
 
-  const bank = {
-    id: subjectHistoryKey(subject.id, sectionHistoryKey(sectionId)),
-    questions: sectionQuestions(section.lectures),
-  }
+  const bank = createTrainingBank(
+    subjectHistoryKey(subject.id, sectionHistoryKey(sectionId)),
+    section.lectures,
+    subject.fixedExams,
+  )
 
   return (
     <div className={pageStyles.narrow}>
