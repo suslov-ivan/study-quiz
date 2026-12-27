@@ -36,11 +36,12 @@ function keyAnswer(question) {
 
 test('Russian history questions cover each topic and have unique source IDs and explanations', () => {
   assert.equal(subject.lectures.length, 26)
-  assert.ok(questions.length >= 255)
+  assert.ok(questions.length >= 348)
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length)
   const fingerprints = new Set()
   for (const topic of subject.lectures) {
     assert.ok(topic.questions.length, topic.title)
+    assert.ok(topic.questions.filter((q) => q.source === 'practice').length >= 3, topic.title)
     for (const q of topic.questions) {
       assert.ok(nonempty(q.prompt) && nonempty(questionExplanation(q)), q.id)
       // Generic matching/order prompts may legitimately repeat with different rows.

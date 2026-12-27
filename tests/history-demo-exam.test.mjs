@@ -7,6 +7,7 @@ import {
   createSubject,
   createTrainingBank,
   examVariantHistoryKey,
+  filterPracticeQuestions,
   subjectHistoryKey,
   trainingQuestions,
 } from '#entities/subject'
@@ -325,14 +326,19 @@ test('all 40 demo tasks are available in their corresponding topics and the clas
 
 test('practice can select the exact demo tasks without changing the full question bank', () => {
   const bank = createTrainingBank('history:all', subject.lectures, subject.fixedExams)
-  assert.equal(bank.questions.length, 255)
+  assert.equal(
+    bank.questions.length,
+    subject.lectures.reduce((sum, topic) => sum + topic.questions.length, 0),
+  )
   assert.deepEqual(
     bank.sources.map(({ id }) => id),
     ['exam:demo'],
   )
   const demoQuestions = trainingQuestions(bank, 'exam:demo')
   assert.equal(demoQuestions.length, 40)
-  assert.equal(trainingQuestions(bank, 'all').length, 255)
+  assert.equal(trainingQuestions(bank, 'all').length, bank.questions.length)
+  assert.equal(trainingQuestions(bank, 'all', false).length, 255)
+  assert.deepEqual(trainingQuestions(bank, 'exam:demo', false), demoQuestions)
   assert.equal(new Set(demoQuestions.map((question) => question.id)).size, 40)
   for (const [index, question] of demoQuestions.entries()) {
     const ref = demoConfig.questions[index]
@@ -352,6 +358,47 @@ test('practice can select the exact demo tasks without changing the full questio
       .length,
     3,
   )
+})
+
+test('additional lecture questions can be excluded at topic, section and subject level', () => {
+  for (const scope of [
+    ...subject.lectures.map((lecture) => ({ lectures: [lecture], kind: 'topic' })),
+    ...subject.groups.map((group) => ({ lectures: group.lectures, kind: 'collection' })),
+    { lectures: subject.lectures, kind: 'collection' },
+  ]) {
+    const bank = createTrainingBank(
+      'history:filter',
+      scope.lectures,
+      subject.fixedExams,
+      scope.kind,
+    )
+    const all = trainingQuestions(bank, 'all')
+    const original = trainingQuestions(bank, 'all', false)
+    assert.ok(all.some((q) => q.source === 'practice'))
+    assert.ok(original.length > 0)
+    assert.deepEqual(
+      original,
+      all.filter((q) => q.source !== 'practice'),
+    )
+    assert.deepEqual(trainingQuestions(bank, 'all', true), all)
+    for (const source of bank.sources) {
+      assert.deepEqual(trainingQuestions(bank, source.id, false), source.questions)
+    }
+  }
+})
+
+test('classic exam supports the original bank without additional practice questions', () => {
+  const originalLectures = subject.lectures.map((lecture) => ({
+    ...lecture,
+    questions: filterPracticeQuestions(lecture.questions, false),
+  }))
+  const original = buildExam(originalLectures, subject.exam)
+  assert.equal(original.length, subject.exam.questions)
+  assert.ok(original.every((q) => q.source !== 'practice'))
+  assert.equal(new Set(original.map((q) => q.id.split('/')[0])).size, 26)
+  const all = subject.lectures.flatMap((lecture) => lecture.questions)
+  const expanded = buildExam(subject.lectures, { ...subject.exam, questions: all.length })
+  assert.equal(expanded.filter((q) => q.source === 'practice').length, 93)
 })
 
 test('demo practice sources are scoped to the current topic or section and use existing history IDs', () => {

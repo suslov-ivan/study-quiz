@@ -125,6 +125,10 @@ const ru = {
   keyAnswer: 'Ответ по ключу',
   outsideControlTest: 'Вопрос отсутствует в базе',
   practiceQuestion: 'Дополнительное задание',
+  includePracticeQuestions: 'Включать дополнительные вопросы',
+  includePracticeHint:
+    'Дополнительные вопросы ({count}) составлены по теории и не взяты из исходных тестов курса.',
+  noFilteredQuestions: 'По выбранным настройкам нет вопросов.',
   adaptedQuestion: 'Уточнено по материалам курса',
   singleInstruction: 'Выберите один вариант',
   multipleInstruction: 'Выберите все подходящие варианты',
@@ -345,6 +349,10 @@ const en = {
   keyAnswer: 'Answer key',
   outsideControlTest: 'Question not in the test bank',
   practiceQuestion: 'Additional practice question',
+  includePracticeQuestions: 'Include additional questions',
+  includePracticeHint:
+    'Additional questions ({count}) are based on course theory rather than the original course tests.',
+  noFilteredQuestions: 'No questions match the selected settings.',
   adaptedQuestion: 'Clarified using course materials',
   singleInstruction: 'Select one option',
   multipleInstruction: 'Select all that apply',

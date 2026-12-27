@@ -55,6 +55,18 @@ export function createTrainingBank(
   }
 }
 
-export function trainingQuestions(bank: TrainingBank | undefined, sourceId: string) {
-  return bank?.sources.find((source) => source.id === sourceId)?.questions ?? bank?.questions ?? []
+export function filterPracticeQuestions(questions: Question[], includePractice: boolean) {
+  return includePractice
+    ? questions
+    : questions.filter((question) => question.source !== 'practice')
+}
+
+export function trainingQuestions(
+  bank: TrainingBank | undefined,
+  sourceId: string,
+  includePractice = true,
+) {
+  const questions =
+    bank?.sources.find((source) => source.id === sourceId)?.questions ?? bank?.questions ?? []
+  return filterPracticeQuestions(questions, includePractice)
 }

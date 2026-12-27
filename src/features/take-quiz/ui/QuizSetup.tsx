@@ -20,6 +20,9 @@ type Props = {
   sourceId: string
   sourceCount: number
   changeSource: (id: string) => void
+  practiceCount: number
+  includePractice: boolean
+  changeIncludePractice: (value: boolean) => void
   availableTypes: Question['type'][]
   selectedTypes: Question['type'][]
   toggleType: (type: Question['type']) => void
@@ -40,6 +43,9 @@ export function QuizSetup(props: Readonly<Props>) {
     sourceId,
     sourceCount,
     changeSource,
+    practiceCount,
+    includePractice,
+    changeIncludePractice,
     availableTypes,
     selectedTypes,
     toggleType,
@@ -90,6 +96,20 @@ export function QuizSetup(props: Readonly<Props>) {
           </fieldset>
         </div>
       )}
+      {practiceCount > 0 && (
+        <div className={styles.setting}>
+          <label className={styles.switchRow}>
+            <span>{t('includePracticeQuestions')}</span>
+            <input
+              type="checkbox"
+              role="switch"
+              checked={includePractice}
+              onChange={(event) => changeIncludePractice(event.target.checked)}
+            />
+          </label>
+          <p className={styles.hint}>{t('includePracticeHint', { count: practiceCount })}</p>
+        </div>
+      )}
       <div className={styles.setting}>
         <fieldset className={styles.settingField}>
           <legend>{t('questionTypes')}</legend>
@@ -109,7 +129,9 @@ export function QuizSetup(props: Readonly<Props>) {
           </div>
           {!availableCount && (
             <p className={styles.hint}>
-              <output>{t('selectTypesHint')}</output>
+              <output>
+                {t(availableTypes.length ? 'selectTypesHint' : 'noFilteredQuestions')}
+              </output>
             </p>
           )}
         </fieldset>

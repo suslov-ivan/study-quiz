@@ -3,7 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Attempt } from '#entities/attempt'
 import type { Lecture, Question } from '#entities/lecture'
-import { examVariantHistoryKey, trainingQuestions } from '#entities/subject'
+import {
+  examVariantHistoryKey,
+  filterPracticeQuestions,
+  trainingQuestions,
+} from '#entities/subject'
 import type { ExamRules, FixedExam, TrainingBank } from '#entities/subject'
 import { buildExam, canBuildExam, examWeightTotal } from '../model/exam.ts'
 import { prepare } from '../model/session.ts'
@@ -66,7 +70,21 @@ export function TakeQuiz({
   }, [position, result])
 
   const [sourceId, setSourceId] = useState('all')
-  const questions = trainingQuestions(bank, sourceId)
+  const [includePractice, setIncludePractice] = useState(true)
+  const sourceQuestions = trainingQuestions(bank, sourceId)
+  const questions = filterPracticeQuestions(sourceQuestions, includePractice)
+  const practiceCount =
+    sourceQuestions.length - filterPracticeQuestions(sourceQuestions, false).length
+  const examPracticeCount =
+    lectures?.reduce(
+      (count, lecture) =>
+        count + lecture.questions.filter((question) => question.source === 'practice').length,
+      0,
+    ) ?? 0
+  const examLectures = lectures?.map((lecture) => ({
+    ...lecture,
+    questions: filterPracticeQuestions(lecture.questions, includePractice),
+  }))
   const availableTypes = [...new Set(questions.map((question) => question.type))]
   const [selectedTypes, setSelectedTypes] = useState(availableTypes)
   const [requestedCount, setRequestedCount] = useState(0)
@@ -82,6 +100,11 @@ export function TakeQuiz({
     setRequestedCount(0)
   }
 
+  function changeIncludePractice(value: boolean) {
+    setIncludePractice(value)
+    setRequestedCount(0)
+  }
+
   function toggleType(type: Question['type']) {
     setSelectedTypes((types) =>
       types.includes(type) ? types.filter((item) => item !== type) : [...types, type],
@@ -92,8 +115,8 @@ export function TakeQuiz({
   function start() {
     if (fixed) {
       session.start(prepare(fixed.questions, false, false))
-    } else if (lectures && rules) {
-      session.start(prepare(buildExam(lectures, rules), false, true))
+    } else if (examLectures && rules) {
+      session.start(prepare(buildExam(examLectures, rules), false, true))
     } else {
       session.start(prepare(eligible, shuffleQuestions, shuffleOptions, limit || eligible.length))
     }
@@ -170,7 +193,7 @@ export function TakeQuiz({
   }
 
   if (lectures && rules && activeRules) {
-    const available = !!fixed || canBuildExam(lectures, rules)
+    const available = !!fixed || (!!examLectures && canBuildExam(examLectures, rules))
 
     return (
       <div className={pageStyles.narrow}>
@@ -206,6 +229,22 @@ export function TakeQuiz({
                 ))}
               </div>
             </fieldset>
+          )}
+          {!fixed && examPracticeCount > 0 && (
+            <div className={styles.setting}>
+              <label className={styles.switchRow}>
+                <span>{t('includePracticeQuestions')}</span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={includePractice}
+                  onChange={(event) => changeIncludePractice(event.target.checked)}
+                />
+              </label>
+              <p className={styles.hint}>
+                {t('includePracticeHint', { count: examPracticeCount })}
+              </p>
+            </div>
           )}
           <dl className={styles.examMetrics}>
             <div>
@@ -251,10 +290,18 @@ export function TakeQuiz({
   return (
     <>
       <QuizSetup
-        sources={bank?.sources ?? []}
+        sources={
+          bank?.sources.map((source) => ({
+            ...source,
+            questions: filterPracticeQuestions(source.questions, includePractice),
+          })) ?? []
+        }
         sourceId={sourceId}
-        sourceCount={bank?.questions.length ?? 0}
+        sourceCount={trainingQuestions(bank, 'all', includePractice).length}
         changeSource={changeSource}
+        practiceCount={practiceCount}
+        includePractice={includePractice}
+        changeIncludePractice={changeIncludePractice}
         availableTypes={availableTypes}
         selectedTypes={selectedTypes}
         toggleType={toggleType}
